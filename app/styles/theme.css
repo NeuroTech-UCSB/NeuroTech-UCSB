@@ -1,0 +1,60 @@
+/*
+ * ============================================================================
+ * THEME.CSS — CHANGE COLORS & FONTS IN ONE PLACE
+ * ============================================================================
+ *
+ * All colors come straight from the club's Figma Design System
+ * (02-figma-color-and-type.png):
+ *   Dark surfaces:  #041325 (Midnight) / #061D35 (Figma Dark BG) / #0A2B52 (Card)
+ *   Light surface:  #F7FBFF (Figma Surface Subtle) / #EAF4FF (Surface Blue)
+ *   Ink on light:   #0C3C6E (Figma Text on Light / Primary)
+ *   Accents:        #FCBE5F (UCSB Gold) & #4CC9C0 (Neural Cyan)
+ */
+
+:root {
+  /* Dark surfaces */
+  --color-bg-deep: #041325;
+  --color-bg-navy: #061d35;
+  --color-bg-navy-mid: #082a4f;
+  --color-bg-card: #0a2b52;
+  --color-primary: #0c3c6e;
+
+  /* Crisp light surface (for the mid-page polarity shift from Figma) */
+  --color-surface-light: #f7fbff;
+  --color-surface-blue: #eaf4ff;
+  --color-border-light: #d5e3f0;
+  --color-ink-light: #061d35;
+  --color-ink-light-muted: #38597d;
+
+  /* Accents */
+  --color-gold: #fcbe5f;
+  --color-gold-hover: #f3ab3e;
+  --color-cyan: #4cc9c0;
+  --color-cyan-dark: #147c75;
+
+  /* Text on dark */
+  --color-text: #ffffff;
+  --color-text-soft: #d4e2f1;
+  --color-text-muted: #93b4d4;
+
+  /* Tight architectural geometry (avoids generic AI rounded-2xl bubbles) */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+
+  /* Clean directional shadows (no blurry neon fog) */
+  --border-subtle: rgba(255, 255, 255, 0.11);
+  --border-cyan: rgba(76, 201, 192, 0.42);
+  --shadow-deep: 0 24px 52px -18px rgba(2, 9, 20, 0.78);
+  --shadow-light-card: 0 20px 44px -18px rgba(6, 29, 53, 0.16);
+
+  /* Fonts (loaded in app/layout.tsx) */
+  --font-heading: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-tech: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-pixel: var(--font-pixelify-sans), ui-sans-serif, system-ui, sans-serif;
+
+  /* Spacing rhythm */
+  --page-max-width: 1360px;
+  --page-side-padding: clamp(1.25rem, 5vw, 4rem);
+}

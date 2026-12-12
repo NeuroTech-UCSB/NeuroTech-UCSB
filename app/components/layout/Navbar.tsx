@@ -1,0 +1,439 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { ENABLE_SUBPAGE_LINKS, getMainNavigation, getSiteSettings } from "@/content/get-content";
+import type { NavChildItem, NavGroup } from "@/content/types";
+import { useMotionPreference } from "./MotionProvider";
+import "./navbar.css";
+
+function subscribeScroll(callback: () => void): () => void {
+  window.addEventListener("scroll", callback, { passive: true });
+  return () => window.removeEventListener("scroll", callback);
+}
+
+function getScrollY(): number {
+  return window.scrollY;
+}
+
+function getServerScrollY(): number {
+  return 0;
+}
+
+export default function Navbar() {
+  const pathname = usePathname();
+  const navGroups = getMainNavigation();
+  const settings = getSiteSettings();
+  const { reducedMotion, toggleMotion } = useMotionPreference();
+
+  const scrollY = useSyncExternalStore(
+    subscribeScroll,
+    getScrollY,
+    getServerScrollY
+  );
+  const scrolled = scrollY > 32;
+
+  // Detect when the fixed navbar is positioned over a light-surface band (`[data-nav-theme="light"]`)
+  const [overLight, setOverLight] = useState(false);
+
+  useEffect(() => {
+    let rafId = 0;
+
+    const checkTheme = () => {
+      const lightBands = document.querySelectorAll<HTMLElement>(
+        '[data-nav-theme="light"]'
+      );
+      const navMidY = 36;
+      let isLight = false;
+
+      lightBands.forEach((band) => {
+        const rect = band.getBoundingClientRect();
+        if (rect.top <= navMidY && rect.bottom >= navMidY) {
+          isLight = true;
+        }
+      });
+
+      setOverLight(isLight);
+    };
+
+    const onScrollOrResize = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(checkTheme);
+    };
+
+    rafId = requestAnimationFrame(checkTheme);
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onScrollOrResize);
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScrollOrResize);
+      window.removeEventListener("resize", onScrollOrResize);
+    };
+  }, [pathname]);
+
+  const [dropdownState, setDropdownState] = useState<{
+    path: string;
+    id: string;
+  } | null>(null);
+  const [mobileState, setMobileState] = useState<{
+    path: string;
+    open: boolean;
+  }>({ path: pathname, open: false });
+
+  const openDropdown =
+    dropdownState?.path === pathname ? dropdownState.id : null;
+  const mobileOpen = mobileState.path === pathname && mobileState.open;
+
+  const setOpenDropdown = (id: string | null) => {
+    setDropdownState(id ? { path: pathname, id } : null);
+  };
+  const setMobileOpen = (open: boolean) => {
+    setMobileState({ path: pathname, open });
+  };
+
+  const navRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setDropdownState(null);
+        setMobileState({ path: pathname, open: false });
+      }
+    };
+
+    const onPointerDown = (event: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(event.target as Node)) {
+        setDropdownState(null);
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("mousedown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("mousedown", onPointerDown);
+    };
+  }, [pathname]);
+
+  const joinIsExternal =
+    settings.application.status === "open" &&
+    Boolean(settings.application.formUrl);
+
+  return (
+    <header
+      ref={navRef}
+      className={`site-header ${scrolled || mobileOpen ? "is-scrolled" : ""} ${
+        overLight && !mobileOpen ? "is-over-light" : ""
+      }`}
+    >
+      <nav aria-label="Primary navigation" className="site-navbar">
+        {/* Top-left official logo slot (swap the span for <Image> once final club logo arrives) */}
+        <Link href="/" className="nav-brand">
+          <span
+            className="nav-logo-slot"
+            title="Temporary logo slot — swap with official NeuroTech @ UCSB logo"
+          >
+            LOGO
+          </span>
+          <span className="nav-brand-name">
+            NeuroTech <span className="nav-brand-accent">@ UCSB</span>
+          </span>
+        </Link>
+
+        {/* Desktop navigation — matches Figma IA */}
+        <div className="nav-desktop">
+          {navGroups.map((group) => (
+            <DesktopDropdown
+              key={group.id}
+              group={group}
+              isOpen={openDropdown === group.id}
+              onOpen={() => setOpenDropdown(group.id)}
+              onToggle={() =>
+                setOpenDropdown(openDropdown === group.id ? null : group.id)
+              }
+              onClose={() => setOpenDropdown(null)}
+            />
+          ))}
+
+          <div className="nav-divider" aria-hidden="true" />
+
+          <button
+            type="button"
+            onClick={toggleMotion}
+            aria-pressed={reducedMotion}
+            className="nav-motion-button"
+          >
+            <span
+              className={`nav-motion-dot ${reducedMotion ? "is-off" : ""}`}
+              aria-hidden="true"
+            />
+            {reducedMotion ? "Motion: Off" : "Motion: On"}
+          </button>
+
+          {joinIsExternal ? (
+            <a
+              href={settings.application.formUrl as string}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="nav-join-button"
+            >
+              Join <span aria-hidden="true">↗</span>
+            </a>
+          ) : (
+            <a href="#join" className="nav-join-button">
+              Join
+            </a>
+          )}
+        </div>
+
+        {/* Mobile menu controls */}
+        <div className="nav-mobile-controls">
+          <button
+            type="button"
+            onClick={toggleMotion}
+            aria-pressed={reducedMotion}
+            className="nav-motion-button"
+          >
+            {reducedMotion ? "Motion: Off" : "Motion: On"}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-drawer"
+            aria-label={
+              mobileOpen ? "Close navigation menu" : "Open navigation menu"
+            }
+            className="nav-hamburger"
+          >
+            <svg
+              width="20"
+              height="20"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={1.8}
+              aria-hidden="true"
+            >
+              {mobileOpen ? (
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              ) : (
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M4 7h16M4 12h16M4 17h16"
+                />
+              )}
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile drawer */}
+      {mobileOpen && (
+        <div id="mobile-nav-drawer" className="nav-mobile-drawer">
+          <div className="nav-mobile-inner">
+            {navGroups.map((group) => (
+              <div key={group.id} className="nav-mobile-group">
+                <p className="nav-mobile-group-title">{group.label}</p>
+                <ul className="nav-mobile-list">
+                  {group.items.map((item) => (
+                    <li key={`${group.id}-${item.label}`}>
+                      <MobileMenuItem
+                        item={item}
+                        onClose={() => setMobileOpen(false)}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+
+            {joinIsExternal ? (
+              <a
+                href={settings.application.formUrl as string}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileOpen(false)}
+                className="nav-join-button nav-mobile-join"
+              >
+                Join the Club <span aria-hidden="true">↗</span>
+              </a>
+            ) : (
+              <a
+                href="#join"
+                onClick={() => setMobileOpen(false)}
+                className="nav-join-button nav-mobile-join"
+              >
+                Join the Club
+              </a>
+            )}
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}
+
+function DesktopDropdown({
+  group,
+  isOpen,
+  onOpen,
+  onToggle,
+  onClose,
+}: {
+  group: NavGroup;
+  isOpen: boolean;
+  onOpen: () => void;
+  onToggle: () => void;
+  onClose: () => void;
+}) {
+  const menuId = `nav-menu-${group.id}`;
+
+  return (
+    <div
+      className="nav-dropdown-wrapper"
+      onMouseEnter={onOpen}
+      onMouseLeave={onClose}
+    >
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={isOpen}
+        aria-controls={menuId}
+        className={`nav-dropdown-trigger ${isOpen ? "is-open" : ""}`}
+      >
+        <span>{group.label}</span>
+        <svg
+          className="nav-chevron"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.6}
+          aria-hidden="true"
+        >
+          <path strokeLinecap="round" strokeLinejoin="round" d="M4 6l4 4 4-4" />
+        </svg>
+      </button>
+
+      {isOpen && (
+        <div id={menuId} className="nav-dropdown-panel-wrap">
+          <div className="nav-dropdown-panel">
+            <ul className="nav-dropdown-list">
+              {group.items.map((item) => (
+                <li key={`${group.id}-${item.label}`}>
+                  <DesktopMenuItem item={item} onClose={onClose} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function DesktopMenuItem({
+  item,
+  onClose,
+}: {
+  item: NavChildItem;
+  onClose: () => void;
+}) {
+  // Confirmed external links (like CNTC '26) still open cleanly in a new tab
+  if (item.isExternal) {
+    return (
+      <a
+        href={item.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={onClose}
+        className="nav-dropdown-item"
+      >
+        <div className="nav-dropdown-item-top">
+          <span className="nav-dropdown-item-label">{item.label}</span>
+          <span className="nav-external-arrow" aria-hidden="true">
+            ↗
+          </span>
+        </div>
+        {item.description && (
+          <p className="nav-dropdown-item-desc">{item.description}</p>
+        )}
+      </a>
+    );
+  }
+
+  // While designing the homepage first, internal page links stay cleanly on this page
+  if (!ENABLE_SUBPAGE_LINKS) {
+    return (
+      <button
+        type="button"
+        onClick={onClose}
+        className="nav-dropdown-item is-placeholder"
+      >
+        <div className="nav-dropdown-item-top">
+          <span className="nav-dropdown-item-label">{item.label}</span>
+          <span className="nav-soon-note">Soon</span>
+        </div>
+        {item.description && (
+          <p className="nav-dropdown-item-desc">{item.description}</p>
+        )}
+      </button>
+    );
+  }
+
+  return (
+    <Link href={item.href} onClick={onClose} className="nav-dropdown-item">
+      <span className="nav-dropdown-item-label">{item.label}</span>
+      {item.description && (
+        <p className="nav-dropdown-item-desc">{item.description}</p>
+      )}
+    </Link>
+  );
+}
+
+function MobileMenuItem({
+  item,
+  onClose,
+}: {
+  item: NavChildItem;
+  onClose: () => void;
+}) {
+  if (item.isExternal) {
+    return (
+      <a
+        href={item.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={onClose}
+        className="nav-mobile-link"
+      >
+        <span>{item.label}</span>
+        <span className="nav-external-arrow" aria-hidden="true">
+          ↗
+        </span>
+      </a>
+    );
+  }
+
+  if (!ENABLE_SUBPAGE_LINKS) {
+    return (
+      <button type="button" onClick={onClose} className="nav-mobile-link">
+        <span>{item.label}</span>
+        <span className="nav-soon-note">Soon</span>
+      </button>
+    );
+  }
+
+  return (
+    <Link href={item.href} onClick={onClose} className="nav-mobile-link">
+      <span>{item.label}</span>
+    </Link>
+  );
+}

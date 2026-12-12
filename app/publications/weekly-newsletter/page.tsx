@@ -118,7 +118,7 @@ export default function WeeklyNewsletter() {
             <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-primary/80">Publications</p>
             <h1 className="text-4xl font-bold uppercase tracking-tight text-primary-dark md:text-6xl">Weekly Newsletter</h1>
             <p className="mt-5 text-base leading-relaxed md:text-lg" style={{ color: "rgba(12, 60, 110, 0.68)" }}>
-              Updates from NeuroTech @ UCSB — meetings, events, project highlights, and what's
+              Updates from NeuroTech @ UCSB — meetings, events, project highlights, and what&apos;s
               happening across the wider neurotech community at UCSB and beyond.
             </p>
           </div>

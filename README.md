@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NeuroTech @ UCSB Website
 
-## Getting Started
+Welcome! If you're used to regular `index.html`, `style.css`, and `script.js` files, this guide maps everything in this Next.js repository straight to that mental model.
 
-First, run the development server:
+---
+
+## Plain-English Map: How This Repo Works
+
+Instead of copying and pasting the same navbar and footer into 10 separate `.html` files, **Next.js** lets us write the navbar and footer once (`app/layout.tsx`) and put each page in its own folder.
+
+| If you are looking for... | Open this file | Think of it like... |
+| --- | --- | --- |
+| **All colors & fonts (change in ONE place)** | [`app/styles/theme.css`](app/styles/theme.css) | Global color & font variables |
+| **All homepage text, project drafts & quotes** | [`content/homepage.ts`](content/homepage.ts) | Editable text file for the homepage |
+| **Navbar menu & editable Conference links** | [`content/navigation.ts`](content/navigation.ts) | Editable links + `ENABLE_SUBPAGE_LINKS` switch |
+| **Apply status, Google Form URL & socials** | [`content/site-settings.ts`](content/site-settings.ts) | Club settings in one place |
+| **Homepage CSS (plain, readable class names)** | [`app/homepage/homepage.css`](app/homepage/homepage.css) | `homepage.css` |
+| **Homepage sections (HTML + interactions)** | [`app/homepage/`](app/homepage/) (`HeroSection.tsx`, `MissionSection.tsx`, `LightShowcaseBand.tsx`, `ProjectsSection.tsx`, `DisciplinesSection.tsx`, `JoinSection.tsx`, `NeuralWaveCanvas.tsx`, `ScrollReveal.tsx`, `SignalDivider.tsx`) | `homepage.html` + `homepage.js` split neatly by section |
+| **Navbar & Footer CSS + code** | [`app/components/layout/`](app/components/layout/) (`navbar.css`, `Navbar.tsx`, `footer.css`, `Footer.tsx`) | Shared header & footer |
+
+---
+
+## Quick Start (Run Locally)
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Check for errors any time with:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint        # Check code & React rules
+npx tsc --noEmit    # Check TypeScript types
+npm run build       # Verify the full production build
+```
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Turning Subpage Links On Later
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+While we finish designing the homepage first, internal links to unfinished pages (`About`, `Projects`, `Explore`, `Publishing`) intentionally stay on the homepage instead of jumping to old white pages. Once we redesign those pages, flip `ENABLE_SUBPAGE_LINKS = true` inside [`content/navigation.ts`](content/navigation.ts).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## More Guides
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [`docs/CONTENT-AND-CMS-GUIDE.md`](docs/CONTENT-AND-CMS-GUIDE.md) — Step-by-step guide for editing text/photos, committing changes safely in **GitHub Desktop**, and our planned **Sanity CMS** schema.
+- [`docs/INTERN-TASKS.md`](docs/INTERN-TASKS.md) — Ongoing accessibility, SEO, and hardening checklist.

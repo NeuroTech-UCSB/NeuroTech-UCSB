@@ -1,0 +1,871 @@
+/*
+ * ============================================================================
+ * HOMEPAGE.CSS — Original NeuroTech @ UCSB Homepage Styling (Plain CSS)
+ * ============================================================================
+ *
+ * Polarity rhythm across the homepage (using exact club Figma tokens):
+ *   1. Hero          -> Deep Midnight (#041325) full 100dvh, NO visible bottom curve
+ *   2. Mission / BMI -> Deep Navy (#061D35) with scroll-driven dual ticker + curved rise into Light
+ *   3. Projects      -> Crisp Light (#F7FBFF) with dark-navy engineering diagrams
+ *   4. Disciplines   -> Crisp Light (#F7FBFF) interactive major/skill explorer + curved rise into Dark
+ *   5. Join + Footer -> Return to Deep Midnight (#041325)
+ */
+
+/* ----------------------------------------------------------------------------
+   0. SHARED SCROLL REVEAL & RIGHT-EDGE SIGNAL RAIL
+   ---------------------------------------------------------------------------- */
+
+.scroll-reveal {
+  opacity: 0;
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal-up {
+  transform: translate3d(0, 26px, 0);
+}
+
+.scroll-reveal-left {
+  transform: translate3d(-22px, 0, 0);
+}
+
+.scroll-reveal-right {
+  transform: translate3d(22px, 0, 0);
+}
+
+.scroll-reveal-none {
+  transform: none;
+}
+
+.scroll-reveal.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Subtle right-edge scroll-progress thread */
+.scroll-signal-rail {
+  display: none;
+  position: fixed;
+  top: 96px;
+  bottom: 48px;
+  right: 16px;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.scroll-signal-track {
+  width: 2px;
+  height: 100%;
+  background-color: rgba(147, 180, 212, 0.24);
+  overflow: hidden;
+}
+
+.scroll-signal-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: top center;
+  transform: scaleY(0);
+  background: linear-gradient(180deg, var(--color-cyan) 0%, var(--color-gold) 100%);
+}
+
+@media (min-width: 1280px) {
+  .scroll-signal-rail {
+    display: block;
+  }
+}
+
+.section-container {
+  position: relative;
+  z-index: 5;
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 0 var(--page-side-padding);
+}
+
+.section-heading {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2.15rem, 4.1vw, 3.45rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+}
+
+.section-heading-light {
+  color: var(--color-ink-light);
+}
+
+.section-intro {
+  margin: 16px 0 0;
+  max-width: 600px;
+  font-size: 1.04rem;
+  line-height: 1.68;
+  color: var(--color-text-soft);
+}
+
+.section-intro-light {
+  color: var(--color-ink-light-muted);
+}
+
+/* Curved full-width polarity bridges (only between below-the-fold sections) */
+.curved-horizon-bridge {
+  display: block;
+  width: 100%;
+  height: clamp(54px, 7.5vw, 112px);
+  pointer-events: none;
+}
+
+/* ----------------------------------------------------------------------------
+   1. HERO SECTION — True 100dvh Full-Bleed Dark Canvas + Interactive Waves
+   ---------------------------------------------------------------------------- */
+
+.hero-section {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background-color: var(--color-bg-deep);
+  padding: 104px 0 72px;
+}
+
+.neural-wave-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 var(--page-side-padding);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform, opacity;
+}
+
+.hero-location-line {
+  margin: 0 0 22px;
+  font-family: var(--font-tech);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-cyan);
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(3.5rem, 9.6vw, 7.8rem);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  color: var(--color-text);
+}
+
+.hero-title-accent {
+  color: var(--color-gold);
+}
+
+.hero-tagline {
+  margin: 30px 0 0;
+  max-width: 660px;
+  font-size: clamp(1.02rem, 1.7vw, 1.24rem);
+  line-height: 1.62;
+  color: var(--color-text-soft);
+}
+
+.hero-actions {
+  margin-top: 38px;
+}
+
+.hero-cta-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 32px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-gold);
+  color: var(--color-bg-navy);
+  font-family: var(--font-tech);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.hero-cta-button:hover {
+  background-color: var(--color-gold-hover);
+  transform: translateY(-2px);
+}
+
+.hero-cta-arrow {
+  transition: transform 0.18s ease;
+}
+
+.hero-cta-button:hover .hero-cta-arrow {
+  transform: translateX(4px);
+}
+
+.hero-scroll-cue {
+  position: absolute;
+  bottom: 28px;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  color: var(--color-text-muted);
+}
+
+/* ----------------------------------------------------------------------------
+   2. MISSION SECTION — Kinetic Scroll-Driven Ticker + Build / Mentor / Impact
+   ---------------------------------------------------------------------------- */
+
+.mission-section {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-bg-navy);
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* Scroll-linked dual horizontal discipline ribbon */
+.kinetic-ribbon-wrap {
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--color-bg-deep);
+  padding: 22px 0;
+  user-select: none;
+}
+
+.kinetic-ribbon-track {
+  display: flex;
+  gap: 28px;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.kinetic-ribbon-track + .kinetic-ribbon-track {
+  margin-top: 10px;
+}
+
+.kinetic-ribbon-item {
+  font-family: var(--font-tech);
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  color: rgba(147, 180, 212, 0.6);
+}
+
+.kinetic-ribbon-item.is-accent {
+  color: var(--color-cyan);
+}
+
+.kinetic-ribbon-item.is-gold {
+  color: var(--color-gold);
+}
+
+.mission-body-wrap {
+  padding: 104px 0 96px;
+}
+
+.mission-grid {
+  display: grid;
+  gap: 56px;
+  align-items: start;
+}
+
+.mission-lead {
+  max-width: 540px;
+}
+
+.mission-divider {
+  margin-bottom: 26px;
+  max-width: 240px;
+}
+
+.mission-motto-bar {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.mission-motto-code {
+  font-family: var(--font-pixel);
+  font-size: 1.75rem;
+  color: var(--color-gold);
+  letter-spacing: 0.04em;
+}
+
+.mission-motto-words {
+  font-family: var(--font-tech);
+  font-size: 0.84rem;
+  color: var(--color-cyan);
+}
+
+/* Clean architectural pillar rows (no repetitive identical rounded boxes) */
+.mission-pillars-list {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.mission-pillar-row {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 20px;
+  padding: 28px 12px 28px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  transition: padding-left 0.2s ease, background-color 0.2s ease;
+}
+
+.mission-pillar-row:hover {
+  padding-left: 12px;
+  background-color: rgba(10, 43, 82, 0.35);
+}
+
+.mission-pillar-letter {
+  font-family: var(--font-pixel);
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--color-gold);
+}
+
+.mission-pillar-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.mission-pillar-desc {
+  margin: 8px 0 0;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+/* ----------------------------------------------------------------------------
+   3. LIGHT-POLARITY BAND: PROJECTS + DISCIPLINES (#F7FBFF from Club Figma)
+   ---------------------------------------------------------------------------- */
+
+.light-band-wrapper {
+  background-color: var(--color-surface-light);
+  color: var(--color-ink-light);
+}
+
+.projects-section {
+  position: relative;
+  scroll-margin-top: 72px;
+  padding: 88px 0 112px;
+}
+
+.section-header-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.section-subtle-link-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--color-primary);
+  font-family: var(--font-tech);
+  font-size: 0.82rem;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.projects-grid {
+  margin-top: 52px;
+  display: grid;
+  gap: 40px;
+  align-items: start;
+}
+
+/* Left project selector on light surface */
+.projects-tablist-light {
+  border-top: 1px solid var(--color-border-light);
+}
+
+.project-tab-light {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 18px 16px 18px 18px;
+  border: none;
+  border-bottom: 1px solid var(--color-border-light);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.18s ease, padding-left 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-tab-light:hover {
+  background-color: var(--color-surface-blue);
+}
+
+.project-tab-light.is-active {
+  background-color: var(--color-bg-navy);
+  padding-left: 26px;
+}
+
+.project-tab-rail-light {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  background-color: var(--color-gold);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.project-tab-light.is-active .project-tab-rail-light {
+  opacity: 1;
+}
+
+.project-tab-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.project-tab-title-light {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-ink-light);
+  transition: color 0.18s ease;
+}
+
+.project-tab-light.is-active .project-tab-title-light {
+  color: var(--color-text);
+}
+
+.project-tab-arrow-light {
+  font-family: var(--font-tech);
+  font-size: 0.82rem;
+  color: var(--color-primary);
+  opacity: 0.45;
+  transition: transform 0.18s ease, opacity 0.18s ease, color 0.18s ease;
+}
+
+.project-tab-light.is-active .project-tab-arrow-light {
+  opacity: 1;
+  color: var(--color-gold);
+  transform: translateX(4px);
+}
+
+.project-tab-skills-light {
+  margin: 6px 0 0;
+  font-family: var(--font-tech);
+  font-size: 0.74rem;
+  color: var(--color-ink-light-muted);
+}
+
+.project-tab-light.is-active .project-tab-skills-light {
+  color: var(--color-text-muted);
+}
+
+/* Right stage: dark-navy engineering schematic panel on clean light surface */
+.project-stage-card {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-light);
+  background-color: #ffffff;
+  box-shadow: var(--shadow-light-card);
+  overflow: hidden;
+}
+
+@keyframes panel-swap {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panel-swap-animate {
+  animation: panel-swap 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes signal-dash-flow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.schematic-flow-line {
+  stroke-dasharray: 8 10;
+  animation: signal-dash-flow 1.8s linear infinite;
+}
+
+.project-diagram-stage {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  background-color: var(--color-bg-navy);
+  padding: 24px 28px 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.project-diagram-caption {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-tech);
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+}
+
+.project-diagram-badge {
+  color: var(--color-cyan);
+}
+
+.project-details-light {
+  padding: 30px;
+}
+
+.project-details-title-light {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-ink-light);
+}
+
+.project-details-skills-light {
+  margin: 8px 0 0;
+  font-family: var(--font-tech);
+  font-size: 0.76rem;
+  color: var(--color-cyan-dark);
+}
+
+.project-details-summary-light {
+  margin: 16px 0 0;
+  font-size: 0.98rem;
+  line-height: 1.68;
+  color: var(--color-ink-light-muted);
+}
+
+/* ----------------------------------------------------------------------------
+   4. DISCIPLINES SECTION ("Built Across Every Major" — Replaces Empty Photos)
+   ---------------------------------------------------------------------------- */
+
+.disciplines-section {
+  position: relative;
+  padding: 24px 0 112px;
+  border-top: 1px solid var(--color-border-light);
+}
+
+.disciplines-header {
+  padding-top: 84px;
+  max-width: 680px;
+}
+
+/* Crisp architectural underline tabs (no pill button clusters) */
+.discipline-tabs-bar {
+  margin-top: 44px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.discipline-tab-btn {
+  position: relative;
+  padding: 14px 2px;
+  border: none;
+  background: transparent;
+  font-family: var(--font-heading);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--color-ink-light-muted);
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+
+.discipline-tab-btn:hover {
+  color: var(--color-ink-light);
+}
+
+.discipline-tab-btn.is-active {
+  color: var(--color-ink-light);
+}
+
+.discipline-tab-btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background-color: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.discipline-tab-btn.is-active::after {
+  transform: scaleX(1);
+}
+
+.discipline-panel {
+  margin-top: 40px;
+  display: grid;
+  gap: 40px;
+  align-items: start;
+}
+
+.discipline-majors {
+  margin: 0;
+  font-family: var(--font-tech);
+  font-size: 0.78rem;
+  color: var(--color-cyan-dark);
+}
+
+.discipline-desc {
+  margin: 14px 0 0;
+  font-size: 1.08rem;
+  line-height: 1.7;
+  color: var(--color-ink-light);
+  max-width: 560px;
+}
+
+.discipline-skills-row {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-border-light);
+  list-style: none;
+  padding-left: 0;
+}
+
+.discipline-skill-item {
+  font-family: var(--font-tech);
+  font-size: 0.78rem;
+  color: var(--color-ink-light-muted);
+}
+
+/* Matching club projects column */
+.discipline-matches-box {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-light);
+  background-color: var(--color-surface-blue);
+  padding: 26px;
+}
+
+.discipline-matches-label {
+  margin: 0 0 16px;
+  font-family: var(--font-tech);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-primary);
+}
+
+.discipline-match-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.discipline-match-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-sm);
+  background-color: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.16s ease, transform 0.16s ease, background-color 0.16s ease;
+}
+
+.discipline-match-button:hover {
+  border-color: var(--color-primary);
+  transform: translateX(4px);
+}
+
+.discipline-match-name {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--color-ink-light);
+}
+
+.discipline-match-tag {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-tech);
+  font-size: 0.72rem;
+  color: var(--color-ink-light-muted);
+}
+
+.discipline-match-arrow {
+  font-family: var(--font-tech);
+  font-size: 0.85rem;
+  color: var(--color-primary);
+}
+
+/* ----------------------------------------------------------------------------
+   5. JOIN THE CLUB (Clean Return to Deep Midnight #041325 — No Bloated Box)
+   ---------------------------------------------------------------------------- */
+
+.join-section {
+  position: relative;
+  scroll-margin-top: 72px;
+  background-color: var(--color-bg-deep);
+  padding: 104px 0 88px;
+}
+
+.join-inner {
+  display: grid;
+  gap: 40px;
+  align-items: end;
+}
+
+.join-divider {
+  margin-bottom: 28px;
+  max-width: 240px;
+}
+
+.join-timing {
+  margin: 18px 0 0;
+  font-family: var(--font-tech);
+  font-size: 0.8rem;
+  color: var(--color-cyan);
+}
+
+.join-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.join-primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 30px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-gold);
+  color: var(--color-bg-navy);
+  font-family: var(--font-tech);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.join-primary-button:hover {
+  background-color: var(--color-gold-hover);
+  transform: translateY(-2px);
+}
+
+.join-status-note {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-cyan);
+  background-color: var(--color-bg-navy);
+  font-family: var(--font-tech);
+  font-size: 0.8rem;
+  color: var(--color-text);
+}
+
+.join-instagram-link {
+  font-family: var(--font-tech);
+  font-size: 0.8rem;
+  color: var(--color-text-soft);
+  text-decoration: underline;
+  text-decoration-color: rgba(76, 201, 192, 0.55);
+  text-underline-offset: 4px;
+}
+
+.join-instagram-link:hover {
+  color: var(--color-gold);
+  text-decoration-color: var(--color-gold);
+}
+
+/* ----------------------------------------------------------------------------
+   6. RESPONSIVE BREAKPOINTS
+   ---------------------------------------------------------------------------- */
+
+@media (min-width: 768px) {
+  .section-header-row {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mission-grid {
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .projects-grid {
+    grid-template-columns: 0.9fr 1.15fr;
+    gap: 52px;
+  }
+
+  .discipline-panel {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 56px;
+  }
+
+  .join-inner {
+    grid-template-columns: 1.35fr 0.85fr;
+  }
+
+  .join-actions {
+    align-items: flex-end;
+  }
+}
