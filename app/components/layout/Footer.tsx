@@ -74,24 +74,34 @@ export default function Footer() {
               interdisciplinary research on campus.
             </p>
 
-            {/* Compact top-level links only (avoids repeating the full navbar) */}
-            <nav aria-label="Footer sections" className="footer-quick-nav">
-              {navGroups.map((group) =>
-                ENABLE_SUBPAGE_LINKS && group.href ? (
-                  <Link
-                    key={group.id}
-                    href={group.href}
-                    className="footer-quick-item"
-                  >
-                    {group.label}
-                  </Link>
-                ) : (
+            {/* Compact top-level links (only uses <nav> landmark when links are active) */}
+            {ENABLE_SUBPAGE_LINKS ? (
+              <nav aria-label="Footer sections" className="footer-quick-nav">
+                {navGroups.map((group) =>
+                  group.href ? (
+                    <Link
+                      key={group.id}
+                      href={group.href}
+                      className="footer-quick-item"
+                    >
+                      {group.label}
+                    </Link>
+                  ) : (
+                    <span key={group.id} className="footer-quick-item">
+                      {group.label}
+                    </span>
+                  )
+                )}
+              </nav>
+            ) : (
+              <div className="footer-quick-nav">
+                {navGroups.map((group) => (
                   <span key={group.id} className="footer-quick-item">
                     {group.label}
                   </span>
-                )
-              )}
-            </nav>
+                ))}
+              </div>
+            )}
 
             {/* Confirmed social links (Instagram & LinkedIn) */}
             <div className="footer-socials">
@@ -121,9 +131,31 @@ export default function Footer() {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="footer-copy-email-btn"
+                className={`footer-copy-email-btn ${copied ? "is-copied" : ""}`}
               >
-                {copied ? "Copied email!" : `Copy ${clubEmail}`}
+                {copied && (
+                  <svg
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    className="success-check-svg"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 8.5L6.5 12L13 4.5"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="success-check-path"
+                    />
+                  </svg>
+                )}
+                <span className="text-swap-slot">
+                  <span className={`text-swap-track ${copied ? "is-swapped" : ""}`}>
+                    <span aria-hidden={copied}>Copy {clubEmail}</span>
+                    <span aria-hidden={!copied}>Copied to clipboard</span>
+                  </span>
+                </span>
               </button>
             </div>
 
@@ -190,8 +222,25 @@ export default function Footer() {
 
               {launchedDraft && (
                 <p className="contact-status-feedback" role="status">
-                  Email draft ready — if your mail app did not open, click{" "}
-                  &ldquo;Copy {clubEmail}&rdquo; above.
+                  <svg
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    className="success-check-svg"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 8.5L6.5 12L13 4.5"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="success-check-path"
+                    />
+                  </svg>
+                  <span>
+                    Email draft ready — if your mail app did not open, click
+                    Copy above.
+                  </span>
                 </p>
               )}
             </form>

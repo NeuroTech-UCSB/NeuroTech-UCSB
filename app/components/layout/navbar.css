@@ -118,6 +118,7 @@
 }
 
 .nav-dropdown-trigger {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -130,6 +131,28 @@
   font-size: 0.82rem;
   cursor: pointer;
   transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.nav-dropdown-trigger::after {
+  content: "";
+  position: absolute;
+  left: 13px;
+  right: 13px;
+  bottom: 4px;
+  height: 1.5px;
+  background-color: var(--color-gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-header.is-over-light .nav-dropdown-trigger::after {
+  background-color: var(--color-primary);
+}
+
+.nav-dropdown-trigger:hover::after,
+.nav-dropdown-trigger.is-open::after {
+  transform: scaleX(1);
 }
 
 .nav-dropdown-trigger:hover,
@@ -168,12 +191,25 @@
   padding-top: 10px;
 }
 
+@keyframes dropdown-morph {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .nav-dropdown-panel {
   padding: 8px;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   background-color: var(--color-bg-navy);
   box-shadow: var(--shadow-deep);
+  transform-origin: top right;
+  animation: dropdown-morph 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .site-header.is-over-light .nav-dropdown-panel {
@@ -311,6 +347,25 @@
   background-color: var(--color-text-muted);
 }
 
+/* High-craft transition #3: vertical slot text state swap */
+.text-swap-slot {
+  position: relative;
+  display: inline-block;
+  height: 1.25em;
+  overflow: hidden;
+  line-height: 1.25em;
+}
+
+.text-swap-track {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.text-swap-track.is-swapped {
+  transform: translateY(-50%);
+}
+
 .nav-join-button {
   display: inline-flex;
   align-items: center;
@@ -340,6 +395,33 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 479px) {
+  .nav-brand {
+    gap: 8px;
+  }
+
+  .nav-logo-slot {
+    width: 30px;
+    height: 30px;
+    font-size: 0.52rem;
+  }
+
+  .nav-brand-name {
+    font-size: 0.98rem;
+  }
+
+  .nav-mobile-controls .nav-motion-button {
+    padding: 6px 8px;
+    font-size: 0.7rem;
+  }
+
+  .nav-hamburger {
+    width: 36px;
+    height: 36px;
+  }
 }
 
 .nav-hamburger {

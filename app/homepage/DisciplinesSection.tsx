@@ -9,12 +9,8 @@ import { ScrollReveal } from "./ScrollReveal";
  * DISCIPLINES SECTION — "Built Across Every Major"
  * ============================================================================
  *
- * Replaces empty event-photo placeholders with an interactive discipline-to-
- * project explorer tailored to a growing 1-year-old student club. Clicking any
- * matched project scrolls straight up to `#building` and highlights it!
- *
- * Ends with a sweeping curved dark horizon returning the page smoothly from
- * Crisp Light (#F7FBFF) back to Deep Midnight Navy (#041325).
+ * Interactive discipline explorer covering Hardware, Signal Processing & ML,
+ * Embedded & Robotics, Biopsych & Research, and Publishing & Media.
  */
 
 interface DisciplinesSectionProps {
@@ -37,7 +33,10 @@ export default function DisciplinesSection({
   );
 
   return (
-    <section aria-labelledby="disciplines-heading" className="disciplines-section">
+    <section
+      aria-labelledby="disciplines-heading"
+      className="disciplines-section"
+    >
       <div className="section-container">
         <ScrollReveal direction="up">
           <div className="disciplines-header">
@@ -54,7 +53,7 @@ export default function DisciplinesSection({
         {/* Architectural underline tabs */}
         <div
           role="tablist"
-          aria-label="Club engineering and research disciplines"
+          aria-label="Club engineering, research, and publishing disciplines"
           className="discipline-tabs-bar"
         >
           {data.tracks.map((track) => {
@@ -75,7 +74,7 @@ export default function DisciplinesSection({
           })}
         </div>
 
-        {/* Active discipline details + live project matcher */}
+        {/* Active discipline details + matching teams */}
         {activeTrack && (
           <div
             id={`discipline-panel-${activeTrack.id}`}
@@ -87,7 +86,10 @@ export default function DisciplinesSection({
               <p className="discipline-majors">{activeTrack.majors}</p>
               <p className="discipline-desc">{activeTrack.description}</p>
 
-              <ul className="discipline-skills-row" aria-label="Skills practiced">
+              <ul
+                className="discipline-skills-row"
+                aria-label="Skills practiced"
+              >
                 {activeTrack.skillsList.map((skill) => (
                   <li key={skill} className="discipline-skill-item">
                     {skill}
@@ -97,32 +99,57 @@ export default function DisciplinesSection({
             </div>
 
             <div className="discipline-matches-box">
-              <p className="discipline-matches-label">
-                Active teams using these skills ({matchedProjects.length})
-              </p>
+              {matchedProjects.length > 0 ? (
+                <>
+                  <p className="discipline-matches-label">
+                    Active project teams using these skills (
+                    {matchedProjects.length})
+                  </p>
 
-              <div className="discipline-match-list">
-                {matchedProjects.map((project) => (
-                  <button
-                    key={project.id}
-                    type="button"
-                    onClick={() => onJumpToProject(project.id)}
-                    className="discipline-match-button"
-                  >
-                    <div>
-                      <span className="discipline-match-name">
-                        {project.title}
-                      </span>
-                      <span className="discipline-match-tag">
-                        {project.shortTag}
-                      </span>
-                    </div>
-                    <span className="discipline-match-arrow" aria-hidden="true">
-                      ↑
-                    </span>
-                  </button>
-                ))}
-              </div>
+                  <div className="discipline-match-list">
+                    {matchedProjects.map((project) => (
+                      <button
+                        key={project.id}
+                        type="button"
+                        onClick={() => onJumpToProject(project.id)}
+                        className="discipline-match-button"
+                      >
+                        <div>
+                          <span className="discipline-match-name">
+                            {project.title}
+                          </span>
+                          <span className="discipline-match-tag">
+                            {project.shortTag}
+                          </span>
+                        </div>
+                        <span
+                          className="discipline-match-arrow"
+                          aria-hidden="true"
+                        >
+                          ↑
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </>
+              ) : (
+                <>
+                  <p className="discipline-matches-label">
+                    Where this team contributes
+                  </p>
+
+                  <div className="discipline-match-list">
+                    {(activeTrack.teamHighlights ?? []).map((item) => (
+                      <div key={item.name} className="discipline-highlight-row">
+                        <span className="discipline-match-name">
+                          {item.name}
+                        </span>
+                        <span className="discipline-match-tag">{item.tag}</span>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
             </div>
           </div>
         )}

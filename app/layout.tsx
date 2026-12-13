@@ -1,10 +1,5 @@
 import type { Metadata } from "next";
-import {
-  Inter,
-  JetBrains_Mono,
-  Outfit,
-  Pixelify_Sans,
-} from "next/font/google";
+import { Inter, JetBrains_Mono, Outfit } from "next/font/google";
 import "./globals.css";
 import { MotionProvider } from "./components/layout/MotionProvider";
 import Navbar from "./components/layout/Navbar";
@@ -12,10 +7,9 @@ import Footer from "./components/layout/Footer";
 
 /**
  * Fonts for NeuroTech @ UCSB:
- * - Outfit:         Bold, modern geometric display font for headlines & wordmark
- * - Inter:          Clean, readable body font for paragraphs
+ * - Outfit:         Clean geometric display font for headlines & wordmark
+ * - Inter:          Readable body font for paragraphs
  * - JetBrains Mono: Crisp technical font for navbar, labels, and buttons
- * - Pixelify Sans:  Expressive pixel-tech accent used sparingly on key focal moments
  */
 const outfit = Outfit({
   subsets: ["latin"],
@@ -35,12 +29,6 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const pixelifySans = Pixelify_Sans({
-  subsets: ["latin"],
-  variable: "--font-pixelify-sans",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
   title: "NeuroTech @ UCSB",
   description:
@@ -55,7 +43,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${outfit.variable} ${inter.variable} ${jetbrainsMono.variable} ${pixelifySans.variable}`}
+      className={`${outfit.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body>
         <MotionProvider>

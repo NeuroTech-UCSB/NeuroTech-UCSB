@@ -133,20 +133,51 @@ a.footer-quick-item:hover {
 }
 
 .footer-copy-email-btn {
-  padding: 5px 10px;
-  border-radius: 6px;
-  border: 1px solid rgba(76, 201, 192, 0.32);
-  background-color: rgba(4, 19, 37, 0.55);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(76, 201, 192, 0.36);
+  background-color: rgba(4, 19, 37, 0.6);
   font-family: var(--font-tech);
   font-size: 0.72rem;
   color: var(--color-cyan);
   cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
 }
 
 .footer-copy-email-btn:hover {
   border-color: var(--color-gold);
   color: var(--color-gold);
+}
+
+.footer-copy-email-btn.is-copied {
+  border-color: var(--color-cyan);
+  color: var(--color-text);
+}
+
+/* High-craft transition #7: animated success checkmark draw-in */
+@keyframes check-draw {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.success-check-svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--color-cyan);
+}
+
+.success-check-path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 0;
+  animation: check-draw 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .contact-form {
@@ -244,6 +275,9 @@ a.footer-quick-item:hover {
 
 .contact-status-feedback {
   margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--font-tech);
   font-size: 0.76rem;
   color: var(--color-cyan);

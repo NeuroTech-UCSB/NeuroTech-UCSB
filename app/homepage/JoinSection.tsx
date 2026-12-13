@@ -4,6 +4,24 @@ import type { SiteSettings } from "@/content/types";
 import { ScrollReveal } from "./ScrollReveal";
 import { SignalDivider } from "./SignalDivider";
 
+/**
+ * Restrained ambient micro-nodes floating quietly in the dark closing expanse
+ * (inspired by Open Project's serene dark closing return, adapted to NeuroTech
+ * without any cartoon mascot; pauses cleanly in Motion: Off).
+ */
+const AMBIENT_NODES = [
+  { left: "8%", top: "20%", size: 4, tone: "cyan", delay: "0s" },
+  { left: "18%", top: "74%", size: 3, tone: "soft", delay: "1.4s" },
+  { left: "31%", top: "16%", size: 3, tone: "gold", delay: "2.1s" },
+  { left: "46%", top: "82%", size: 4, tone: "soft", delay: "0.8s" },
+  { left: "62%", top: "24%", size: 3, tone: "cyan", delay: "2.8s" },
+  { left: "74%", top: "68%", size: 4, tone: "gold", delay: "1.1s" },
+  { left: "86%", top: "18%", size: 3, tone: "soft", delay: "0.4s" },
+  { left: "92%", top: "54%", size: 4, tone: "cyan", delay: "2.3s" },
+  { left: "24%", top: "48%", size: 3, tone: "soft", delay: "1.9s" },
+  { left: "55%", top: "44%", size: 3, tone: "cyan", delay: "3.1s" },
+];
+
 interface JoinSectionProps {
   settings: SiteSettings;
 }
@@ -20,6 +38,23 @@ export default function JoinSection({ settings }: JoinSectionProps) {
       className="join-section"
     >
       <div className="film-grain" aria-hidden="true" />
+
+      {/* Quiet drifting micro-nodes in the dark closing band */}
+      <div className="join-nodes-field" aria-hidden="true">
+        {AMBIENT_NODES.map((node, index) => (
+          <span
+            key={index}
+            className={`join-micro-node join-node-${node.tone}`}
+            style={{
+              left: node.left,
+              top: node.top,
+              width: `${node.size}px`,
+              height: `${node.size}px`,
+              animationDelay: node.delay,
+            }}
+          />
+        ))}
+      </div>
 
       <div className="section-container">
         <ScrollReveal direction="up">
@@ -61,9 +96,9 @@ export default function JoinSection({ settings }: JoinSectionProps) {
                   <span aria-hidden="true">→</span>
                 </Link>
               ) : (
-                <span className="join-status-note">
-                  Application form opens in early fall
-                </span>
+                <p className="join-plain-status">
+                  Recruitment opens in early fall quarter.
+                </p>
               )}
 
               {instagram?.href && (
@@ -71,9 +106,12 @@ export default function JoinSection({ settings }: JoinSectionProps) {
                   href={instagram.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="join-instagram-link"
+                  className="join-instagram-link learn-more-hover"
                 >
-                  Follow {instagram.handle} for updates ↗
+                  <span>Follow {instagram.handle} for updates</span>
+                  <span className="learn-more-arrow" aria-hidden="true">
+                    ↗
+                  </span>
                 </a>
               )}
             </div>

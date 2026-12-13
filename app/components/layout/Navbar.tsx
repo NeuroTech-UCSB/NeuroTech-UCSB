@@ -132,6 +132,7 @@ export default function Navbar() {
         <Link href="/" className="nav-brand">
           <span
             className="nav-logo-slot"
+            aria-hidden="true"
             title="Temporary logo slot — swap with official NeuroTech @ UCSB logo"
           >
             LOGO
@@ -168,7 +169,16 @@ export default function Navbar() {
               className={`nav-motion-dot ${reducedMotion ? "is-off" : ""}`}
               aria-hidden="true"
             />
-            {reducedMotion ? "Motion: Off" : "Motion: On"}
+            <span className="text-swap-slot">
+              <span
+                className={`text-swap-track ${
+                  reducedMotion ? "is-swapped" : ""
+                }`}
+              >
+                <span aria-hidden={reducedMotion}>Motion: On</span>
+                <span aria-hidden={!reducedMotion}>Motion: Off</span>
+              </span>
+            </span>
           </button>
 
           {joinIsExternal ? (

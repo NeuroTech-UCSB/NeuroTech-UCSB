@@ -52,7 +52,6 @@
   --font-heading: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-tech: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
-  --font-pixel: var(--font-pixelify-sans), ui-sans-serif, system-ui, sans-serif;
 
   /* Spacing rhythm */
   --page-max-width: 1360px;

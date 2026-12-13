@@ -178,6 +178,7 @@
 
 .hero-title-accent {
   color: var(--color-gold);
+  white-space: nowrap;
 }
 
 .hero-tagline {
@@ -243,7 +244,25 @@
   border-top: 1px solid var(--border-subtle);
 }
 
-/* Scroll-linked dual horizontal discipline ribbon */
+/* Continuous dual-direction marquee ribbon (pauses gently on hover) */
+@keyframes marquee-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .kinetic-ribbon-wrap {
   overflow: hidden;
   border-bottom: 1px solid var(--border-subtle);
@@ -252,22 +271,66 @@
   user-select: none;
 }
 
-.kinetic-ribbon-track {
-  display: flex;
-  gap: 28px;
-  white-space: nowrap;
-  will-change: transform;
+.marquee-row {
+  overflow: hidden;
+  width: 100%;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000000 9%,
+    #000000 91%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000000 9%,
+    #000000 91%,
+    transparent 100%
+  );
 }
 
-.kinetic-ribbon-track + .kinetic-ribbon-track {
+.marquee-row + .marquee-row {
   margin-top: 10px;
 }
 
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.marquee-left {
+  animation: marquee-left 42s linear infinite;
+}
+
+.marquee-right {
+  animation: marquee-right 48s linear infinite;
+}
+
+.kinetic-ribbon-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
 .kinetic-ribbon-item {
+  display: inline-flex;
+  align-items: center;
   font-family: var(--font-tech);
   font-size: 0.82rem;
   letter-spacing: 0.12em;
-  color: rgba(147, 180, 212, 0.6);
+  color: rgba(147, 180, 212, 0.65);
+  white-space: nowrap;
+}
+
+.kinetic-ribbon-dot {
+  margin: 0 20px;
+  opacity: 0.45;
 }
 
 .kinetic-ribbon-item.is-accent {
@@ -297,6 +360,25 @@
   max-width: 240px;
 }
 
+/* Custom NeuroTech neural sine-wave underline accent */
+.wave-underline-word {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 8px;
+}
+
+.wave-underline-svg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 10px;
+  color: var(--color-cyan);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
 .mission-motto-bar {
   margin-top: 32px;
   padding-top: 20px;
@@ -307,10 +389,11 @@
 }
 
 .mission-motto-code {
-  font-family: var(--font-pixel);
-  font-size: 1.75rem;
+  font-family: var(--font-heading);
+  font-size: 1.55rem;
+  font-weight: 800;
   color: var(--color-gold);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
 }
 
 .mission-motto-words {
@@ -319,43 +402,57 @@
   color: var(--color-cyan);
 }
 
-/* Clean architectural pillar rows (no repetitive identical rounded boxes) */
-.mission-pillars-list {
-  border-top: 1px solid var(--border-subtle);
+/* Calm architectural B.M.I. cards with fixed padding (zero layout shift!) and gentle 3D tilt */
+.mission-pillars-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-.mission-pillar-row {
+.mission-pillar-card {
   display: grid;
-  grid-template-columns: 52px 1fr;
-  gap: 20px;
-  padding: 28px 12px 28px 0;
-  border-bottom: 1px solid var(--border-subtle);
-  transition: padding-left 0.2s ease, background-color 0.2s ease;
+  grid-template-columns: 48px 1fr;
+  gap: 18px;
+  padding: 24px 26px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--color-gold);
+  background-color: rgba(10, 43, 82, 0.42);
+  box-shadow: 0 18px 36px -22px rgba(2, 9, 20, 0.85);
+  transform-style: preserve-3d;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s ease,
+    box-shadow 0.24s ease;
+  will-change: transform;
 }
 
-.mission-pillar-row:hover {
-  padding-left: 12px;
-  background-color: rgba(10, 43, 82, 0.35);
+.mission-pillar-card:hover {
+  border-color: rgba(76, 201, 192, 0.34);
+  border-left-color: var(--color-cyan);
+  box-shadow: 0 24px 46px -20px rgba(2, 9, 20, 0.92);
 }
 
 .mission-pillar-letter {
-  font-family: var(--font-pixel);
+  font-family: var(--font-heading);
   font-size: 2rem;
+  font-weight: 800;
   line-height: 1;
+  letter-spacing: -0.02em;
   color: var(--color-gold);
 }
 
 .mission-pillar-title {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 1.4rem;
+  font-size: 1.35rem;
   font-weight: 700;
   color: var(--color-text);
 }
 
 .mission-pillar-desc {
   margin: 8px 0 0;
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   line-height: 1.65;
   color: var(--color-text-muted);
 }
@@ -371,8 +468,8 @@
 
 .projects-section {
   position: relative;
-  scroll-margin-top: 72px;
-  padding: 88px 0 112px;
+  scroll-margin-top: 96px;
+  padding: 108px 0 112px;
 }
 
 .section-header-row {
@@ -402,7 +499,7 @@
   align-items: start;
 }
 
-/* Left project selector on light surface */
+/* Left project selector on light surface (calm tonal highlight, zero harsh flash) */
 .projects-tablist-light {
   border-top: 1px solid var(--color-border-light);
 }
@@ -411,22 +508,40 @@
   position: relative;
   display: block;
   width: 100%;
-  padding: 18px 16px 18px 18px;
+  padding: 18px 18px 18px 22px;
   border: none;
   border-bottom: 1px solid var(--color-border-light);
   background: transparent;
   text-align: left;
   cursor: pointer;
-  transition: background-color 0.18s ease, padding-left 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color 0.24s ease;
 }
 
 .project-tab-light:hover {
-  background-color: var(--color-surface-blue);
+  background-color: rgba(234, 244, 255, 0.65);
 }
 
 .project-tab-light.is-active {
-  background-color: var(--color-bg-navy);
-  padding-left: 26px;
+  background-color: var(--color-surface-blue);
+}
+
+/* Per-project accent tinting (staying strictly inside the club Figma palette) */
+.project-tone-gold {
+  --proj-rail: #d89220;
+  --proj-badge: var(--color-gold);
+  --proj-top-border: var(--color-gold);
+}
+
+.project-tone-cyan {
+  --proj-rail: #16867f;
+  --proj-badge: var(--color-cyan);
+  --proj-top-border: var(--color-cyan);
+}
+
+.project-tone-cobalt {
+  --proj-rail: var(--color-primary);
+  --proj-badge: #7ab3f0;
+  --proj-top-border: #3d70b0;
 }
 
 .project-tab-rail-light {
@@ -435,13 +550,14 @@
   bottom: 0;
   left: 0;
   width: 4px;
-  background-color: var(--color-gold);
-  opacity: 0;
-  transition: opacity 0.18s ease;
+  background-color: var(--proj-rail, var(--color-primary));
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.24s ease;
 }
 
 .project-tab-light.is-active .project-tab-rail-light {
-  opacity: 1;
+  transform: scaleY(1);
 }
 
 .project-tab-top {
@@ -456,25 +572,25 @@
   font-family: var(--font-heading);
   font-size: 1.3rem;
   font-weight: 700;
-  color: var(--color-ink-light);
-  transition: color 0.18s ease;
+  color: var(--color-ink-light-muted);
+  transition: color 0.2s ease;
 }
 
+.project-tab-light:hover .project-tab-title-light,
 .project-tab-light.is-active .project-tab-title-light {
-  color: var(--color-text);
+  color: var(--color-ink-light);
 }
 
 .project-tab-arrow-light {
   font-family: var(--font-tech);
-  font-size: 0.82rem;
+  font-size: 0.85rem;
   color: var(--color-primary);
-  opacity: 0.45;
-  transition: transform 0.18s ease, opacity 0.18s ease, color 0.18s ease;
+  opacity: 0.35;
+  transition: transform 0.22s ease, opacity 0.22s ease;
 }
 
 .project-tab-light.is-active .project-tab-arrow-light {
   opacity: 1;
-  color: var(--color-gold);
   transform: translateX(4px);
 }
 
@@ -485,17 +601,108 @@
   color: var(--color-ink-light-muted);
 }
 
-.project-tab-light.is-active .project-tab-skills-light {
-  color: var(--color-text-muted);
-}
-
-/* Right stage: dark-navy engineering schematic panel on clean light surface */
+/* Right stage: dark-navy engineering schematic panel with smooth 3D tilt */
 .project-stage-card {
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border-light);
+  border-top: 3px solid var(--proj-top-border, var(--color-cyan));
   background-color: #ffffff;
   box-shadow: var(--shadow-light-card);
   overflow: hidden;
+  transition: border-top-color 0.35s ease;
+}
+
+.project-stage-tilt {
+  transform-style: preserve-3d;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Two-layer NeuroTech Oscilloscope Signal Sweep transition (~580ms) */
+@keyframes sweep-reveal-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes sweep-wipe-out {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+
+@keyframes sweep-beam-travel {
+  0% {
+    left: -2%;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    left: 102%;
+    opacity: 0;
+  }
+}
+
+@keyframes details-soft-fade {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.diagram-layer {
+  position: absolute;
+  inset: 24px 28px 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.diagram-layer-outgoing {
+  z-index: 2;
+  animation: sweep-wipe-out 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.diagram-layer-incoming {
+  z-index: 3;
+  animation: sweep-reveal-in 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.oscilloscope-sweep-beam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 44px;
+  margin-left: -42px;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(76, 201, 192, 0.14) 72%,
+    rgba(76, 201, 192, 0.92) 96%,
+    #ffffff 100%
+  );
+  animation: sweep-beam-travel 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.project-details-fade {
+  animation: details-soft-fade 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes panel-swap {
@@ -549,12 +756,20 @@
   justify-content: space-between;
   gap: 12px;
   font-family: var(--font-tech);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.project-diagram-caption > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .project-diagram-badge {
-  color: var(--color-cyan);
+  color: var(--proj-badge, var(--color-cyan));
+  flex-shrink: 0;
+  transition: color 0.3s ease;
 }
 
 .project-details-light {
@@ -749,15 +964,92 @@
   color: var(--color-primary);
 }
 
+.discipline-highlight-row {
+  padding: 14px 16px;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-sm);
+  background-color: #ffffff;
+}
+
+/* High-craft transition #19: Learn more hover underline & arrow glide */
+.learn-more-hover {
+  position: relative;
+  border-bottom-color: transparent;
+}
+
+.learn-more-hover::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0.35);
+  transform-origin: left center;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.learn-more-hover:hover::after {
+  transform: scaleX(1);
+}
+
+.learn-more-arrow {
+  display: inline-block;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.learn-more-hover:hover .learn-more-arrow {
+  transform: translateX(4px);
+}
+
 /* ----------------------------------------------------------------------------
    5. JOIN THE CLUB (Clean Return to Deep Midnight #041325 — No Bloated Box)
    ---------------------------------------------------------------------------- */
 
 .join-section {
   position: relative;
+  overflow: hidden;
   scroll-margin-top: 72px;
   background-color: var(--color-bg-deep);
   padding: 104px 0 88px;
+}
+
+/* Quiet drifting micro-nodes in the dark closing band */
+@keyframes micro-node-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.28;
+  }
+  50% {
+    transform: translate3d(6px, -10px, 0);
+    opacity: 0.65;
+  }
+}
+
+.join-nodes-field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.join-micro-node {
+  position: absolute;
+  border-radius: 1px;
+  animation: micro-node-drift 7s ease-in-out infinite;
+}
+
+.join-node-cyan {
+  background-color: var(--color-cyan);
+}
+
+.join-node-gold {
+  background-color: var(--color-gold);
+}
+
+.join-node-soft {
+  background-color: rgba(212, 226, 241, 0.55);
 }
 
 .join-inner {
@@ -807,16 +1099,11 @@
   transform: translateY(-2px);
 }
 
-.join-status-note {
-  display: inline-flex;
-  align-items: center;
-  padding: 12px 18px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-cyan);
-  background-color: var(--color-bg-navy);
+.join-plain-status {
+  margin: 0;
   font-family: var(--font-tech);
-  font-size: 0.8rem;
-  color: var(--color-text);
+  font-size: 0.84rem;
+  color: var(--color-text-muted);
 }
 
 .join-instagram-link {

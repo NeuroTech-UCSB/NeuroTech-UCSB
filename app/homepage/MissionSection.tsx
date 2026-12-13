@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import type { MouseEvent } from "react";
 import type { HomepageContent } from "@/content/types";
 import { useMotionPreference } from "@/app/components/layout/MotionProvider";
 import { ScrollReveal } from "./ScrollReveal";
@@ -8,12 +8,13 @@ import { SignalDivider } from "./SignalDivider";
 
 /**
  * ============================================================================
- * MISSION SECTION — Kinetic Scroll Ribbon + Build / Mentor / Impact
+ * MISSION SECTION — Constant Dual-Direction Skill Marquee + Build/Mentor/Impact
  * ============================================================================
  *
- * - Dual horizontal typography ribbon shifts opposite directions as you scroll
- * - Clean architectural Build · Mentor · Impact rows (no repetitive card boxes)
- * - Ends with a sweeping curved horizon shifting smoothly into the Light Band
+ * - Row 1 glides continuously left (Engineering, Hardware & Signal Processing)
+ * - Row 2 glides continuously right (Biopsych, Research & Publishing)
+ * - B.M.I. cards use fixed padding (zero layout shift!) and a subtle, calm
+ *   3D card tilt on hover — clearly informational, never styled like buttons
  */
 
 interface MissionSectionProps {
@@ -22,80 +23,65 @@ interface MissionSectionProps {
 
 export default function MissionSection({ data }: MissionSectionProps) {
   const { reducedMotion } = useMotionPreference();
-  const sectionRef = useRef<HTMLElement>(null);
-  const topTrackRef = useRef<HTMLDivElement>(null);
-  const bottomTrackRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const section = sectionRef.current;
-    const topTrack = topTrackRef.current;
-    const bottomTrack = bottomTrackRef.current;
-    if (!section || !topTrack || !bottomTrack) return;
+  const handleCardMove = (event: MouseEvent<HTMLElement>) => {
+    if (reducedMotion) return;
+    const card = event.currentTarget;
+    const rect = card.getBoundingClientRect();
+    const nx = (event.clientX - rect.left) / rect.width - 0.5;
+    const ny = (event.clientY - rect.top) / rect.height - 0.5;
+    const rotateX = (-ny * 4).toFixed(2);
+    const rotateY = (nx * 5).toFixed(2);
+    card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+  };
 
-    if (reducedMotion) {
-      topTrack.style.transform = "";
-      bottomTrack.style.transform = "";
-      return;
-    }
-
-    let rafId = 0;
-    const update = () => {
-      const rect = section.getBoundingClientRect();
-      const total = window.innerHeight + rect.height;
-      const progress = Math.max(
-        0,
-        Math.min(1, (window.innerHeight - rect.top) / Math.max(1, total))
-      );
-
-      // Opposite horizontal motion directly coupled to scroll position
-      const shiftA = -40 - progress * 220;
-      const shiftB = -240 + progress * 200;
-      topTrack.style.transform = `translate3d(${shiftA.toFixed(1)}px, 0, 0)`;
-      bottomTrack.style.transform = `translate3d(${shiftB.toFixed(1)}px, 0, 0)`;
-    };
-
-    const onScroll = () => {
-      cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, [reducedMotion]);
-
-  const repeatedItems = [...data.tickerItems, ...data.tickerItems, ...data.tickerItems];
+  const handleCardLeave = (event: MouseEvent<HTMLElement>) => {
+    event.currentTarget.style.transform =
+      "perspective(900px) rotateX(0deg) rotateY(0deg)";
+  };
 
   return (
-    <section
-      ref={sectionRef}
-      aria-labelledby="mission-heading"
-      className="mission-section"
-    >
-      {/* Dual scroll-coupled horizontal discipline ticker */}
+    <section aria-labelledby="mission-heading" className="mission-section">
+      {/* Continuous dual-direction interdisciplinary marquee */}
       <div className="kinetic-ribbon-wrap" aria-hidden="true">
-        <div ref={topTrackRef} className="kinetic-ribbon-track">
-          {repeatedItems.map((item, idx) => (
-            <span
-              key={`row1-${idx}`}
-              className={`kinetic-ribbon-item ${idx % 3 === 0 ? "is-accent" : ""}`}
-            >
-              {item} ·
-            </span>
-          ))}
+        <div className="marquee-row">
+          <div className="marquee-track marquee-left">
+            {[0, 1].map((copy) => (
+              <div key={`left-${copy}`} className="marquee-group">
+                {data.tickerRowLeft.map((item, idx) => (
+                  <span
+                    key={`l-${copy}-${idx}`}
+                    className={`kinetic-ribbon-item ${
+                      idx % 3 === 0 ? "is-accent" : ""
+                    }`}
+                  >
+                    {item}
+                    <span className="kinetic-ribbon-dot">·</span>
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
-        <div ref={bottomTrackRef} className="kinetic-ribbon-track">
-          {repeatedItems.map((item, idx) => (
-            <span
-              key={`row2-${idx}`}
-              className={`kinetic-ribbon-item ${idx % 4 === 1 ? "is-gold" : ""}`}
-            >
-              {item} ·
-            </span>
-          ))}
+
+        <div className="marquee-row">
+          <div className="marquee-track marquee-right">
+            {[0, 1].map((copy) => (
+              <div key={`right-${copy}`} className="marquee-group">
+                {data.tickerRowRight.map((item, idx) => (
+                  <span
+                    key={`r-${copy}-${idx}`}
+                    className={`kinetic-ribbon-item ${
+                      idx % 3 === 1 ? "is-gold" : ""
+                    }`}
+                  >
+                    {item}
+                    <span className="kinetic-ribbon-dot">·</span>
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -105,7 +91,24 @@ export default function MissionSection({ data }: MissionSectionProps) {
             <ScrollReveal direction="left" className="mission-lead">
               <SignalDivider className="mission-divider" />
               <h2 id="mission-heading" className="section-heading">
-                {data.heading}
+                <span className="wave-underline-word">
+                  Real biosignals.
+                  <svg
+                    className="wave-underline-svg"
+                    viewBox="0 0 220 12"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M 2 7 Q 18 1 34 7 T 66 7 T 98 7 T 130 7 T 162 7 T 194 7 T 218 7"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.4"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </span>{" "}
+                Student-built hardware.
               </h2>
               <p className="section-intro">{data.body}</p>
 
@@ -115,10 +118,14 @@ export default function MissionSection({ data }: MissionSectionProps) {
               </div>
             </ScrollReveal>
 
-            <div className="mission-pillars-list">
+            <div className="mission-pillars-stack">
               {data.pillars.map((pillar, index) => (
                 <ScrollReveal key={pillar.id} delayMs={index * 90} direction="up">
-                  <div className="mission-pillar-row">
+                  <article
+                    onMouseMove={handleCardMove}
+                    onMouseLeave={handleCardLeave}
+                    className="mission-pillar-card"
+                  >
                     <span className="mission-pillar-letter" aria-hidden="true">
                       {pillar.code}
                     </span>
@@ -126,7 +133,7 @@ export default function MissionSection({ data }: MissionSectionProps) {
                       <h3 className="mission-pillar-title">{pillar.title}</h3>
                       <p className="mission-pillar-desc">{pillar.description}</p>
                     </div>
-                  </div>
+                  </article>
                 </ScrollReveal>
               ))}
             </div>

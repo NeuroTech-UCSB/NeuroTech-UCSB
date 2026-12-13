@@ -44,6 +44,10 @@ body {
   outline-offset: 3px;
 }
 
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
 /* Keyboard-only "Skip to main content" link */
 .skip-to-content {
   position: fixed;

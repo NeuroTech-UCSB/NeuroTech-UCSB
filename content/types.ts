@@ -78,15 +78,15 @@ export interface FocusPillar {
 
 export interface ProjectPreview {
   id: string;
-  /** Optional photo path inside /public/images/ if club photos are added later */
   imageSrc: string | null;
   imageAlt: string;
   schematicVariant: ProjectSchematicVariant;
+  /** Subtle per-project accent from the club Figma palette */
+  accentTone: "cyan" | "gold" | "cobalt";
   title: string;
   shortTag: string;
   skills: string;
   summary: string;
-  /** Concrete key specs / pipeline summary shown under the diagram */
   diagramFooter: string;
   href: string;
 }
@@ -97,7 +97,10 @@ export interface DisciplineTrack {
   majors: string;
   description: string;
   skillsList: string[];
+  /** Active project IDs using this discipline (can be empty for non-project teams like Publishing) */
   projectIds: string[];
+  /** Optional club team note shown when this discipline connects to a non-project wing */
+  teamHighlights?: { name: string; tag: string }[];
 }
 
 export interface HomepageContent {
@@ -110,7 +113,8 @@ export interface HomepageContent {
     bottomLine: string;
   };
   whatWeDo: {
-    tickerItems: string[];
+    tickerRowLeft: string[];
+    tickerRowRight: string[];
     mottoShort: string;
     mottoFull: string;
     heading: string;

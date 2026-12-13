@@ -71,7 +71,10 @@ export default function HeroSection({ hero }: HeroSectionProps) {
       <div ref={contentRef} className="hero-content">
         <p className="hero-location-line">{hero.bottomLine}</p>
 
-        <h1 className="hero-title">
+        <h1
+          className="hero-title"
+          aria-label={`${hero.brandPrimary} ${hero.brandSecondary}`}
+        >
           {hero.brandPrimary}{" "}
           <span className="hero-title-accent">{hero.brandSecondary}</span>
         </h1>
