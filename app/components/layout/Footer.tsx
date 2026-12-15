@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import {
   ENABLE_SUBPAGE_LINKS,
@@ -8,6 +9,7 @@ import {
   getSiteSettings,
 } from "@/content/get-content";
 import { SignalDivider } from "@/app/homepage/SignalDivider";
+import { ClubLogo } from "./ClubLogo";
 import { useMotionPreference } from "./MotionProvider";
 import "./footer.css";
 
@@ -18,10 +20,23 @@ const CONTACT_TOPICS = [
   "Sponsorship & Events",
 ];
 
+/**
+ * Pages that show the full footer with the embedded "Contact us" email composer.
+ * All other pages (such as `/projects`) automatically show the slim compact footer.
+ */
+const FULL_FOOTER_PATHS = ["/", "/about"];
+
 export default function Footer() {
+  const pathname = usePathname() ?? "/";
   const navGroups = getMainNavigation();
   const settings = getSiteSettings();
   const { reducedMotion, toggleMotion } = useMotionPreference();
+
+  const showFullFooter = FULL_FOOTER_PATHS.some((path) =>
+    path === "/"
+      ? pathname === "/"
+      : pathname === path || pathname.startsWith(`${path}/`)
+  );
 
   const [name, setName] = useState("");
   const [topic, setTopic] = useState(CONTACT_TOPICS[0]);
@@ -54,6 +69,88 @@ export default function Footer() {
     setLaunchedDraft(true);
   };
 
+  if (!showFullFooter) {
+    return (
+      <footer id="contact" className="site-footer site-footer-compact">
+        <div className="footer-compact-container">
+          <div className="footer-compact-main">
+            <Link href="/" className="footer-brand-link">
+              <ClubLogo size={28} />
+              <span className="footer-compact-brand">
+                NeuroTech <span className="nav-brand-accent">@ UCSB</span>
+              </span>
+            </Link>
+
+            <nav aria-label="Footer sections" className="footer-compact-nav">
+              <Link href="/" className="footer-quick-item">
+                Home
+              </Link>
+              {navGroups.map((group) =>
+                (ENABLE_SUBPAGE_LINKS || group.isDirectLink) && group.href ? (
+                  <Link
+                    key={group.id}
+                    href={group.href}
+                    className="footer-quick-item"
+                  >
+                    {group.label}
+                  </Link>
+                ) : (
+                  <span key={group.id} className="footer-quick-item">
+                    {group.label}
+                  </span>
+                )
+              )}
+              <Link href="/#contact" className="footer-quick-item">
+                Contact
+              </Link>
+            </nav>
+
+            <div className="footer-compact-socials">
+              {settings.socials
+                .filter((social) => Boolean(social.href))
+                .map((social) => (
+                  <a
+                    key={social.id}
+                    href={social.href as string}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="footer-compact-social-link"
+                  >
+                    <span>{social.label}</span>
+                    <span className="footer-social-arrow" aria-hidden="true">
+                      ↗
+                    </span>
+                  </a>
+                ))}
+            </div>
+          </div>
+
+          <div className="footer-compact-bottom">
+            <p className="footer-copyright">
+              &copy; {new Date().getFullYear()} {settings.clubName} ·{" "}
+              <a href={`mailto:${clubEmail}`} className="footer-compact-email">
+                {clubEmail}
+              </a>
+            </p>
+
+            <button
+              type="button"
+              onClick={toggleMotion}
+              aria-pressed={reducedMotion}
+              className="nav-motion-button"
+            >
+              <span
+                className={`nav-motion-dot ${reducedMotion ? "is-off" : ""}`}
+                aria-hidden="true"
+              />
+              {reducedMotion ? "Reduced motion active" : "Motion enabled — Pause"}
+            </button>
+          </div>
+        </div>
+      </footer>
+    );
+  }
+
   return (
     <footer id="contact" className="site-footer">
       <div className="footer-container">
@@ -63,47 +160,37 @@ export default function Footer() {
           {/* Left column: Brand, compact section links, and confirmed socials */}
           <div className="footer-info-column">
             <Link href="/" className="footer-brand-link">
+              <ClubLogo size={32} />
               <span className="footer-brand-name">
                 NeuroTech <span className="nav-brand-accent">@ UCSB</span>
               </span>
             </Link>
 
             <p className="footer-description">
-              Student neurotechnology organization at the {settings.university}.
-              Designing brain-computer interfaces, open neural hardware, and
-              interdisciplinary research on campus.
+              A student-run neurotechnology organization at the{" "}
+              {settings.university}. Undergraduates across engineering,
+              neuroscience, computer science, and writing build neural hardware
+              and run research together on campus.
             </p>
 
-            {/* Compact top-level links (only uses <nav> landmark when links are active) */}
-            {ENABLE_SUBPAGE_LINKS ? (
-              <nav aria-label="Footer sections" className="footer-quick-nav">
-                {navGroups.map((group) =>
-                  group.href ? (
-                    <Link
-                      key={group.id}
-                      href={group.href}
-                      className="footer-quick-item"
-                    >
-                      {group.label}
-                    </Link>
-                  ) : (
-                    <span key={group.id} className="footer-quick-item">
-                      {group.label}
-                    </span>
-                  )
-                )}
-              </nav>
-            ) : (
-              <div className="footer-quick-nav">
-                {navGroups.map((group) => (
+            <nav aria-label="Footer sections" className="footer-quick-nav">
+              {navGroups.map((group) =>
+                (ENABLE_SUBPAGE_LINKS || group.isDirectLink) && group.href ? (
+                  <Link
+                    key={group.id}
+                    href={group.href}
+                    className="footer-quick-item"
+                  >
+                    {group.label}
+                  </Link>
+                ) : (
                   <span key={group.id} className="footer-quick-item">
                     {group.label}
                   </span>
-                ))}
-              </div>
-            )}
+                )
+              )}
+            </nav>
 
-            {/* Confirmed social links (Instagram & LinkedIn) */}
             <div className="footer-socials">
               {settings.socials
                 .filter((social) => Boolean(social.href))

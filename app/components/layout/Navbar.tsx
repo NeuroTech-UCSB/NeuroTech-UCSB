@@ -2,9 +2,20 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { ENABLE_SUBPAGE_LINKS, getMainNavigation, getSiteSettings } from "@/content/get-content";
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type KeyboardEvent as ReactKeyboardEvent,
+} from "react";
+import {
+  ENABLE_SUBPAGE_LINKS,
+  getMainNavigation,
+  getSiteSettings,
+} from "@/content/get-content";
 import type { NavChildItem, NavGroup } from "@/content/types";
+import { ClubLogo } from "./ClubLogo";
 import { useMotionPreference } from "./MotionProvider";
 import "./navbar.css";
 
@@ -34,7 +45,6 @@ export default function Navbar() {
   );
   const scrolled = scrollY > 32;
 
-  // Detect when the fixed navbar is positioned over a light-surface band (`[data-nav-theme="light"]`)
   const [overLight, setOverLight] = useState(false);
 
   useEffect(() => {
@@ -75,6 +85,7 @@ export default function Navbar() {
   const [dropdownState, setDropdownState] = useState<{
     path: string;
     id: string;
+    viaHover: boolean;
   } | null>(null);
   const [mobileState, setMobileState] = useState<{
     path: string;
@@ -83,13 +94,28 @@ export default function Navbar() {
 
   const openDropdown =
     dropdownState?.path === pathname ? dropdownState.id : null;
+  const openViaHover = Boolean(
+    dropdownState?.path === pathname && dropdownState.viaHover
+  );
   const mobileOpen = mobileState.path === pathname && mobileState.open;
 
-  const setOpenDropdown = (id: string | null) => {
-    setDropdownState(id ? { path: pathname, id } : null);
+  const setOpenDropdown = (id: string | null, viaHover = false) => {
+    setDropdownState(id ? { path: pathname, id, viaHover } : null);
   };
   const setMobileOpen = (open: boolean) => {
     setMobileState({ path: pathname, open });
+  };
+
+  const isGroupCurrent = (group: NavGroup) => {
+    if (group.id === "about") return pathname === "/about";
+    if (group.id === "projects") {
+      return pathname === "/projects" || pathname.startsWith("/projects/");
+    }
+    if (group.id === "explore") return pathname === "/explore";
+    if (group.id === "publishing") {
+      return pathname.startsWith("/publications");
+    }
+    return false;
   };
 
   const navRef = useRef<HTMLElement>(null);
@@ -128,34 +154,47 @@ export default function Navbar() {
       }`}
     >
       <nav aria-label="Primary navigation" className="site-navbar">
-        {/* Top-left official logo slot (swap the span for <Image> once final club logo arrives) */}
+        {/* Top-left official club logo (app/icon.png via ClubLogo) */}
         <Link href="/" className="nav-brand">
-          <span
-            className="nav-logo-slot"
-            aria-hidden="true"
-            title="Temporary logo slot — swap with official NeuroTech @ UCSB logo"
-          >
-            LOGO
-          </span>
+          <ClubLogo size={36} />
           <span className="nav-brand-name">
             NeuroTech <span className="nav-brand-accent">@ UCSB</span>
           </span>
         </Link>
 
-        {/* Desktop navigation — matches Figma IA */}
+        {/* Desktop navigation */}
         <div className="nav-desktop">
-          {navGroups.map((group) => (
-            <DesktopDropdown
-              key={group.id}
-              group={group}
-              isOpen={openDropdown === group.id}
-              onOpen={() => setOpenDropdown(group.id)}
-              onToggle={() =>
-                setOpenDropdown(openDropdown === group.id ? null : group.id)
-              }
-              onClose={() => setOpenDropdown(null)}
-            />
-          ))}
+          {navGroups.map((group) =>
+            group.isDirectLink && group.href ? (
+              <Link
+                key={group.id}
+                href={group.href}
+                aria-current={pathname === group.href ? "page" : undefined}
+                className={`nav-direct-link ${
+                  pathname === group.href ? "is-current" : ""
+                }`}
+              >
+                {group.label}
+              </Link>
+            ) : (
+              <DesktopDropdown
+                key={group.id}
+                group={group}
+                isOpen={openDropdown === group.id}
+                isCurrent={isGroupCurrent(group)}
+                currentPath={pathname}
+                onOpenHover={() => setOpenDropdown(group.id, true)}
+                onTriggerClick={() => {
+                  if (openDropdown === group.id && !openViaHover) {
+                    setOpenDropdown(null);
+                  } else {
+                    setOpenDropdown(group.id, false);
+                  }
+                }}
+                onClose={() => setOpenDropdown(null)}
+              />
+            )
+          )}
 
           <div className="nav-divider" aria-hidden="true" />
 
@@ -191,9 +230,12 @@ export default function Navbar() {
               Join <span aria-hidden="true">↗</span>
             </a>
           ) : (
-            <a href="#join" className="nav-join-button">
+            <Link
+              href={pathname === "/" ? "#join" : "/#join"}
+              className="nav-join-button"
+            >
               Join
-            </a>
+            </Link>
           )}
         </div>
 
@@ -249,21 +291,39 @@ export default function Navbar() {
       {mobileOpen && (
         <div id="mobile-nav-drawer" className="nav-mobile-drawer">
           <div className="nav-mobile-inner">
-            {navGroups.map((group) => (
-              <div key={group.id} className="nav-mobile-group">
-                <p className="nav-mobile-group-title">{group.label}</p>
-                <ul className="nav-mobile-list">
-                  {group.items.map((item) => (
-                    <li key={`${group.id}-${item.label}`}>
-                      <MobileMenuItem
-                        item={item}
-                        onClose={() => setMobileOpen(false)}
-                      />
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+            {navGroups.map((group) =>
+              group.isDirectLink && group.href ? (
+                <div key={group.id} className="nav-mobile-group">
+                  <Link
+                    href={group.href}
+                    aria-current={pathname === group.href ? "page" : undefined}
+                    onClick={() => setMobileOpen(false)}
+                    className={`nav-mobile-direct-link ${
+                      pathname === group.href ? "is-current" : ""
+                    }`}
+                  >
+                    <span>{group.label}</span>
+                    <span className="nav-external-arrow" aria-hidden="true">
+                      →
+                    </span>
+                  </Link>
+                </div>
+              ) : (
+                <div key={group.id} className="nav-mobile-group">
+                  <p className="nav-mobile-group-title">{group.label}</p>
+                  <ul className="nav-mobile-list">
+                    {group.items.map((item) => (
+                      <li key={`${group.id}-${item.label}`}>
+                        <MobileMenuItem
+                          item={item}
+                          onClose={() => setMobileOpen(false)}
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )
+            )}
 
             {joinIsExternal ? (
               <a
@@ -276,13 +336,13 @@ export default function Navbar() {
                 Join the Club <span aria-hidden="true">↗</span>
               </a>
             ) : (
-              <a
-                href="#join"
+              <Link
+                href={pathname === "/" ? "#join" : "/#join"}
                 onClick={() => setMobileOpen(false)}
                 className="nav-join-button nav-mobile-join"
               >
                 Join the Club
-              </a>
+              </Link>
             )}
           </div>
         </div>
@@ -294,30 +354,48 @@ export default function Navbar() {
 function DesktopDropdown({
   group,
   isOpen,
-  onOpen,
-  onToggle,
+  isCurrent,
+  currentPath,
+  onOpenHover,
+  onTriggerClick,
   onClose,
 }: {
   group: NavGroup;
   isOpen: boolean;
-  onOpen: () => void;
-  onToggle: () => void;
+  isCurrent: boolean;
+  currentPath: string;
+  onOpenHover: () => void;
+  onTriggerClick: () => void;
   onClose: () => void;
 }) {
   const menuId = `nav-menu-${group.id}`;
+  const isWide = group.items.length > 4;
+
+  const handleKeyDown = (event: ReactKeyboardEvent<HTMLButtonElement>) => {
+    if (event.key === "ArrowDown" && !isOpen) {
+      event.preventDefault();
+      onTriggerClick();
+    } else if (event.key === "Escape" && isOpen) {
+      event.preventDefault();
+      onClose();
+    }
+  };
 
   return (
     <div
       className="nav-dropdown-wrapper"
-      onMouseEnter={onOpen}
+      onMouseEnter={onOpenHover}
       onMouseLeave={onClose}
     >
       <button
         type="button"
-        onClick={onToggle}
+        onClick={onTriggerClick}
+        onKeyDown={handleKeyDown}
         aria-expanded={isOpen}
         aria-controls={menuId}
-        className={`nav-dropdown-trigger ${isOpen ? "is-open" : ""}`}
+        className={`nav-dropdown-trigger ${isOpen ? "is-open" : ""} ${
+          isCurrent ? "is-current" : ""
+        }`}
       >
         <span>{group.label}</span>
         <svg
@@ -333,12 +411,22 @@ function DesktopDropdown({
       </button>
 
       {isOpen && (
-        <div id={menuId} className="nav-dropdown-panel-wrap">
+        <div
+          id={menuId}
+          className={`nav-dropdown-panel-wrap ${isWide ? "is-wide" : ""}`}
+        >
           <div className="nav-dropdown-panel">
-            <ul className="nav-dropdown-list">
+            <ul className={`nav-dropdown-list ${isWide ? "is-two-col" : ""}`}>
               {group.items.map((item) => (
-                <li key={`${group.id}-${item.label}`}>
-                  <DesktopMenuItem item={item} onClose={onClose} />
+                <li
+                  key={`${group.id}-${item.label}`}
+                  className={item.isOverview ? "nav-dropdown-overview-row" : ""}
+                >
+                  <DesktopMenuItem
+                    item={item}
+                    isActive={currentPath === item.href}
+                    onClose={onClose}
+                  />
                 </li>
               ))}
             </ul>
@@ -351,12 +439,13 @@ function DesktopDropdown({
 
 function DesktopMenuItem({
   item,
+  isActive,
   onClose,
 }: {
   item: NavChildItem;
+  isActive: boolean;
   onClose: () => void;
 }) {
-  // Confirmed external links (like CNTC '26) still open cleanly in a new tab
   if (item.isExternal) {
     return (
       <a
@@ -379,7 +468,6 @@ function DesktopMenuItem({
     );
   }
 
-  // While designing the homepage first, internal page links stay cleanly on this page
   if (!ENABLE_SUBPAGE_LINKS) {
     return (
       <button
@@ -399,8 +487,22 @@ function DesktopMenuItem({
   }
 
   return (
-    <Link href={item.href} onClick={onClose} className="nav-dropdown-item">
-      <span className="nav-dropdown-item-label">{item.label}</span>
+    <Link
+      href={item.href}
+      onClick={onClose}
+      aria-current={isActive ? "page" : undefined}
+      className={`nav-dropdown-item ${item.isOverview ? "is-overview" : ""} ${
+        isActive ? "is-active-item" : ""
+      }`}
+    >
+      <div className="nav-dropdown-item-top">
+        <span className="nav-dropdown-item-label">{item.label}</span>
+        {item.isOverview && (
+          <span className="nav-external-arrow" aria-hidden="true">
+            →
+          </span>
+        )}
+      </div>
       {item.description && (
         <p className="nav-dropdown-item-desc">{item.description}</p>
       )}

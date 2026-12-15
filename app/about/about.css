@@ -1,0 +1,411 @@
+/*
+ * ============================================================================
+ * ABOUT.CSS — Editorial Layout for `/about`
+ * ============================================================================
+ */
+
+.about-page {
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--color-bg-deep);
+  color: var(--color-text);
+  overflow-x: clip;
+  padding-top: 122px;
+}
+
+.about-page::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 460px;
+  background: linear-gradient(
+    180deg,
+    rgba(12, 60, 110, 0.25) 0%,
+    rgba(4, 19, 37, 0) 100%
+  );
+  pointer-events: none;
+}
+
+.about-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--page-side-padding);
+}
+
+/* 1. Opening Editorial Split Hero */
+.about-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 36px 56px;
+  align-items: end;
+  padding-bottom: 76px;
+}
+
+.about-crest-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.about-crest-label {
+  font-family: var(--font-tech);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-cyan);
+}
+
+.about-heading {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+  color: var(--color-text);
+}
+
+.about-lead {
+  margin: 22px 0 0;
+  font-size: clamp(1.04rem, 1.45vw, 1.18rem);
+  line-height: 1.7;
+  color: var(--color-text-soft);
+  max-width: 56ch;
+}
+
+.about-mission-panel {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--color-gold);
+  background-color: var(--color-bg-navy);
+  padding: clamp(1.6rem, 3vw, 2.35rem);
+  box-shadow: var(--shadow-deep);
+}
+
+.about-kicker {
+  margin: 0;
+  font-family: var(--font-tech);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.about-mission-text {
+  margin: 14px 0 0;
+  font-size: 1.02rem;
+  line-height: 1.72;
+  color: var(--color-text-soft);
+}
+
+.about-motto-strip {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.about-motto-code {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--color-gold);
+}
+
+.about-motto-words {
+  font-family: var(--font-tech);
+  font-size: 0.78rem;
+  color: var(--color-cyan);
+}
+
+/* 2. Build / Mentor / Impact Tonal Band (Typographic 3-Column Strip) */
+.about-pillars-band {
+  background-color: var(--color-bg-navy);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 76px 0;
+}
+
+.about-section-heading {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--color-text);
+}
+
+.about-pillars-row {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px 44px;
+}
+
+.about-pillar-col {
+  padding-top: 22px;
+  border-top: 1px solid rgba(147, 180, 212, 0.22);
+}
+
+.about-pillar-letter {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-gold);
+}
+
+.about-pillar-title {
+  margin: 12px 0 0;
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.about-pillar-body {
+  margin: 10px 0 0;
+  font-size: 0.96rem;
+  line-height: 1.68;
+  color: var(--color-text-muted);
+}
+
+/* 3. Why We Started — Sticky Heading + Editorial Narrative Rows */
+.about-why-section {
+  scroll-margin-top: 96px;
+  padding: 88px 0;
+}
+
+.about-why-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px 64px;
+  align-items: start;
+}
+
+.about-why-intro {
+  margin: 16px 0 0;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--color-text-soft);
+  max-width: 46ch;
+}
+
+.about-why-divider {
+  margin-top: 28px;
+  max-width: 220px;
+}
+
+.about-reasons-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.about-reason-row {
+  padding: 26px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.about-reason-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.about-reason-body {
+  margin: 10px 0 0;
+  font-size: 0.98rem;
+  line-height: 1.68;
+  color: var(--color-text-soft);
+  max-width: 58ch;
+}
+
+/* 4. NeuroTechX Network Feature Band */
+.about-network-section {
+  scroll-margin-top: 96px;
+  padding: 0 0 80px;
+}
+
+.about-network-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+
+.about-network-main {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--color-bg-navy);
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.about-network-body {
+  margin: 16px 0 0;
+  font-size: 1rem;
+  line-height: 1.72;
+  color: var(--color-text-soft);
+  max-width: 58ch;
+}
+
+.about-network-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  font-family: var(--font-tech);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-cyan);
+  text-decoration: none;
+}
+
+.about-network-link:hover {
+  color: var(--color-gold);
+}
+
+.about-network-aside {
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(76, 201, 192, 0.28);
+  background-color: rgba(10, 43, 82, 0.55);
+  padding: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+.about-highlights-list {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.about-highlight-title {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.about-highlight-detail {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.92rem;
+  line-height: 1.58;
+  color: var(--color-text-soft);
+}
+
+/* 5. Sponsors & Faculty Closing Band */
+.about-partner-section {
+  padding: 0 0 28px;
+}
+
+.about-partner-box {
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(252, 190, 95, 0.28);
+  background: linear-gradient(
+    145deg,
+    rgba(10, 43, 82, 0.72) 0%,
+    rgba(6, 29, 53, 0.92) 100%
+  );
+  padding: clamp(1.75rem, 4vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  justify-content: space-between;
+}
+
+.about-partner-body {
+  margin: 14px 0 0;
+  font-size: 1rem;
+  line-height: 1.72;
+  color: var(--color-text-soft);
+  max-width: 62ch;
+}
+
+.about-partner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.about-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-gold);
+  color: var(--color-bg-navy);
+  font-family: var(--font-tech);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+.about-primary-btn:hover {
+  background-color: var(--color-gold-hover);
+  transform: translateY(-1px);
+}
+
+.about-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(147, 180, 212, 0.34);
+  color: var(--color-text);
+  font-family: var(--font-tech);
+  font-size: 0.82rem;
+  text-decoration: none;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+.about-secondary-btn:hover {
+  border-color: var(--color-cyan);
+  color: var(--color-cyan);
+}
+
+@media (min-width: 900px) {
+  .about-hero-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+
+  .about-pillars-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .about-why-grid {
+    grid-template-columns: 0.82fr 1.18fr;
+  }
+
+  .about-why-lead {
+    position: sticky;
+    top: 108px;
+  }
+
+  .about-network-grid {
+    grid-template-columns: 1.2fr 0.8fr;
+  }
+
+  .about-partner-box {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}

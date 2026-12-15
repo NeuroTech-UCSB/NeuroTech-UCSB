@@ -1,17 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import type { HomepageContent, ProjectPreview } from "@/content/types";
 import { ScrollReveal } from "./ScrollReveal";
-
-/**
- * ============================================================================
- * DISCIPLINES SECTION — "Built Across Every Major"
- * ============================================================================
- *
- * Interactive discipline explorer covering Hardware, Signal Processing & ML,
- * Embedded & Robotics, Biopsych & Research, and Publishing & Media.
- */
 
 interface DisciplinesSectionProps {
   data: HomepageContent["disciplines"];
@@ -50,7 +42,6 @@ export default function DisciplinesSection({
           </div>
         </ScrollReveal>
 
-        {/* Architectural underline tabs */}
         <div
           role="tablist"
           aria-label="Club engineering, research, and publishing disciplines"
@@ -74,7 +65,6 @@ export default function DisciplinesSection({
           })}
         </div>
 
-        {/* Active discipline details + matching teams */}
         {activeTrack && (
           <div
             id={`discipline-panel-${activeTrack.id}`}
@@ -139,14 +129,43 @@ export default function DisciplinesSection({
                   </p>
 
                   <div className="discipline-match-list">
-                    {(activeTrack.teamHighlights ?? []).map((item) => (
-                      <div key={item.name} className="discipline-highlight-row">
-                        <span className="discipline-match-name">
-                          {item.name}
-                        </span>
-                        <span className="discipline-match-tag">{item.tag}</span>
-                      </div>
-                    ))}
+                    {(activeTrack.teamHighlights ?? []).map((item) =>
+                      item.href ? (
+                        <Link
+                          key={item.name}
+                          href={item.href}
+                          className="discipline-match-button"
+                          style={{ textDecoration: "none" }}
+                        >
+                          <div>
+                            <span className="discipline-match-name">
+                              {item.name}
+                            </span>
+                            <span className="discipline-match-tag">
+                              {item.tag}
+                            </span>
+                          </div>
+                          <span
+                            className="discipline-match-arrow"
+                            aria-hidden="true"
+                          >
+                            →
+                          </span>
+                        </Link>
+                      ) : (
+                        <div
+                          key={item.name}
+                          className="discipline-highlight-row"
+                        >
+                          <span className="discipline-match-name">
+                            {item.name}
+                          </span>
+                          <span className="discipline-match-tag">
+                            {item.tag}
+                          </span>
+                        </div>
+                      )
+                    )}
                   </div>
                 </>
               )}

@@ -1,0 +1,126 @@
+/*
+ * ============================================================================
+ * APPLY.CSS — Clean Dark-Navy Recruitment Info Page (`/apply`)
+ * ============================================================================
+ */
+
+.apply-page {
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--color-bg-deep);
+  color: var(--color-text);
+  overflow-x: clip;
+  padding: 126px 0 92px;
+}
+
+.apply-container {
+  position: relative;
+  z-index: 2;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 var(--page-side-padding);
+}
+
+.apply-card {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--color-gold);
+  background-color: var(--color-bg-navy);
+  padding: clamp(2rem, 4.5vw, 3.4rem);
+  box-shadow: var(--shadow-deep);
+}
+
+.apply-divider {
+  max-width: 220px;
+  margin-bottom: 28px;
+}
+
+.apply-heading {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 4.4vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+}
+
+.apply-body {
+  margin: 18px 0 0;
+  font-size: 1.04rem;
+  line-height: 1.72;
+  color: var(--color-text-soft);
+  max-width: 58ch;
+}
+
+.apply-timing {
+  margin: 20px 0 0;
+  font-family: var(--font-tech);
+  font-size: 0.82rem;
+  color: var(--color-cyan);
+}
+
+.apply-actions {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.apply-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-gold);
+  color: var(--color-bg-navy);
+  font-family: var(--font-tech);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+.apply-primary-btn:hover {
+  background-color: var(--color-gold-hover);
+  transform: translateY(-1px);
+}
+
+.apply-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(147, 180, 212, 0.34);
+  color: var(--color-text);
+  font-family: var(--font-tech);
+  font-size: 0.82rem;
+  text-decoration: none;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+.apply-secondary-btn:hover {
+  border-color: var(--color-cyan);
+  color: var(--color-cyan);
+}
+
+.apply-back-row {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+}
+
+.apply-back-link {
+  font-family: var(--font-tech);
+  font-size: 0.8rem;
+  color: var(--color-cyan);
+  text-decoration: none;
+}
+
+.apply-back-link:hover {
+  color: var(--color-gold);
+}

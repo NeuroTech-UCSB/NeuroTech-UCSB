@@ -3,18 +3,6 @@
 import { useEffect, useRef } from "react";
 import { useMotionPreference } from "@/app/components/layout/MotionProvider";
 
-/**
- * ============================================================================
- * NEURAL WAVE CANVAS — Interactive Multi-Channel Signal Background
- * ============================================================================
- *
- * Renders 5 calm harmonic waveforms inspired by EEG / optical biosignal traces
- * in NeuroTech @ UCSB's Figma palette (#0C3C6E, #4CC9C0, #FCBE5F):
- * - Stays at steady, natural spacing (never compresses/squishes when scrolling)
- * - Gently oscillates at rest and subtly ripples near your mouse cursor
- * - Renders a clean static trace (0% CPU) when Motion: Off is active
- */
-
 interface WaveChannel {
   baseYRatio: number;
   amplitude: number;
@@ -122,7 +110,6 @@ export default function NeuralWaveCanvas() {
         ctx.strokeStyle = channel.color;
         ctx.lineWidth = channel.lineWidth;
 
-        // Constant natural vertical spacing — scrolls cleanly with the hero
         const centerY = height * channel.baseYRatio;
 
         for (let x = 0; x <= width + step; x += step) {

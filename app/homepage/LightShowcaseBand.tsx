@@ -5,16 +5,6 @@ import type { HomepageContent } from "@/content/types";
 import ProjectsSection from "./ProjectsSection";
 import DisciplinesSection from "./DisciplinesSection";
 
-/**
- * ============================================================================
- * LIGHT POLARITY BAND — Projects + Interactive Discipline Explorer
- * ============================================================================
- *
- * Wraps the crisp Figma #F7FBFF light sections together with `data-nav-theme="light"`
- * so the sticky Navbar seamlessly adapts its text/border contrast while scrolling
- * through this band, then hands back to Deep Midnight Navy via a curved horizon.
- */
-
 interface LightShowcaseBandProps {
   projectsSpotlight: HomepageContent["projectsSpotlight"];
   disciplines: HomepageContent["disciplines"];

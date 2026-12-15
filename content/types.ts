@@ -6,13 +6,17 @@
 
 export type ApplicationStatus = "unconfirmed" | "open" | "closed";
 
-export type ProjectSchematicVariant =
-  | "bci-room"
-  | "diy-eeg"
-  | "drone"
+export type ProjectAccentTone = "cyan" | "gold" | "cobalt";
+
+export type ProjectCategory = "hardware" | "bci" | "research";
+
+export type ProjectWaveStyle =
+  | "ssvep"
+  | "analog"
+  | "flight"
   | "optical"
-  | "seizures"
-  | "chronic-pain";
+  | "clinical"
+  | "biofeedback";
 
 export interface ConferenceLink {
   id: string;
@@ -29,12 +33,16 @@ export interface NavChildItem {
   href: string;
   description?: string;
   isExternal?: boolean;
+  /** Optional subtle highlight for an overview item like "All Projects" */
+  isOverview?: boolean;
 }
 
 export interface NavGroup {
   id: "about" | "projects" | "explore" | "publishing";
   label: string;
   href?: string;
+  /** True when this nav item navigates directly instead of opening a dropdown */
+  isDirectLink?: boolean;
   items: NavChildItem[];
 }
 
@@ -78,16 +86,13 @@ export interface FocusPillar {
 
 export interface ProjectPreview {
   id: string;
-  imageSrc: string | null;
-  imageAlt: string;
-  schematicVariant: ProjectSchematicVariant;
-  /** Subtle per-project accent from the club Figma palette */
-  accentTone: "cyan" | "gold" | "cobalt";
+  slug: string;
+  accentTone: ProjectAccentTone;
+  waveStyle: ProjectWaveStyle;
   title: string;
   shortTag: string;
   skills: string;
   summary: string;
-  diagramFooter: string;
   href: string;
 }
 
@@ -97,10 +102,8 @@ export interface DisciplineTrack {
   majors: string;
   description: string;
   skillsList: string[];
-  /** Active project IDs using this discipline (can be empty for non-project teams like Publishing) */
   projectIds: string[];
-  /** Optional club team note shown when this discipline connects to a non-project wing */
-  teamHighlights?: { name: string; tag: string }[];
+  teamHighlights?: { name: string; tag: string; href?: string }[];
 }
 
 export interface HomepageContent {
@@ -133,4 +136,92 @@ export interface HomepageContent {
     body: string;
     tracks: DisciplineTrack[];
   };
+}
+
+/**
+ * Data shape for `/projects` overview and each `/projects/[slug]` page.
+ * Keeps only real, verifiable club information — no fake specs or milestones.
+ */
+export interface ProjectContextItem {
+  label: string;
+  value: string;
+}
+
+export interface ProjectEntry {
+  slug: string;
+  title: string;
+  shortTag: string;
+  category: ProjectCategory;
+  categoryLabel: string;
+  accentTone: ProjectAccentTone;
+  waveStyle: ProjectWaveStyle;
+  /** Short 1-2 sentence overview for the Projects index & dropdown */
+  shortSummary: string;
+  /** Clear, grounded paragraphs explaining what the team is exploring */
+  overviewParagraphs: string[];
+  /** Plain-English explanation of the underlying concept or science */
+  howItWorksHeading: string;
+  howItWorksBody: string[];
+  /** Optional explicit note distinguishing an example application from built hardware */
+  scopeNote?: string;
+  /** Real skills practiced on this team (from club slides) */
+  skills: string[];
+  /** Real sidebar metadata (only verified facts such as focus area or faculty proposer) */
+  contextItems: ProjectContextItem[];
+  /** Optional real club photo path inside `/public/images/` once available */
+  imageSrc?: string | null;
+  imageAlt?: string;
+}
+
+export interface ProjectsCatalogContent {
+  heading: string;
+  intro: string;
+  projects: ProjectEntry[];
+}
+
+export interface AboutPageContent {
+  heading: string;
+  lead: string;
+  missionHeading: string;
+  missionBody: string;
+  mottoShort: string;
+  mottoFull: string;
+  pillarsHeading: string;
+  pillars: FocusPillar[];
+  whyHeading: string;
+  whyIntro: string;
+  reasons: { title: string; body: string }[];
+  networkHeading: string;
+  networkBody: string;
+  networkUrl: string;
+  networkHighlights: { title: string; detail: string }[];
+  partnerHeading: string;
+  partnerBody: string;
+}
+
+export interface ExplorePageContent {
+  heading: string;
+  intro: string;
+  workshopsHeading: string;
+  workshopsIntro: string;
+  workshopAreas: { title: string; detail: string }[];
+  eventsHeading: string;
+  eventsIntro: string;
+  campusOutreachTitle: string;
+  campusOutreachBody: string;
+  faqHeading: string;
+  faqIntro: string;
+  faqs: { question: string; answer: string }[];
+}
+
+export interface PublishingSectionContent {
+  slug: "podcast" | "articles";
+  eyebrow: string;
+  heading: string;
+  intro: string;
+  bodyParagraphs: string[];
+  focusAreasHeading: string;
+  focusAreas: { title: string; detail: string }[];
+  availabilityNote: string;
+  contactNote: string;
 }

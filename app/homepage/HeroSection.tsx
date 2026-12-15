@@ -5,16 +5,6 @@ import type { HomepageContent } from "@/content/types";
 import { useMotionPreference } from "@/app/components/layout/MotionProvider";
 import NeuralWaveCanvas from "./NeuralWaveCanvas";
 
-/**
- * ============================================================================
- * HERO SECTION — Full-Viewport 100dvh Dark Canvas + Interactive Flowing Waves
- * ============================================================================
- *
- * - Full-height centered title presence with zero bottom curve peeking in
- * - Live pointer-reactive harmonic neural waveforms behind the headline
- * - Smooth upward scroll parallax as you leave the opening screen
- */
-
 interface HeroSectionProps {
   hero: HomepageContent["hero"];
 }
@@ -91,7 +81,6 @@ export default function HeroSection({ hero }: HeroSectionProps) {
         </div>
       </div>
 
-      {/* Subtle scroll cue anchored near the bottom edge */}
       <div ref={cueRef} className="hero-scroll-cue" aria-hidden="true">
         <svg
           width="18"

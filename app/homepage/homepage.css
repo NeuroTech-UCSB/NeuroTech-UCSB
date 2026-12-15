@@ -667,7 +667,7 @@
 
 .diagram-layer {
   position: absolute;
-  inset: 24px 28px 44px;
+  inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -734,36 +734,61 @@
   animation: signal-dash-flow 1.8s linear infinite;
 }
 
-.project-diagram-stage {
+.project-wave-banner {
   position: relative;
-  aspect-ratio: 16 / 10;
+  height: 204px;
   width: 100%;
-  background-color: var(--color-bg-navy);
-  padding: 24px 28px 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background: linear-gradient(160deg, var(--color-bg-navy) 0%, var(--color-bg-deep) 100%);
   overflow: hidden;
 }
 
-.project-diagram-caption {
+.project-wave-overlay-tag {
   position: absolute;
-  left: 24px;
-  right: 24px;
-  bottom: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  left: 26px;
+  bottom: 16px;
+  z-index: 6;
   font-family: var(--font-tech);
-  font-size: 0.7rem;
-  color: var(--color-text-muted);
-  white-space: nowrap;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
 }
 
-.project-diagram-caption > span:first-child {
-  overflow: hidden;
-  text-overflow: ellipsis;
+.projects-view-all-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 4px;
+  font-family: var(--font-tech);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.projects-view-all-link:hover {
+  color: var(--color-ink-light);
+}
+
+.project-details-cta-wrap {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-border-light);
+}
+
+.project-detail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 3px;
+  font-family: var(--font-tech);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.project-detail-link:hover {
+  color: var(--color-ink-light);
 }
 
 .project-diagram-badge {
@@ -971,7 +996,7 @@
   background-color: #ffffff;
 }
 
-/* High-craft transition #19: Learn more hover underline & arrow glide */
+/* Hover-only underline & arrow glide (invisible at rest, draws in on hover) */
 .learn-more-hover {
   position: relative;
   border-bottom-color: transparent;
@@ -985,12 +1010,13 @@
   bottom: 0;
   height: 1.5px;
   background-color: currentColor;
-  transform: scaleX(0.35);
+  transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.learn-more-hover:hover::after {
+.learn-more-hover:hover::after,
+.learn-more-hover:focus-visible::after {
   transform: scaleX(1);
 }
 
@@ -1107,17 +1133,18 @@
 }
 
 .join-instagram-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 3px;
   font-family: var(--font-tech);
   font-size: 0.8rem;
   color: var(--color-text-soft);
-  text-decoration: underline;
-  text-decoration-color: rgba(76, 201, 192, 0.55);
-  text-underline-offset: 4px;
+  text-decoration: none;
 }
 
 .join-instagram-link:hover {
   color: var(--color-gold);
-  text-decoration-color: var(--color-gold);
 }
 
 /* ----------------------------------------------------------------------------
@@ -1141,6 +1168,11 @@
   .projects-grid {
     grid-template-columns: 0.9fr 1.15fr;
     gap: 52px;
+  }
+
+  .projects-grid > *:last-child {
+    position: sticky;
+    top: 96px;
   }
 
   .discipline-panel {

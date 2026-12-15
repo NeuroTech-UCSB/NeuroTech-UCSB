@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getSiteSettings } from "@/content/get-content";
 import { SignalDivider } from "@/app/homepage/SignalDivider";
+import "./apply.css";
 
 export const metadata: Metadata = {
-  title: "Apply — NeuroTech @ UCSB",
+  title: "Join — NeuroTech @ UCSB",
   description:
-    "How and when to join NeuroTech @ UCSB project teams and club activities.",
+    "How and when UC Santa Barbara undergraduates can join NeuroTech @ UCSB project teams and publishing groups.",
 };
 
 export default function ApplyPage() {
@@ -16,36 +17,36 @@ export default function ApplyPage() {
   const isOpen = application.status === "open" && Boolean(application.formUrl);
 
   return (
-    <div className="relative min-h-screen bg-canvas-deep pt-32 pb-28">
-      <div className="surface-grain pointer-events-none absolute inset-0 opacity-[0.035]" />
+    <div className="apply-page">
+      <div className="film-grain" aria-hidden="true" />
 
-      <div className="relative z-10 mx-auto max-w-[920px] px-5 sm:px-8 lg:px-14">
-        <div className="stage-surface rounded-3xl px-7 py-12 sm:px-12 sm:py-16">
-          <SignalDivider className="mb-9 max-w-xs" />
+      <div className="apply-container">
+        <section className="apply-card" aria-labelledby="apply-heading">
+          <SignalDivider className="apply-divider" />
 
-          <h1 className="font-display text-[clamp(2.2rem,5vw,3.6rem)] font-bold leading-[1.06] tracking-[-0.03em] text-white">
+          <h1 id="apply-heading" className="apply-heading">
             {application.headline}
           </h1>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-text-secondary sm:text-lg">
+          <p className="apply-body">
             {application.status === "closed" && application.returnTiming
-              ? `Applications are currently closed. Check back in ${application.returnTiming} when our next recruitment cycle opens.`
+              ? `Applications are currently closed. Check back in ${application.returnTiming} for our next recruitment cycle.`
               : application.body}
           </p>
 
           {application.returnTiming && application.status !== "open" && (
-            <p className="mt-5 font-mono text-xs text-signal">
+            <p className="apply-timing">
               Typical recruitment window: {application.returnTiming}
             </p>
           )}
 
-          <div className="mt-9 flex flex-wrap items-center gap-4">
+          <div className="apply-actions">
             {isOpen ? (
               <a
                 href={application.formUrl as string}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-md bg-accent px-7 py-3.5 font-mono text-sm font-medium text-dark-bg transition-colors duration-200 hover:bg-accent-strong"
+                className="apply-primary-btn"
               >
                 <span>{application.openButtonLabel}</span>
                 <span aria-hidden="true">↗</span>
@@ -56,7 +57,7 @@ export default function ApplyPage() {
                   href={instagram.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-md bg-accent px-7 py-3.5 font-mono text-sm font-medium text-dark-bg transition-colors duration-200 hover:bg-accent-strong"
+                  className="apply-primary-btn"
                 >
                   <span>Follow {instagram.handle} for updates</span>
                   <span aria-hidden="true">↗</span>
@@ -64,21 +65,19 @@ export default function ApplyPage() {
               )
             )}
 
-            <Link
-              href="/#building"
-              className="inline-flex items-center gap-2 rounded-md border border-white/15 px-6 py-3.5 font-mono text-sm text-white transition-colors duration-200 hover:border-signal hover:text-accent"
-            >
-              See What We&apos;re Building
+            <Link href="/projects" className="apply-secondary-btn">
+              <span>Explore our projects</span>
+              <span aria-hidden="true">→</span>
             </Link>
           </div>
-        </div>
+        </section>
 
-        <div className="mt-10">
-          <Link
-            href="/"
-            className="font-mono text-sm text-signal transition-colors duration-150 hover:text-accent"
-          >
+        <div className="apply-back-row">
+          <Link href="/" className="apply-back-link">
             ← Back to homepage
+          </Link>
+          <Link href="/explore#faq" className="apply-back-link">
+            Read the FAQ →
           </Link>
         </div>
       </div>

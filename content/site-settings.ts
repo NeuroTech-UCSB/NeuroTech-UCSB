@@ -11,11 +11,9 @@ export const siteSettings: SiteSettings = {
   shortName: "NeuroTech",
   university: "University of California, Santa Barbara",
 
-  // Confirmed official club email (used by the embedded Contact form in the footer)
   contactEmail: "neurotech.ucsb@gmail.com",
   contactPendingNote: "Official club email pending verification",
 
-  // No newsletter yet — leave null until the club launches one
   newsletterUrl: null,
   newsletterPendingNote: "No newsletter yet",
 
@@ -42,8 +40,8 @@ export const siteSettings: SiteSettings = {
     returnTiming: "Early Fall Quarter",
     headline: "Join the club",
     body:
-      "Applications for NeuroTech @ UCSB typically open in early fall quarter. Current application dates and the official form link are being finalized — check back soon or follow our Instagram for announcements.",
+      "We recruit undergraduates from every major across project teams, research, publishing, and club leadership. Applications typically open in early fall quarter. Follow our Instagram for current dates, or email us if you want to get involved.",
     openButtonLabel: "Open Application Form",
-    fallbackButtonLabel: "View Application Info",
+    fallbackButtonLabel: "How to Join",
   },
 };

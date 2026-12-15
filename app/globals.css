@@ -48,13 +48,18 @@ body {
   outline: none;
 }
 
-/* Keyboard-only "Skip to main content" link */
+/* Keyboard-only "Skip to main content" link (properly clipped until focused) */
 .skip-to-content {
   position: fixed;
-  top: -100px;
+  top: 16px;
   left: 16px;
   z-index: 200;
-  padding: 10px 16px;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
   border-radius: 6px;
   background-color: var(--color-gold);
   color: var(--color-bg-navy);
@@ -65,7 +70,11 @@ body {
 }
 
 .skip-to-content:focus {
-  top: 16px;
+  width: auto;
+  height: auto;
+  padding: 10px 16px;
+  overflow: visible;
+  clip-path: none;
 }
 
 /* Tactile dark film grain overlay (procedural inline SVG, zero network requests) */
@@ -120,6 +129,21 @@ body {
 .signal-bar-md {
   height: 9px;
   opacity: 0.85;
+}
+
+/* Shared animated signal-flow stroke used by biosignal wave art */
+@keyframes signal-dash-flow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.schematic-flow-line {
+  stroke-dasharray: 8 10;
+  animation: signal-dash-flow 1.8s linear infinite;
 }
 
 /* Honor OS reduced-motion AND the site's explicit Motion: Off toggle */

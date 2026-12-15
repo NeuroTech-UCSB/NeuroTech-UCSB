@@ -43,6 +43,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${outfit.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body>

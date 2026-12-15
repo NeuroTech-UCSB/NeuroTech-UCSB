@@ -1,0 +1,576 @@
+/*
+ * ============================================================================
+ * PROJECTS.CSS — Editorial Projects Overview & Individual Project Pages
+ * ============================================================================
+ * Plain, readable CSS matching our dark-navy Figma palette (`theme.css`).
+ */
+
+.projects-page {
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--color-bg-deep);
+  color: var(--color-text);
+  overflow-x: clip;
+  padding: 120px 0 92px;
+}
+
+.projects-page::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 420px;
+  background: linear-gradient(
+    180deg,
+    rgba(12, 60, 110, 0.24) 0%,
+    rgba(4, 19, 37, 0) 100%
+  );
+  pointer-events: none;
+}
+
+.projects-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--page-side-padding);
+}
+
+/* Per-project accent colors (accessible against dark navy) */
+.project-tone-gold {
+  --proj-accent: var(--color-gold);
+}
+
+.project-tone-cyan {
+  --proj-accent: var(--color-cyan);
+}
+
+.project-tone-cobalt {
+  --proj-accent: #6aa6ef;
+}
+
+/* ----------------------------------------------------------------------------
+   1. PROJECTS OVERVIEW PAGE (`/projects`)
+   ---------------------------------------------------------------------------- */
+
+.projects-intro-block {
+  max-width: 720px;
+}
+
+.projects-title-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.projects-heading {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2.4rem, 4.6vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+}
+
+.projects-signal-rule {
+  flex: 1;
+  min-width: 96px;
+  max-width: 210px;
+}
+
+.projects-intro-text {
+  margin: 18px 0 0;
+  font-size: clamp(1rem, 1.4vw, 1.12rem);
+  line-height: 1.68;
+  color: var(--color-text-soft);
+  max-width: 60ch;
+}
+
+/* Architectural underline category filters */
+.projects-filter-bar {
+  margin-top: 44px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 28px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.projects-filter-btn {
+  position: relative;
+  padding: 12px 2px;
+  border: none;
+  background: transparent;
+  font-family: var(--font-tech);
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+
+.projects-filter-btn:hover,
+.projects-filter-btn.is-active {
+  color: var(--color-text);
+}
+
+.projects-filter-btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2.5px;
+  background-color: var(--color-gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.projects-filter-btn.is-active::after {
+  transform: scaleX(1);
+}
+
+.projects-filter-count {
+  margin-left: 6px;
+  font-size: 0.72rem;
+  color: var(--color-cyan);
+  opacity: 0.85;
+}
+
+/* Editorial ledger list — distinct from a generic card grid */
+.projects-ledger {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-ledger-item {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.project-row-link {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px 36px;
+  align-items: start;
+  padding: 32px 18px 32px 24px;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.project-row-link::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background-color: var(--proj-accent, var(--color-cyan));
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-row-link:hover {
+  background-color: rgba(10, 43, 82, 0.38);
+}
+
+.project-row-link:hover::before {
+  transform: scaleY(1);
+}
+
+.project-row-category {
+  display: block;
+  font-family: var(--font-tech);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  color: var(--proj-accent, var(--color-cyan));
+}
+
+.project-row-title {
+  margin: 8px 0 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  transition: color 0.18s ease;
+}
+
+.project-row-link:hover .project-row-title {
+  color: var(--color-gold);
+}
+
+.project-row-summary {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.66;
+  color: var(--color-text-soft);
+  max-width: 58ch;
+}
+
+.project-row-skills {
+  margin: 12px 0 0;
+  font-family: var(--font-tech);
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.project-row-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-tech);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-soft);
+  white-space: nowrap;
+  transition: color 0.18s ease;
+}
+
+.project-row-cta-arrow {
+  display: inline-block;
+  color: var(--proj-accent, var(--color-cyan));
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-row-link:hover .project-row-cta {
+  color: var(--color-text);
+}
+
+.project-row-link:hover .project-row-cta-arrow {
+  transform: translateX(4px);
+}
+
+/* ----------------------------------------------------------------------------
+   2. INDIVIDUAL PROJECT PAGE (`/projects/[slug]`)
+   ---------------------------------------------------------------------------- */
+
+.project-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+  font-family: var(--font-tech);
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.project-breadcrumb-link {
+  color: var(--color-cyan);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.project-breadcrumb-link:hover {
+  color: var(--color-gold);
+}
+
+/* Top hero band with subtle abstract biosignal wave background */
+.project-detail-hero {
+  position: relative;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--proj-accent, var(--color-cyan));
+  background: linear-gradient(155deg, var(--color-bg-navy) 0%, #051830 100%);
+  padding: clamp(2rem, 4.5vw, 3.5rem);
+  overflow: hidden;
+  box-shadow: var(--shadow-deep);
+}
+
+.project-detail-wave-bg {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(560px, 68%);
+  opacity: 0.32;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.9) 42%, #000 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.9) 42%, #000 100%);
+}
+
+.project-detail-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+}
+
+.project-detail-kicker {
+  margin: 0;
+  font-family: var(--font-tech);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--proj-accent, var(--color-cyan));
+}
+
+.project-detail-title {
+  margin: 12px 0 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2.15rem, 4.4vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+}
+
+.project-detail-lede {
+  margin: 18px 0 0;
+  font-size: clamp(1rem, 1.4vw, 1.14rem);
+  line-height: 1.66;
+  color: var(--color-text-soft);
+  max-width: 58ch;
+}
+
+/* Two-column editorial reading layout */
+.project-detail-grid {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.25rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.project-editorial-column {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.project-section-heading {
+  margin: 0 0 14px;
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+.project-prose-p {
+  margin: 0 0 16px;
+  font-size: 1.02rem;
+  line-height: 1.74;
+  color: var(--color-text-soft);
+  max-width: 62ch;
+}
+
+.project-prose-p:last-child {
+  margin-bottom: 0;
+}
+
+/* Honest scope clarification callout (used e.g. for Adaptive BCI Room example note) */
+.project-scope-callout {
+  padding: 20px 22px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(252, 190, 95, 0.3);
+  border-left: 3px solid var(--color-gold);
+  background-color: rgba(10, 43, 82, 0.42);
+  max-width: 62ch;
+}
+
+.project-scope-label {
+  margin: 0 0 6px;
+  font-family: var(--font-tech);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-gold);
+}
+
+.project-scope-text {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--color-text-soft);
+}
+
+/* Optional real project photo frame (only rendered when imageSrc is provided) */
+.project-photo-figure {
+  margin: 0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  background-color: var(--color-bg-navy);
+}
+
+.project-photo-wrap {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+}
+
+/* Right context sidebar */
+.project-sidebar {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--color-bg-navy);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.project-context-list {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.project-context-row {
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.project-context-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.project-context-label {
+  font-family: var(--font-tech);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--proj-accent, var(--color-cyan));
+}
+
+.project-context-value {
+  margin: 6px 0 0;
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: var(--color-text-soft);
+}
+
+.project-sidebar-block {
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.project-sidebar-heading {
+  margin: 0 0 12px;
+  font-family: var(--font-tech);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
+
+.project-skills-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-skill-chip {
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(147, 180, 212, 0.22);
+  background-color: rgba(4, 19, 37, 0.55);
+  font-family: var(--font-tech);
+  font-size: 0.74rem;
+  color: var(--color-text-soft);
+}
+
+.project-sponsor-note {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.project-sponsor-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-family: var(--font-tech);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-gold);
+  text-decoration: none;
+}
+
+.project-sponsor-link:hover {
+  color: var(--color-cyan);
+}
+
+/* Bottom previous / next project pagination */
+.project-pagination {
+  margin-top: 72px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border-subtle);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.project-pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: rgba(6, 29, 53, 0.55);
+  text-decoration: none;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.project-pager-link:hover {
+  border-color: var(--border-cyan);
+  background-color: rgba(10, 43, 82, 0.55);
+}
+
+.project-pager-link.is-next {
+  text-align: right;
+}
+
+.project-pager-dir {
+  font-family: var(--font-tech);
+  font-size: 0.72rem;
+  color: var(--color-cyan);
+}
+
+.project-pager-title {
+  font-family: var(--font-heading);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* ----------------------------------------------------------------------------
+   3. RESPONSIVE BREAKPOINTS
+   ---------------------------------------------------------------------------- */
+
+@media (min-width: 768px) {
+  .project-pagination {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 960px) {
+  .project-row-link {
+    grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.35fr) auto;
+    align-items: center;
+  }
+
+  .project-detail-grid {
+    grid-template-columns: minmax(0, 1.3fr) minmax(290px, 0.72fr);
+  }
+
+  .project-sidebar {
+    position: sticky;
+    top: 96px;
+  }
+}

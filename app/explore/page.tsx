@@ -1,121 +1,131 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { getVisibleConferences } from "@/content/get-content";
+import {
+  getExplorePageContent,
+  getVisibleConferences,
+} from "@/content/get-content";
 import { SignalDivider } from "@/app/homepage/SignalDivider";
+import { ExploreFaq } from "./ExploreFaq";
+import "./explore.css";
 
 export const metadata: Metadata = {
   title: "Explore — NeuroTech @ UCSB",
   description:
-    "Workshops, resources, events, conferences, and frequently asked questions for NeuroTech @ UCSB.",
+    "Workshops, California NeuroTech Conference (CNTC), campus outreach, and frequently asked questions for NeuroTech @ UCSB.",
 };
 
 export default function ExplorePage() {
+  const content = getExplorePageContent();
   const conferences = getVisibleConferences();
 
-
   return (
-    <div className="relative min-h-screen bg-canvas-deep pt-32 pb-28">
-      <div className="surface-grain pointer-events-none absolute inset-0 opacity-[0.035]" />
+    <div className="explore-page">
+      <div className="film-grain" aria-hidden="true" />
 
-      <div className="relative z-10 mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-14">
-        <div className="max-w-2xl">
-          <h1 className="font-display text-[clamp(2.4rem,5vw,4rem)] font-bold leading-[1.04] tracking-[-0.03em] text-white">
-            Explore
-          </h1>
-          <p className="mt-5 text-lg leading-relaxed text-text-secondary">
-            Workshops, resources, statewide conferences, and FAQs. This page is
-            a working destination matching the Figma Information Architecture
-            and will be expanded in full once the homepage direction is
-            approved.
-          </p>
-        </div>
+      <div className="explore-container">
+        <header className="explore-header">
+          <div className="explore-title-row">
+            <h1 className="explore-heading">{content.heading}</h1>
+            <SignalDivider className="explore-signal-rule" />
+          </div>
+          <p className="explore-intro">{content.intro}</p>
 
-        <SignalDivider className="my-14" />
-
-        <div className="space-y-16">
-          {/* Workshops & Resources */}
-          <section id="workshops" className="scroll-mt-28">
-            <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
-              Workshops &amp; Resources
-            </h2>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-text-secondary">
-              Placeholder section for beginner-friendly neurotech tutorials, EEG
-              starter guides, workshop slides, and recommended reading curated
-              by NeuroTech @ UCSB officers.
-            </p>
-          </section>
-
-          {/* Events & Conferences (driven by editable conferenceLinks in /content/navigation.ts) */}
-          <section
-            id="events"
-            className="scroll-mt-28 border-t border-white/[0.09] pt-14"
-          >
-            <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
+          <nav aria-label="On this page" className="explore-jump-links">
+            <a href="#workshops" className="explore-jump-link">
+              Workshops &amp; Learning
+            </a>
+            <a href="#events" className="explore-jump-link">
               Events &amp; Conferences
-            </h2>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-text-secondary">
-              Conference links below are managed in one place (
-              <code className="font-mono text-sm text-signal">
-                content/navigation.ts
-              </code>
-              , and later Sanity CMS) so officers can add, reorder, or hide
-              conferences without touching page layouts.
-            </p>
+            </a>
+            <a href="#faq" className="explore-jump-link">
+              FAQ
+            </a>
+          </nav>
+        </header>
 
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              {conferences.map((conf) => (
-                <a
-                  key={conf.id}
-                  href={conf.href}
-                  target={conf.isExternal ? "_blank" : undefined}
-                  rel={conf.isExternal ? "noopener noreferrer" : undefined}
-                  className="stage-surface group flex items-start justify-between gap-4 rounded-2xl p-6 transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-signal/45"
-                >
-                  <div>
-                    <h3 className="font-display text-xl font-bold text-white group-hover:text-accent">
-                      {conf.label}
-                    </h3>
-                    {conf.note && (
-                      <p className="mt-2 text-sm leading-relaxed text-text-muted">
-                        {conf.note}
-                      </p>
-                    )}
-                  </div>
-                  <span
-                    className="font-mono text-sm text-signal"
-                    aria-hidden="true"
-                  >
-                    ↗
-                  </span>
-                </a>
-              ))}
+        {/* 1. Workshops & Learning */}
+        <section
+          id="workshops"
+          className="explore-section"
+          aria-labelledby="workshops-heading"
+        >
+          <h2 id="workshops-heading" className="explore-section-heading">
+            {content.workshopsHeading}
+          </h2>
+          <p className="explore-section-intro">{content.workshopsIntro}</p>
+
+          <div className="explore-workshops-grid">
+            {content.workshopAreas.map((area) => (
+              <div key={area.title} className="explore-workshop-item">
+                <h3 className="explore-workshop-title">{area.title}</h3>
+                <p className="explore-workshop-detail">{area.detail}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 2. Events & Conferences */}
+        <section
+          id="events"
+          className="explore-section"
+          aria-labelledby="events-heading"
+        >
+          <h2 id="events-heading" className="explore-section-heading">
+            {content.eventsHeading}
+          </h2>
+          <p className="explore-section-intro">{content.eventsIntro}</p>
+
+          <div className="explore-events-grid">
+            {conferences.map((conf) => (
+              <a
+                key={conf.id}
+                href={conf.href}
+                target={conf.isExternal ? "_blank" : undefined}
+                rel={conf.isExternal ? "noopener noreferrer" : undefined}
+                className="explore-conference-card"
+              >
+                <div>
+                  <p className="explore-event-kicker">Statewide Conference</p>
+                  <h3 className="explore-event-title">{conf.label}</h3>
+                  {conf.note && (
+                    <p className="explore-event-note">{conf.note}</p>
+                  )}
+                </div>
+
+                <span className="explore-event-cta">
+                  <span>Visit conference site</span>
+                  <span aria-hidden="true">↗</span>
+                </span>
+              </a>
+            ))}
+
+            <div className="explore-outreach-box">
+              <p
+                className="explore-event-kicker"
+                style={{ color: "var(--color-cyan)" }}
+              >
+                UC Santa Barbara
+              </p>
+              <h3 className="explore-event-title">
+                {content.campusOutreachTitle}
+              </h3>
+              <p className="explore-event-note">{content.campusOutreachBody}</p>
             </div>
-          </section>
+          </div>
+        </section>
 
-          {/* Frequently Asked Questions */}
-          <section
-            id="faq"
-            className="scroll-mt-28 border-t border-white/[0.09] pt-14"
-          >
-            <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
-              Frequently Asked Questions
-            </h2>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-text-secondary">
-              Placeholder section for prospective-member questions (required
-              experience, majors welcome, time commitment, and quarterly meeting
-              logistics). Awaiting confirmed answers from officers.
-            </p>
-          </section>
-        </div>
+        {/* 3. FAQ */}
+        <section
+          id="faq"
+          className="explore-section"
+          aria-labelledby="faq-heading"
+        >
+          <h2 id="faq-heading" className="explore-section-heading">
+            {content.faqHeading}
+          </h2>
+          <p className="explore-section-intro">{content.faqIntro}</p>
 
-        <div className="mt-16 border-t border-white/[0.09] pt-8">
-          <Link
-            href="/"
-            className="font-mono text-sm text-signal transition-colors duration-150 hover:text-accent"
-          >
-            ← Back to homepage
-          </Link>
-        </div>
+          <ExploreFaq items={content.faqs} />
+        </section>
       </div>
     </div>
   );

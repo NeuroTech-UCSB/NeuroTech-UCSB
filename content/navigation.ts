@@ -3,30 +3,24 @@
  * NAVIGATION & CONFERENCE LINKS — EDIT MENUS & CONFERENCES HERE
  * ============================================================================
  *
- * SUBPAGE LINK SWITCH:
- * Right now `ENABLE_SUBPAGE_LINKS` is `false` so clicking unfinished page
- * links (About, Projects, Explore, Publishing) does NOT jump away to old
- * pages while we finalize the homepage. Flip to `true` once subpages are ready.
- *
- * CONFERENCES LIST:
- * `conferenceLinks` feeds the "Events & Conferences" page (`/explore#events`)
- * cleanly (instead of cluttering the top navbar dropdown as separate items).
+ * - Add, rename, or reorder dropdown items inside `buildMainNavigation()`.
+ * - Add future conference links (e.g. CNTC '27) inside `conferenceLinks`.
  */
 
 import type { ConferenceLink, NavGroup } from "./types";
 
-export const ENABLE_SUBPAGE_LINKS = false;
+export const ENABLE_SUBPAGE_LINKS = true;
 
 /**
- * Editable conference links list (displayed inside Events & Conferences).
+ * Editable conference links list (displayed inside Explore -> Events & Conferences).
  * Add a new object here whenever the club adds a new conference year.
  */
 export const conferenceLinks: ConferenceLink[] = [
   {
     id: "cntc-2026",
-    label: "CNTC '26",
+    label: "California NeuroTech Conference (CNTC)",
     href: "https://cntc2026.vercel.app/",
-    note: "California NeuroTech Conference (verify link before launch)",
+    note: "Statewide student neurotech conference connecting California chapters including UCSB, UC Berkeley, UCLA, USC, UCSC, UC Davis, and UCSD.",
     order: 1,
     visible: true,
     isExternal: true,
@@ -34,8 +28,8 @@ export const conferenceLinks: ConferenceLink[] = [
 ];
 
 /**
- * Main navigation structure matching the club's Figma Information Architecture:
- * About | Projects | Explore | Publishing
+ * Main navigation structure:
+ * About (dropdown) | Projects (dropdown) | Explore (dropdown) | Publishing (dropdown)
  */
 export function buildMainNavigation(): NavGroup[] {
   return [
@@ -45,14 +39,19 @@ export function buildMainNavigation(): NavGroup[] {
       href: "/about",
       items: [
         {
-          label: "Goals & Milestones",
-          href: "/about#goals",
-          description: "Club mission, direction, and key milestones",
+          label: "Who We Are",
+          href: "/about",
+          description: "Mission, goals, and how the club works",
         },
         {
-          label: "Meet The Team",
-          href: "/about#team",
-          description: "Officers and project leads (roster pending)",
+          label: "Why We Started",
+          href: "/about#why",
+          description: "What brought UCSB students together around neurotech",
+        },
+        {
+          label: "NeuroTechX Chapter",
+          href: "/about#neurotechx",
+          description: "Our connection to the wider student neurotech network",
         },
       ],
     },
@@ -62,34 +61,40 @@ export function buildMainNavigation(): NavGroup[] {
       href: "/projects",
       items: [
         {
+          label: "All Projects",
+          href: "/projects",
+          description: "Browse all six student teams by focus area",
+          isOverview: true,
+        },
+        {
           label: "Adaptive BCI Room",
           href: "/projects/adaptive-bci-room",
-          description: "SSVEP EEG control of room devices",
+          description: "SSVEP brain-computer interface research",
         },
         {
           label: "DIY EEG",
           href: "/projects/diy-eeg",
-          description: "Custom low-cost EEG headset from scratch",
+          description: "Building an accessible EEG headset from scratch",
         },
         {
           label: "PsyCopter",
           href: "/projects/psycopter",
-          description: "Brain & muscle inputs to drone control",
+          description: "EEG and muscle signals to drone control",
         },
         {
           label: "Mini fNIRS",
           href: "/projects/mini-fnirs",
-          description: "Wearable near-infrared optical brain sensor",
+          description: "Low-cost wearable near-infrared brain sensing",
         },
         {
           label: "Catching Seizures",
           href: "/projects/catching-seizures",
-          description: "Early abnormal EEG detection with CNNs",
+          description: "Early abnormal EEG detection with deep learning",
         },
         {
           label: "Chronic Pain Project",
           href: "/projects/chronic-pain",
-          description: "CalmWand biofeedback EEG study with Dr. Hansma",
+          description: "Faculty-proposed EEG biofeedback study at UCSB",
         },
       ],
     },
@@ -99,35 +104,36 @@ export function buildMainNavigation(): NavGroup[] {
       href: "/explore",
       items: [
         {
-          label: "Workshops & Resources",
+          label: "Workshops & Learning",
           href: "/explore#workshops",
-          description: "Starter guides, tools, and club workshops",
+          description: "How new members learn circuits, code, and biosignals",
         },
         {
           label: "Events & Conferences",
           href: "/explore#events",
-          description: "Campus events & conferences (including CNTC '26)",
+          description: "CNTC and campus neuroscience outreach",
         },
         {
-          label: "Frequently Asked Questions",
+          label: "FAQ",
           href: "/explore#faq",
-          description: "Common questions for prospective members",
+          description: "Answers for prospective students, faculty, and sponsors",
         },
       ],
     },
     {
       id: "publishing",
       label: "Publishing",
+      href: "/publications/podcast",
       items: [
         {
           label: "Podcast",
           href: "/publications/podcast",
-          description: "Conversations with researchers and builders",
+          description: "Interviews with UCSB researchers and student builders",
         },
         {
           label: "Articles",
           href: "/publications/medium-blog",
-          description: "Club writeups, recaps, and technical notes",
+          description: "Project writeups, explainers, and club recaps",
         },
       ],
     },

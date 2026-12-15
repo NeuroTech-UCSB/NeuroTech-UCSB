@@ -6,17 +6,6 @@ import { useMotionPreference } from "@/app/components/layout/MotionProvider";
 import { ScrollReveal } from "./ScrollReveal";
 import { SignalDivider } from "./SignalDivider";
 
-/**
- * ============================================================================
- * MISSION SECTION — Constant Dual-Direction Skill Marquee + Build/Mentor/Impact
- * ============================================================================
- *
- * - Row 1 glides continuously left (Engineering, Hardware & Signal Processing)
- * - Row 2 glides continuously right (Biopsych, Research & Publishing)
- * - B.M.I. cards use fixed padding (zero layout shift!) and a subtle, calm
- *   3D card tilt on hover — clearly informational, never styled like buttons
- */
-
 interface MissionSectionProps {
   data: HomepageContent["whatWeDo"];
 }

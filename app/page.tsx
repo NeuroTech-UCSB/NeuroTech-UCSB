@@ -6,16 +6,6 @@ import MissionSection from "./homepage/MissionSection";
 import LightShowcaseBand from "./homepage/LightShowcaseBand";
 import JoinSection from "./homepage/JoinSection";
 
-/**
- * ============================================================================
- * HOMEPAGE ENTRY FILE (like `index.html`)
- * ============================================================================
- *
- * - Want to edit text or projects?  Open `content/homepage.ts`
- * - Want to edit colors or fonts?   Open `app/styles/theme.css`
- * - Want to edit homepage CSS?      Open `app/homepage/homepage.css`
- */
-
 export default function HomePage() {
   const homepage = getHomepageContent();
   const settings = getSiteSettings();

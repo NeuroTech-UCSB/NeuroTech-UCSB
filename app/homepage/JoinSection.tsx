@@ -4,11 +4,6 @@ import type { SiteSettings } from "@/content/types";
 import { ScrollReveal } from "./ScrollReveal";
 import { SignalDivider } from "./SignalDivider";
 
-/**
- * Restrained ambient micro-nodes floating quietly in the dark closing expanse
- * (inspired by Open Project's serene dark closing return, adapted to NeuroTech
- * without any cartoon mascot; pauses cleanly in Motion: Off).
- */
 const AMBIENT_NODES = [
   { left: "8%", top: "20%", size: 4, tone: "cyan", delay: "0s" },
   { left: "18%", top: "74%", size: 3, tone: "soft", delay: "1.4s" },
@@ -39,7 +34,6 @@ export default function JoinSection({ settings }: JoinSectionProps) {
     >
       <div className="film-grain" aria-hidden="true" />
 
-      {/* Quiet drifting micro-nodes in the dark closing band */}
       <div className="join-nodes-field" aria-hidden="true">
         {AMBIENT_NODES.map((node, index) => (
           <span
