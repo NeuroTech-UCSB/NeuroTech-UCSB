@@ -135,6 +135,30 @@
   transition: background-color 0.16s ease, color 0.16s ease;
 }
 
+.nav-dropdown-split {
+  gap: 0;
+  padding: 0;
+}
+
+.nav-dropdown-label-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 4px 8px 13px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.nav-dropdown-caret-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 11px 8px 3px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
 .nav-dropdown-trigger::after {
   content: "";
   position: absolute;
@@ -325,7 +349,8 @@
 }
 
 .nav-dropdown-item.is-active-item {
-  background-color: rgba(12, 60, 110, 0.45);
+  background-color: rgba(12, 60, 110, 0.52);
+  box-shadow: inset 2px 0 0 var(--color-gold);
 }
 
 .nav-dropdown-item.is-active-item .nav-dropdown-item-label {
@@ -341,8 +366,38 @@
   background-color: var(--color-surface-blue);
 }
 
+.site-header.is-over-light .nav-dropdown-item.is-active-item {
+  box-shadow: inset 2px 0 0 var(--color-primary);
+}
+
 .site-header.is-over-light .nav-dropdown-item.is-active-item .nav-dropdown-item-label {
   color: var(--color-primary);
+}
+
+.nav-active-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  font-family: var(--font-tech);
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--color-cyan);
+}
+
+.site-header.is-over-light .nav-active-pill {
+  color: var(--color-cyan-dark);
+}
+
+.nav-active-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--color-cyan);
+}
+
+.site-header.is-over-light .nav-active-dot {
+  background-color: var(--color-cyan-dark);
 }
 
 .nav-dropdown-item.is-placeholder {
@@ -555,6 +610,22 @@
   color: var(--color-cyan);
 }
 
+.nav-mobile-group-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-family: var(--font-tech);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-cyan);
+  text-decoration: none;
+}
+
+.nav-mobile-group-link:hover {
+  color: var(--color-gold);
+}
+
 .nav-mobile-list {
   list-style: none;
   margin: 0;
@@ -570,7 +641,7 @@
   justify-content: space-between;
   width: 100%;
   min-height: 44px;
-  padding: 10px 6px;
+  padding: 10px 8px;
   border: none;
   border-radius: var(--radius-sm);
   background: transparent;
@@ -582,9 +653,15 @@
   cursor: pointer;
 }
 
-.nav-mobile-link:hover {
+.nav-mobile-link:hover,
+.nav-mobile-link.is-active-item {
   background-color: rgba(255, 255, 255, 0.05);
   color: var(--color-gold);
+}
+
+.nav-mobile-link.is-active-item {
+  box-shadow: inset 2px 0 0 var(--color-gold);
+  padding-left: 12px;
 }
 
 .nav-mobile-direct-link {
