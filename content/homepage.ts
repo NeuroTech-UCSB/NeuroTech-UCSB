@@ -12,7 +12,7 @@ import type { HomepageContent } from "./types";
 export const homepageContent: HomepageContent = {
   hero: {
     brandPrimary: "NeuroTech",
-    brandSecondary: "@ UCSB",
+    brandSecondary: "@UCSB",
     tagline:
       "Students at UC Santa Barbara building custom EEG headsets, brain-computer interfaces, optical brain sensors, clinical research, and neurotech media.",
     primaryCtaLabel: "See What We're Building",
@@ -47,7 +47,7 @@ export const homepageContent: HomepageContent = {
     mottoFull: "Build · Mentor · Impact",
     heading: "Real biosignals. Student-built hardware.",
     body:
-      "NeuroTech @ UCSB brings undergraduates from neuroscience, biopsychology, engineering, computer science, and writing into the same room. Together we design neural hardware, run research studies with UCSB faculty, and share what we learn.",
+      "NeuroTech@UCSB brings undergraduates from neuroscience, biopsychology, engineering, computer science, and writing into the same room. Together we design neural hardware, run research studies with UCSB faculty, and share what we learn.",
     pillars: [
       {
         id: "build",
@@ -103,7 +103,7 @@ export const homepageContent: HomepageContent = {
         skills:
           "Circuit / PCB Design · Embedded Firmware · Signal Processing · 3D Printing / CAD",
         summary:
-          "Commercial EEG headsets are expensive, so this team is designing and building NeuroTech @ UCSB's own EEG headset from scratch: custom amplifier and filter circuits, 3D-printed framing, firmware, and live signal testing.",
+          "Commercial EEG headsets are expensive, so this team is designing and building NeuroTech@UCSB's own EEG headset from scratch: custom amplifier and filter circuits, 3D-printed framing, firmware, and live signal testing.",
         href: "/projects/diy-eeg",
       },
       {
@@ -251,7 +251,7 @@ export const homepageContent: HomepageContent = {
             href: "/publications/medium-blog",
           },
           {
-            name: "NeuroTech @ UCSB Podcast",
+            name: "NeuroTech@UCSB Podcast",
             tag: "Publishing · Faculty & Builder Interviews",
             href: "/publications/podcast",
           },

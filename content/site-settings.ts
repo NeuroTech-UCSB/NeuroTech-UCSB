@@ -7,7 +7,7 @@
 import type { SiteSettings } from "./types";
 
 export const siteSettings: SiteSettings = {
-  clubName: "NeuroTech @ UCSB",
+  clubName: "NeuroTech@UCSB",
   shortName: "NeuroTech",
   university: "University of California, Santa Barbara",
 
@@ -28,7 +28,7 @@ export const siteSettings: SiteSettings = {
     {
       id: "linkedin",
       label: "LinkedIn",
-      handle: "NeuroTech @ UCSB",
+      handle: "NeuroTech@UCSB",
       href: "https://www.linkedin.com/company/neurotech-ucsb/",
       confirmed: true,
     },

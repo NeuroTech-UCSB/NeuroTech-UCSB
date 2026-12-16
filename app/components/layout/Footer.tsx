@@ -59,8 +59,8 @@ export default function Footer() {
   const handleContactSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const cleanName = name.trim() || "Website Visitor";
-    const subject = `[NeuroTech @ UCSB] ${topic} — ${cleanName}`;
-    const body = `Hi NeuroTech @ UCSB,\n\n${message.trim()}\n\n— ${cleanName}`;
+    const subject = `[NeuroTech@UCSB] ${topic} — ${cleanName}`;
+    const body = `Hi NeuroTech@UCSB,\n\n${message.trim()}\n\n— ${cleanName}`;
     const mailtoUrl = `mailto:${encodeURIComponent(clubEmail)}?subject=${encodeURIComponent(
       subject
     )}&body=${encodeURIComponent(body)}`;
@@ -77,7 +77,7 @@ export default function Footer() {
             <Link href="/" className="footer-brand-link">
               <ClubLogo size={28} />
               <span className="footer-compact-brand">
-                NeuroTech <span className="nav-brand-accent">@ UCSB</span>
+                NeuroTech<span className="nav-brand-accent">@UCSB</span>
               </span>
             </Link>
 
@@ -162,7 +162,7 @@ export default function Footer() {
             <Link href="/" className="footer-brand-link">
               <ClubLogo size={32} />
               <span className="footer-brand-name">
-                NeuroTech <span className="nav-brand-accent">@ UCSB</span>
+                NeuroTech<span className="nav-brand-accent">@UCSB</span>
               </span>
             </Link>
 

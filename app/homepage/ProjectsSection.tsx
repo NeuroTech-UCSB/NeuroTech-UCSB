@@ -4,7 +4,10 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import type { HomepageContent } from "@/content/types";
 import { useMotionPreference } from "@/app/components/layout/MotionProvider";
-import { SignalWaveArt } from "@/app/components/projects/SignalWaveArt";
+import {
+  PROJECT_DIAGRAM_CAPTIONS,
+  ProjectDiagram,
+} from "@/app/components/projects/ProjectDiagram";
 import { ScrollReveal } from "./ScrollReveal";
 
 interface ProjectsSectionProps {
@@ -21,6 +24,61 @@ export default function ProjectsSection({
   const { reducedMotion } = useMotionPreference();
   const hoverTimerRef = useRef<number | null>(null);
   const stageTiltRef = useRef<HTMLDivElement>(null);
+  const headerWrapRef = useRef<HTMLDivElement>(null);
+  const headerGlideRef = useRef<HTMLDivElement>(null);
+
+  // Gently reveal "See what we're building" higher inside the overtaking white
+  // sheet, then glide it down into its resting position above the 6 projects
+  // (disabled on mobile & reduced motion).
+  useEffect(() => {
+    const wrap = headerWrapRef.current;
+    const header = headerGlideRef.current;
+    if (!wrap || !header) return;
+
+    const mql = window.matchMedia("(min-width: 768px)");
+    let rafId = 0;
+
+    const update = () => {
+      if (reducedMotion || !mql.matches) {
+        header.style.transform = "";
+        header.style.opacity = "";
+        return;
+      }
+
+      const rect = wrap.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+
+      // Fade in cleanly only after the white dome has already swept well above
+      const fadeRaw = (vh * 0.86 - rect.top) / (vh * 0.16);
+      const fade = Math.max(0, Math.min(1, fadeRaw));
+
+      // Glide smoothly down from -120px into resting position (0px) above projects
+      const glideRaw = (vh * 0.86 - rect.top) / (vh * 0.66);
+      const t = Math.max(0, Math.min(1, glideRaw));
+      const eased = 1 - Math.pow(1 - t, 3);
+      const yOffset = ((1 - eased) * -120).toFixed(1);
+
+      header.style.opacity = fade.toFixed(3);
+      header.style.transform = `translate3d(0, ${yOffset}px, 0)`;
+    };
+
+    const onScroll = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(update);
+    };
+
+    rafId = requestAnimationFrame(update);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    mql.addEventListener("change", onScroll);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      mql.removeEventListener("change", onScroll);
+    };
+  }, [reducedMotion]);
 
   const targetProject =
     data.projects.find((p) => p.id === activeProjectId) ?? data.projects[0];
@@ -131,35 +189,37 @@ export default function ProjectsSection({
       className="projects-section"
     >
       <div className="section-container">
-        <ScrollReveal direction="up">
-          <div className="section-header-row">
-            <div>
-              <h2
-                id="projects-heading"
-                className="section-heading section-heading-light"
-              >
-                {data.heading}
-              </h2>
-              <p className="section-intro section-intro-light">{data.body}</p>
-            </div>
+        <div ref={headerWrapRef}>
+          <div ref={headerGlideRef} className="projects-header-glide">
+            <div className="section-header-row">
+              <div>
+                <h2
+                  id="projects-heading"
+                  className="section-heading section-heading-light"
+                >
+                  {data.heading}
+                </h2>
+                <p className="section-intro section-intro-light">{data.body}</p>
+              </div>
 
-            <Link
-              href={data.viewAllHref}
-              className="projects-view-all-link learn-more-hover"
-            >
-              <span>{data.viewAllLabel}</span>
-              <span className="learn-more-arrow" aria-hidden="true">
-                →
-              </span>
-            </Link>
+              <Link
+                href={data.viewAllHref}
+                className="projects-view-all-link learn-more-hover"
+              >
+                <span>{data.viewAllLabel}</span>
+                <span className="learn-more-arrow" aria-hidden="true">
+                  →
+                </span>
+              </Link>
+            </div>
           </div>
-        </ScrollReveal>
+        </div>
 
         <div className="projects-grid">
           <ScrollReveal direction="left" delayMs={70}>
             <div
               role="tablist"
-              aria-label="NeuroTech @ UCSB projects"
+              aria-label="NeuroTech@UCSB projects"
               className="projects-tablist-light"
               onMouseLeave={handleRowLeave}
             >
@@ -202,36 +262,37 @@ export default function ProjectsSection({
 
           {currentProject && (
             <ScrollReveal direction="right" delayMs={120}>
-              <div
-                ref={stageTiltRef}
-                id={`project-panel-${currentProject.id}`}
-                role="tabpanel"
-                onMouseMove={handleStagePointerMove}
-                onMouseLeave={handleStagePointerLeave}
-                className={`project-stage-card project-stage-tilt project-tone-${currentProject.accentTone}`}
-              >
+              <div className="project-stage-float-wrap">
+                <div
+                  ref={stageTiltRef}
+                  id={`project-panel-${currentProject.id}`}
+                  role="tabpanel"
+                  onMouseMove={handleStagePointerMove}
+                  onMouseLeave={handleStagePointerLeave}
+                  className={`project-stage-card project-stage-tilt project-tone-${currentProject.accentTone}`}
+                >
                 <div className="project-wave-banner">
                   {isSweeping && outgoingProject && (
                     <div
                       key={`out-${transitionState.sweepId}`}
-                      className="diagram-layer diagram-layer-outgoing"
+                      className="diagram-layer diagram-layer-outgoing project-diagram-stage"
                     >
-                      <SignalWaveArt
+                      <ProjectDiagram
                         waveStyle={outgoingProject.waveStyle}
-                        accentTone={outgoingProject.accentTone}
+                        label={outgoingProject.title}
                       />
                     </div>
                   )}
 
                   <div
                     key={`in-${transitionState.sweepId}`}
-                    className={`diagram-layer ${
+                    className={`diagram-layer project-diagram-stage ${
                       isSweeping ? "diagram-layer-incoming" : ""
                     }`}
                   >
-                    <SignalWaveArt
+                    <ProjectDiagram
                       waveStyle={currentProject.waveStyle}
-                      accentTone={currentProject.accentTone}
+                      label={currentProject.title}
                     />
                   </div>
 
@@ -243,7 +304,10 @@ export default function ProjectsSection({
                     />
                   )}
 
-                  <div className="project-wave-overlay-tag">
+                  <div className="project-diagram-footer">
+                    <span className="project-diagram-caption">
+                      {PROJECT_DIAGRAM_CAPTIONS[currentProject.waveStyle]}
+                    </span>
                     <span className="project-diagram-badge">
                       {currentProject.shortTag}
                     </span>
@@ -277,6 +341,7 @@ export default function ProjectsSection({
                     </div>
                   </div>
                 </div>
+              </div>
               </div>
             </ScrollReveal>
           )}

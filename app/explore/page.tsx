@@ -8,9 +8,9 @@ import { ExploreFaq } from "./ExploreFaq";
 import "./explore.css";
 
 export const metadata: Metadata = {
-  title: "Explore — NeuroTech @ UCSB",
+  title: "Explore — NeuroTech@UCSB",
   description:
-    "Workshops, California NeuroTech Conference (CNTC), campus outreach, and frequently asked questions for NeuroTech @ UCSB.",
+    "Workshops, California NeuroTech Conference (CNTC), campus outreach, and frequently asked questions for NeuroTech@UCSB.",
 };
 
 export default function ExplorePage() {

@@ -6,7 +6,7 @@ import clubIcon from "@/app/icon.png";
  * CLUB LOGO — Single Component Used Across Navbar, Footer & About Page
  * ============================================================================
  *
- * Uses `app/icon.png` (the official NeuroTech @ UCSB circuit-brain emblem,
+ * Uses `app/icon.png` (the official NeuroTech@UCSB circuit-brain emblem,
  * which Next.js also uses automatically as the browser favicon).
  *
  * TO SWAP THE LOGO LATER:

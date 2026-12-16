@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * HOMEPAGE.CSS — Original NeuroTech @ UCSB Homepage Styling (Plain CSS)
+ * HOMEPAGE.CSS — Original NeuroTech@UCSB Homepage Styling (Plain CSS)
  * ============================================================================
  *
  * Polarity rhythm across the homepage (using exact club Figma tokens):
@@ -110,12 +110,90 @@
   color: var(--color-ink-light-muted);
 }
 
-/* Curved full-width polarity bridges (only between below-the-fold sections) */
-.curved-horizon-bridge {
-  display: block;
-  width: 100%;
-  height: clamp(54px, 7.5vw, 112px);
+/* Seamless sticky accelerating Dark -> Light curved overtake */
+.curtain-track-light {
+  position: relative;
+  margin-top: -102vh;
+  height: 144vh;
+  background-color: transparent;
   pointer-events: none;
+  z-index: 2;
+}
+
+.curtain-sticky-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.curtain-sheet-light {
+  position: absolute;
+  left: -4vw;
+  right: -4vw;
+  top: -10vh;
+  bottom: -4vh;
+  border-radius: 50% 50% 0 0 / 8vh 8vh 0 0;
+  background-color: var(--color-surface-light);
+  box-shadow: 0 -20px 52px rgba(4, 19, 37, 0.45);
+  transform: translate3d(0, calc((1 - var(--wipe, 0)) * 108%), 0);
+  will-change: transform;
+  z-index: 1;
+}
+
+@media (max-width: 767px) {
+  .curtain-track-light {
+    margin-top: 0;
+    height: 56px;
+    background-color: var(--color-bg-navy);
+    overflow: hidden;
+  }
+
+  .curtain-sticky-stage {
+    position: relative;
+    height: 56px;
+  }
+
+  .curtain-sheet-light {
+    left: -8vw;
+    right: -8vw;
+    top: 10px;
+    bottom: -10px;
+    border-radius: 50% 50% 0 0 / 44px 44px 0 0;
+    transform: none;
+  }
+}
+
+html[data-motion="reduced"] .curtain-track-light {
+  margin-top: 0;
+  height: 64px;
+  background-color: var(--color-bg-navy);
+  overflow: hidden;
+}
+
+html[data-motion="reduced"] .curtain-sticky-stage {
+  position: relative;
+  height: 64px;
+}
+
+html[data-motion="reduced"] .curtain-sheet-light {
+  left: -8vw;
+  right: -8vw;
+  top: 12px;
+  bottom: -10px;
+  border-radius: 50% 50% 0 0 / 48px 48px 0 0;
+  transform: none;
+}
+
+/* Subtle restrained ambient floating motion (pauses on hover & reduced motion) */
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
 }
 
 /* ----------------------------------------------------------------------------
@@ -239,7 +317,8 @@
 
 .mission-section {
   position: relative;
-  overflow: hidden;
+  z-index: 1;
+  overflow: clip;
   background-color: var(--color-bg-navy);
   border-top: 1px solid var(--border-subtle);
 }
@@ -342,6 +421,16 @@
 }
 
 .mission-body-wrap {
+  padding: 104px 0 52vh;
+}
+
+@media (max-width: 767px) {
+  .mission-body-wrap {
+    padding: 84px 0 84px;
+  }
+}
+
+html[data-motion="reduced"] .mission-body-wrap {
   padding: 104px 0 96px;
 }
 
@@ -434,12 +523,18 @@
 }
 
 .mission-pillar-letter {
+  display: inline-block;
   font-family: var(--font-heading);
   font-size: 2rem;
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.02em;
   color: var(--color-gold);
+  animation: gentle-float 6s ease-in-out infinite;
+}
+
+.mission-pillar-card:hover .mission-pillar-letter {
+  animation-play-state: paused;
 }
 
 .mission-pillar-title {
@@ -462,14 +557,38 @@
    ---------------------------------------------------------------------------- */
 
 .light-band-wrapper {
+  position: relative;
+  z-index: 3;
   background-color: var(--color-surface-light);
   color: var(--color-ink-light);
+}
+
+@media (min-width: 768px) {
+  .light-band-wrapper {
+    margin-top: -36vh;
+  }
+
+  html[data-motion="reduced"] .light-band-wrapper {
+    margin-top: 0;
+  }
+}
+
+.projects-header-glide {
+  will-change: transform;
+}
+
+.project-stage-float-wrap {
+  animation: gentle-float 6.8s ease-in-out infinite;
+}
+
+.project-stage-float-wrap:hover {
+  animation-play-state: paused;
 }
 
 .projects-section {
   position: relative;
   scroll-margin-top: 96px;
-  padding: 108px 0 112px;
+  padding: 40px 0 104px;
 }
 
 .section-header-row {
@@ -493,7 +612,7 @@
 }
 
 .projects-grid {
-  margin-top: 52px;
+  margin-top: 48px;
   display: grid;
   gap: 40px;
   align-items: start;
@@ -736,20 +855,44 @@
 
 .project-wave-banner {
   position: relative;
-  height: 204px;
+  aspect-ratio: 16 / 9;
+  min-height: 268px;
   width: 100%;
   background: linear-gradient(160deg, var(--color-bg-navy) 0%, var(--color-bg-deep) 100%);
   overflow: hidden;
 }
 
-.project-wave-overlay-tag {
+.project-diagram-stage {
+  padding: 18px 18px 46px;
+}
+
+.project-diagram-footer {
   position: absolute;
-  left: 26px;
-  bottom: 16px;
+  left: 0;
+  right: 0;
+  bottom: 0;
   z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 22px 14px;
+  background: linear-gradient(
+    to top,
+    rgba(4, 19, 37, 0.92) 0%,
+    rgba(4, 19, 37, 0.55) 70%,
+    transparent 100%
+  );
   font-family: var(--font-tech);
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+}
+
+.project-diagram-caption {
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .projects-view-all-link {
@@ -829,8 +972,18 @@
 
 .disciplines-section {
   position: relative;
-  padding: 24px 0 112px;
+  padding: 24px 0 74vh;
   border-top: 1px solid var(--color-border-light);
+}
+
+@media (max-width: 767px) {
+  .disciplines-section {
+    padding: 24px 0 84px;
+  }
+}
+
+html[data-motion="reduced"] .disciplines-section {
+  padding: 24px 0 104px;
 }
 
 .disciplines-header {
@@ -1030,15 +1183,48 @@
 }
 
 /* ----------------------------------------------------------------------------
-   5. JOIN THE CLUB (Clean Return to Deep Midnight #041325 — No Bloated Box)
+   5. JOIN THE CLUB — Accelerating Light -> Midnight Dark Overtake + Centered Stage
    ---------------------------------------------------------------------------- */
 
-.join-section {
+.join-curtain-track {
   position: relative;
-  overflow: hidden;
-  scroll-margin-top: 72px;
+  margin-top: -124vh;
+  height: 174vh;
+  background-color: transparent;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.join-anchor-target {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  height: 100vh;
+  pointer-events: none;
+}
+
+.join-sticky-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.curtain-sheet-dark {
+  position: absolute;
+  left: -4vw;
+  right: -4vw;
+  top: -8vh;
+  bottom: -4vh;
+  border-radius: 50% 50% 0 0 / 7vh 7vh 0 0;
   background-color: var(--color-bg-deep);
-  padding: 104px 0 88px;
+  box-shadow: 0 -20px 52px rgba(4, 19, 37, 0.34);
+  transform: translate3d(0, calc((1 - var(--dark-wipe, 0)) * 108%), 0);
+  will-change: transform;
+  overflow: hidden;
+  z-index: 1;
 }
 
 /* Quiet drifting micro-nodes in the dark closing band */
@@ -1078,29 +1264,130 @@
   background-color: rgba(212, 226, 241, 0.55);
 }
 
-.join-inner {
-  display: grid;
-  gap: 40px;
-  align-items: end;
+.join-centered-stage {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--page-side-padding);
 }
 
-.join-divider {
+.join-centered-inner {
+  width: 100%;
+  max-width: 640px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: var(--join-rise, 0);
+  transform: translate3d(0, calc((1 - var(--join-rise, 0)) * 42vh), 0);
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.join-centered-inner[data-ready="true"] {
+  pointer-events: auto;
+}
+
+.join-divider-centered {
+  width: 180px;
   margin-bottom: 28px;
-  max-width: 240px;
+}
+
+.join-centered-heading {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 5.2vw, 3.85rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+}
+
+.join-centered-body {
+  margin: 22px 0 0;
+  max-width: 48ch;
+  font-size: clamp(1rem, 1.45vw, 1.12rem);
+  line-height: 1.72;
+  color: var(--color-text-soft);
 }
 
 .join-timing {
   margin: 18px 0 0;
   font-family: var(--font-tech);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--color-cyan);
 }
 
-.join-actions {
+.join-centered-actions {
+  margin-top: 34px;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 16px;
+  align-items: center;
+  gap: 18px;
+}
+
+@media (max-width: 767px) {
+  .join-curtain-track {
+    margin-top: 0;
+    height: auto;
+    background: var(--color-bg-deep);
+    pointer-events: auto;
+  }
+
+  .join-anchor-target {
+    top: 0;
+    height: 1px;
+  }
+
+  .join-sticky-stage {
+    position: relative;
+    height: auto;
+    padding: 96px 0 84px;
+    pointer-events: auto;
+  }
+
+  .curtain-sheet-dark {
+    inset: 0;
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+  }
+
+  .join-centered-inner {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+}
+
+html[data-motion="reduced"] .join-curtain-track {
+  margin-top: 0;
+  height: auto;
+  background: var(--color-bg-deep);
+  pointer-events: auto;
+}
+
+html[data-motion="reduced"] .join-sticky-stage {
+  position: relative;
+  height: auto;
+  padding: 112px 0 96px;
+  pointer-events: auto;
+}
+
+html[data-motion="reduced"] .curtain-sheet-dark {
+  inset: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+}
+
+html[data-motion="reduced"] .join-centered-inner {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
 }
 
 .join-primary-button {
@@ -1178,13 +1465,5 @@
   .discipline-panel {
     grid-template-columns: 1.05fr 0.95fr;
     gap: 56px;
-  }
-
-  .join-inner {
-    grid-template-columns: 1.35fr 0.85fr;
-  }
-
-  .join-actions {
-    align-items: flex-end;
   }
 }

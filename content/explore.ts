@@ -12,7 +12,7 @@ import type { ExplorePageContent } from "./types";
 export const explorePageContent: ExplorePageContent = {
   heading: "Explore",
   intro:
-    "Workshops, statewide conferences, campus outreach, and straight answers about how NeuroTech @ UCSB works.",
+    "Workshops, statewide conferences, campus outreach, and straight answers about how NeuroTech@UCSB works.",
   workshopsHeading: "Workshops & learning tracks",
   workshopsIntro:
     "Most members join without having touched an EEG electrode or designed a circuit board before. Our workshops and onboarding sessions focus on practical foundations so students from any major can jump onto a team.",
@@ -43,7 +43,7 @@ export const explorePageContent: ExplorePageContent = {
     "Beyond weekly team builds, we connect with other California student neurotech chapters and share hands-on neuroscience activities on campus.",
   campusOutreachTitle: "Campus neuroscience outreach",
   campusOutreachBody:
-    "NeuroTech @ UCSB participates in campus events such as Brain Awareness Day at UCSB alongside other student organizations and neuroscience labs, introducing students and local visitors to how brain signals are measured and studied.",
+    "NeuroTech@UCSB participates in campus events such as Brain Awareness Day at UCSB alongside other student organizations and neuroscience labs, introducing students and local visitors to how brain signals are measured and studied.",
   faqHeading: "Frequently asked questions",
   faqIntro:
     "Common questions from UCSB students looking to join and from faculty or sponsors curious about how the club operates.",
@@ -66,7 +66,7 @@ export const explorePageContent: ExplorePageContent = {
     {
       question: "Can I contribute if I'm more interested in research, writing, or media?",
       answer:
-        "Yes. Biopsychology and neuroscience students help design human-subjects studies and analyze data, while our publishing team writes technical explainers, documents club builds, and produces interviews for the NeuroTech @ UCSB podcast.",
+        "Yes. Biopsychology and neuroscience students help design human-subjects studies and analyze data, while our publishing team writes technical explainers, documents club builds, and produces interviews for the NeuroTech@UCSB podcast.",
     },
     {
       question: "How can a sponsor, professor, or campus lab collaborate with the club?",

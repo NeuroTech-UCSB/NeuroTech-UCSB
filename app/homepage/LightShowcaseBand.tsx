@@ -39,19 +39,6 @@ export default function LightShowcaseBand({
         projects={projectsSpotlight.projects}
         onJumpToProject={handleJumpToProject}
       />
-
-      {/* Sweeping curved return: Crisp Light (#F7FBFF) -> Deep Midnight Navy (#041325) */}
-      <svg
-        className="curved-horizon-bridge"
-        viewBox="0 0 1440 112"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <path
-          d="M 0 112 L 0 72 Q 720 -16 1440 72 L 1440 112 Z"
-          fill="#041325"
-        />
-      </svg>
     </div>
   );
 }

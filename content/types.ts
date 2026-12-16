@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * CONTENT TYPES — Shared data shapes for NeuroTech @ UCSB
+ * CONTENT TYPES — Shared data shapes for NeuroTech@UCSB
  * ============================================================================
  */
 

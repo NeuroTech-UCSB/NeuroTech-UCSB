@@ -115,7 +115,11 @@ export default function MissionSection({ data }: MissionSectionProps) {
                     onMouseLeave={handleCardLeave}
                     className="mission-pillar-card"
                   >
-                    <span className="mission-pillar-letter" aria-hidden="true">
+                    <span
+                      className="mission-pillar-letter"
+                      style={{ animationDelay: `${index * 1.4}s` }}
+                      aria-hidden="true"
+                    >
                       {pillar.code}
                     </span>
                     <div>
@@ -129,19 +133,6 @@ export default function MissionSection({ data }: MissionSectionProps) {
           </div>
         </div>
       </div>
-
-      {/* Sweeping curved polarity shift: Deep Navy (#061D35) -> Crisp Light (#F7FBFF) */}
-      <svg
-        className="curved-horizon-bridge"
-        viewBox="0 0 1440 112"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <path
-          d="M 0 112 L 0 72 Q 720 -16 1440 72 L 1440 112 Z"
-          fill="#f7fbff"
-        />
-      </svg>
     </section>
   );
 }

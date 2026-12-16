@@ -13,7 +13,7 @@ interface WaveChannel {
   lineWidth: number;
 }
 
-const CHANNELS: WaveChannel[] = [
+const HERO_CHANNELS: WaveChannel[] = [
   {
     baseYRatio: 0.44,
     amplitude: 20,
@@ -61,7 +61,43 @@ const CHANNELS: WaveChannel[] = [
   },
 ];
 
-export default function NeuralWaveCanvas() {
+const AMBIENT_CHANNELS: WaveChannel[] = [
+  {
+    baseYRatio: 0.24,
+    amplitude: 18,
+    frequency: 0.0038,
+    speed: 0.00038,
+    phaseOffset: 0.5,
+    color: "rgba(27, 94, 166, 0.24)",
+    lineWidth: 1.4,
+  },
+  {
+    baseYRatio: 0.52,
+    amplitude: 22,
+    frequency: 0.0046,
+    speed: 0.00048,
+    phaseOffset: 2.1,
+    color: "rgba(76, 201, 192, 0.17)",
+    lineWidth: 1.5,
+  },
+  {
+    baseYRatio: 0.78,
+    amplitude: 16,
+    frequency: 0.0052,
+    speed: 0.00042,
+    phaseOffset: 4.2,
+    color: "rgba(252, 190, 95, 0.13)",
+    lineWidth: 1.4,
+  },
+];
+
+interface NeuralWaveCanvasProps {
+  variant?: "hero" | "ambient";
+}
+
+export default function NeuralWaveCanvas({
+  variant = "hero",
+}: NeuralWaveCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { reducedMotion } = useMotionPreference();
 
@@ -70,6 +106,9 @@ export default function NeuralWaveCanvas() {
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+
+    const channels = variant === "ambient" ? AMBIENT_CHANNELS : HERO_CHANNELS;
+    const pointerAmplitude = variant === "ambient" ? 13 : 26;
 
     let width = 0;
     let height = 0;
@@ -105,7 +144,7 @@ export default function NeuralWaveCanvas() {
 
       const step = width < 640 ? 12 : 8;
 
-      for (const channel of CHANNELS) {
+      for (const channel of channels) {
         ctx.beginPath();
         ctx.strokeStyle = channel.color;
         ctx.lineWidth = channel.lineWidth;
@@ -135,7 +174,7 @@ export default function NeuralWaveCanvas() {
               const falloff = Math.exp(-distSq / (135 * 135));
               pointerBoost =
                 Math.sin(dx * 0.032 - timeMs * 0.006) *
-                26 *
+                pointerAmplitude *
                 falloff *
                 pointer.active;
             }
@@ -220,13 +259,17 @@ export default function NeuralWaveCanvas() {
       window.removeEventListener("pointermove", onPointerMove);
       document.removeEventListener("mouseleave", onPointerLeave);
     };
-  }, [reducedMotion]);
+  }, [reducedMotion, variant]);
 
   return (
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="neural-wave-canvas"
+      className={
+        variant === "ambient"
+          ? "neural-wave-canvas neural-wave-ambient"
+          : "neural-wave-canvas"
+      }
     />
   );
 }

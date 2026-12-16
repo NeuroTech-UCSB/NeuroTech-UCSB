@@ -3,9 +3,9 @@ import { getPublishingContent } from "@/content/get-content";
 import { PublishingView } from "../PublishingView";
 
 export const metadata: Metadata = {
-  title: "Articles — NeuroTech @ UCSB",
+  title: "Articles — NeuroTech@UCSB",
   description:
-    "Student-written explainers, project breakdowns, and technical writeups from NeuroTech @ UCSB.",
+    "Student-written explainers, project breakdowns, and technical writeups from NeuroTech@UCSB.",
 };
 
 export default function ArticlesPage() {

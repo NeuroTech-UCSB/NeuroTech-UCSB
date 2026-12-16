@@ -120,6 +120,9 @@ export default function Navbar() {
       const lightBands = document.querySelectorAll<HTMLElement>(
         '[data-nav-theme="light"]'
       );
+      const darkOverlays = document.querySelectorAll<HTMLElement>(
+        '[data-nav-theme="dark"]'
+      );
       const navMidY = 36;
       let isLight = false;
 
@@ -129,6 +132,15 @@ export default function Navbar() {
           isLight = true;
         }
       });
+
+      if (isLight) {
+        darkOverlays.forEach((overlay) => {
+          const rect = overlay.getBoundingClientRect();
+          if (rect.top <= navMidY && rect.bottom >= navMidY) {
+            isLight = false;
+          }
+        });
+      }
 
       setOverLight(isLight);
     };
@@ -241,7 +253,7 @@ export default function Navbar() {
         <Link href="/" className="nav-brand">
           <ClubLogo size={36} />
           <span className="nav-brand-name">
-            NeuroTech <span className="nav-brand-accent">@ UCSB</span>
+            NeuroTech<span className="nav-brand-accent">@UCSB</span>
           </span>
         </Link>
 

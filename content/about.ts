@@ -9,7 +9,7 @@ import type { AboutPageContent } from "./types";
 export const aboutPageContent: AboutPageContent = {
   heading: "Who we are",
   lead:
-    "NeuroTech @ UCSB is a student-run organization at UC Santa Barbara bringing undergraduates from neuroscience, biopsychology, engineering, computer science, and writing together to build hardware, explore brain-computer interfaces, and share what we learn.",
+    "NeuroTech@UCSB is a student-run organization at UC Santa Barbara bringing undergraduates from neuroscience, biopsychology, engineering, computer science, and writing together to build hardware, explore brain-computer interfaces, and share what we learn.",
   missionHeading: "Our mission",
   missionBody:
     "Classes at UCSB cover strong neuroscience and strong engineering, mostly in separate buildings. We give students a shared place to work hands-on with biosignals, learn from peers and faculty, and build real technical projects before graduation.",
@@ -41,7 +41,7 @@ export const aboutPageContent: AboutPageContent = {
   ],
   whyHeading: "Why we started this club",
   whyIntro:
-    "NeuroTech @ UCSB started because undergraduates curious about brain-computer interfaces wanted a place to build and test ideas together on campus.",
+    "NeuroTech@UCSB started because undergraduates curious about brain-computer interfaces wanted a place to build and test ideas together on campus.",
   reasons: [
     {
       title: "Bring separate majors into one room",
@@ -62,7 +62,7 @@ export const aboutPageContent: AboutPageContent = {
   ],
   networkHeading: "Part of the NeuroTechX student network",
   networkBody:
-    "NeuroTech @ UCSB operates as a student chapter of NeuroTechX, an international non-profit dedicated to open neurotechnology education and community. In California, we also connect with sister student chapters across UC campuses and USC through the California NeuroTech Conference (CNTC).",
+    "NeuroTech@UCSB operates as a student chapter of NeuroTechX, an international non-profit dedicated to open neurotechnology education and community. In California, we also connect with sister student chapters across UC campuses and USC through the California NeuroTech Conference (CNTC).",
   networkUrl: "https://neurotechx.com/",
   networkHighlights: [
     {
@@ -80,5 +80,5 @@ export const aboutPageContent: AboutPageContent = {
   ],
   partnerHeading: "For sponsors, faculty, and campus labs",
   partnerBody:
-    "Because our teams build physical circuits, optical sensors, and biosignal pipelines from scratch, outside support goes directly toward components, fabrication, lab equipment, and conference travel. If you're interested in sponsoring NeuroTech @ UCSB, advising a student team, or speaking at a workshop, reach out using the form below.",
+    "Because our teams build physical circuits, optical sensors, and biosignal pipelines from scratch, outside support goes directly toward components, fabrication, lab equipment, and conference travel. If you're interested in sponsoring NeuroTech@UCSB, advising a student team, or speaking at a workshop, reach out using the form below.",
 };

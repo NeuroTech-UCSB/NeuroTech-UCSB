@@ -1,8 +1,5 @@
-import Link from "next/link";
 import { getSiteSettings } from "@/content/get-content";
 import type { PublishingSectionContent } from "@/content/types";
-import { SignalWaveArt } from "@/app/components/projects/SignalWaveArt";
-import "./publishing.css";
 
 interface PublishingViewProps {
   content: PublishingSectionContent;
@@ -11,105 +8,68 @@ interface PublishingViewProps {
 export function PublishingView({ content }: PublishingViewProps) {
   const settings = getSiteSettings();
   const isPodcast = content.slug === "podcast";
+  const instagram = settings.socials.find(
+    (social) => social.id === "instagram" && social.href
+  );
 
   return (
-    <div className="publishing-page">
-      <div className="film-grain" aria-hidden="true" />
+    <div key={content.slug} className="publishing-content-swap">
+      {/* Airy, centered Coming Soon hero over the ambient flowing waves */}
+      <header className="publishing-hero-centered">
+        <p className="publishing-eyebrow">{content.eyebrow}</p>
+        <h1 className="publishing-heading">
+          {isPodcast ? "Podcast" : "Articles"}
+        </h1>
 
-      <div className="publishing-container">
-        <nav aria-label="Publishing sections" className="publishing-switch-nav">
-          <Link
-            href="/publications/podcast"
-            aria-current={isPodcast ? "page" : undefined}
-            className={`publishing-switch-link ${isPodcast ? "is-active" : ""}`}
-          >
-            Podcast
-          </Link>
-          <Link
-            href="/publications/medium-blog"
-            aria-current={!isPodcast ? "page" : undefined}
-            className={`publishing-switch-link ${!isPodcast ? "is-active" : ""}`}
-          >
-            Articles
-          </Link>
-        </nav>
+        <span className="coming-soon-pill publishing-soon-pill">
+          <span className="coming-soon-dot" aria-hidden="true" />
+          Coming Soon
+        </span>
 
-        <header className={`publishing-hero ${isPodcast ? "is-gold" : ""}`}>
-          <div className="publishing-hero-wave" aria-hidden="true">
-            <SignalWaveArt
-              waveStyle={isPodcast ? "biofeedback" : "analog"}
-              accentTone={isPodcast ? "gold" : "cyan"}
-            />
-          </div>
+        <p className="publishing-intro">{content.intro}</p>
+        <p className="publishing-subnote">{content.availabilityNote}</p>
 
-          <div className="publishing-hero-inner">
-            <p className="publishing-eyebrow">{content.eyebrow}</p>
-            <h1 className="publishing-heading">{content.heading}</h1>
-            <p className="publishing-intro">{content.intro}</p>
-          </div>
-        </header>
-
-        <div className="publishing-grid">
-          <div className="publishing-prose-col">
-            {content.bodyParagraphs.map((paragraph, index) => (
-              <p key={index} className="publishing-paragraph">
-                {paragraph}
-              </p>
-            ))}
-
-            <div className="publishing-status-box">
-              <p className="publishing-status-text">
-                {content.availabilityNote}
-              </p>
-              <p className="publishing-contact-note">{content.contactNote}</p>
-            </div>
-
-            <div className="publishing-links-row">
-              {settings.socials
-                .filter((social) => Boolean(social.href))
-                .map((social) => (
-                  <a
-                    key={social.id}
-                    href={social.href as string}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="publishing-action-btn"
-                  >
-                    <span>{social.label}</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                ))}
-              {settings.contactEmail && (
-                <a
-                  href={`mailto:${settings.contactEmail}`}
-                  className="publishing-action-btn"
-                >
-                  <span>{settings.contactEmail}</span>
-                </a>
-              )}
-            </div>
-          </div>
-
-          <aside aria-label={content.focusAreasHeading}>
-            <h2 className="publishing-topics-heading">
-              {content.focusAreasHeading}
-            </h2>
-            <ul className="publishing-topics-list">
-              {content.focusAreas.map((area) => (
-                <li key={area.title} className="publishing-topic-item">
-                  <h3 className="publishing-topic-title">{area.title}</h3>
-                  <p className="publishing-topic-detail">{area.detail}</p>
-                </li>
-              ))}
-            </ul>
-
-            <Link href="/projects" className="publishing-projects-link">
-              <span>See the six projects we cover</span>
-              <span aria-hidden="true">→</span>
-            </Link>
-          </aside>
+        <div className="publishing-inline-links">
+          {instagram?.href && (
+            <a
+              href={instagram.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="publishing-text-link"
+            >
+              <span>Follow {instagram.handle}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          )}
+          {settings.contactEmail && (
+            <a
+              href={`mailto:${settings.contactEmail}`}
+              className="publishing-text-link"
+            >
+              <span>{settings.contactEmail}</span>
+            </a>
+          )}
         </div>
-      </div>
+      </header>
+
+      {/* Quiet, borderless preview of planned topics (no horizontal rule clashing with waves) */}
+      <section
+        aria-labelledby="publishing-topics-heading"
+        className="publishing-topics-section"
+      >
+        <p id="publishing-topics-heading" className="publishing-topics-heading">
+          {content.focusAreasHeading}
+        </p>
+
+        <ul className="publishing-topics-grid">
+          {content.focusAreas.map((area) => (
+            <li key={area.title} className="publishing-topic-item">
+              <h2 className="publishing-topic-title">{area.title}</h2>
+              <p className="publishing-topic-detail">{area.detail}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }

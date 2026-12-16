@@ -13,7 +13,7 @@ export const publishingContent: Record<
   podcast: {
     slug: "podcast",
     eyebrow: "Publishing",
-    heading: "NeuroTech @ UCSB Podcast",
+    heading: "NeuroTech@UCSB Podcast",
     intro:
       "Long-form conversations with UCSB neuroscience and engineering researchers, student project leads, and people building across neurotechnology.",
     bodyParagraphs: [
@@ -49,7 +49,7 @@ export const publishingContent: Record<
     eyebrow: "Publishing",
     heading: "Articles & Writeups",
     intro:
-      "Student-written explainers, project breakdowns, and technical notes from NeuroTech @ UCSB's publishing team.",
+      "Student-written explainers, project breakdowns, and technical notes from NeuroTech@UCSB's publishing team.",
     bodyParagraphs: [
       "Our writers work alongside hardware and research teams to explain concepts like EEG filtering, near-infrared optical sensing, and neural classification in plain language.",
       "Our first articles are being drafted alongside this year's project launches. Published writeups will be linked here as soon as they go live.",

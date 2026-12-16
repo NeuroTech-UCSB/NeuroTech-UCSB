@@ -7,7 +7,7 @@
 .explore-page {
   position: relative;
   min-height: 100vh;
-  background-color: var(--color-bg-deep);
+  background-color: transparent;
   color: var(--color-text);
   overflow-x: clip;
   padding: 120px 0 92px;
@@ -158,9 +158,10 @@
   justify-content: space-between;
   gap: 20px;
   border-radius: var(--radius-md);
-  border: 1px solid var(--border-subtle);
-  border-top: 3px solid var(--color-gold);
-  background-color: var(--color-bg-navy);
+  border: 1px solid rgba(147, 180, 212, 0.16);
+  border-top: 2px solid var(--color-gold);
+  background-color: rgba(6, 29, 53, 0.66);
+  backdrop-filter: blur(6px);
   padding: clamp(1.5rem, 3vw, 2.25rem);
   text-decoration: none;
   color: inherit;
@@ -209,9 +210,10 @@
 
 .explore-outreach-box {
   border-radius: var(--radius-md);
-  border: 1px solid var(--border-subtle);
-  border-top: 3px solid var(--color-cyan);
-  background-color: rgba(6, 29, 53, 0.7);
+  border: 1px solid rgba(147, 180, 212, 0.16);
+  border-top: 2px solid var(--color-cyan);
+  background-color: rgba(6, 29, 53, 0.58);
+  backdrop-filter: blur(6px);
   padding: clamp(1.5rem, 3vw, 2.25rem);
 }
 

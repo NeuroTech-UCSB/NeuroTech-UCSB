@@ -131,6 +131,53 @@ body {
   opacity: 0.85;
 }
 
+/* Shared site-wide subtle wave backdrop for all interior pages */
+.site-wave-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.neural-wave-ambient,
+.neural-grid-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.site-main {
+  position: relative;
+  z-index: 1;
+}
+
+/* Shared understated "Coming Soon" badge (Podcast, Articles, Officer Team, etc.) */
+.coming-soon-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(252, 190, 95, 0.28);
+  background-color: rgba(252, 190, 95, 0.09);
+  font-family: var(--font-tech);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.coming-soon-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--color-gold);
+}
+
 /* Shared animated signal-flow stroke used by biosignal wave art */
 @keyframes signal-dash-flow {
   from {

@@ -5,9 +5,9 @@ import { SignalDivider } from "@/app/homepage/SignalDivider";
 import "./apply.css";
 
 export const metadata: Metadata = {
-  title: "Join — NeuroTech @ UCSB",
+  title: "Join — NeuroTech@UCSB",
   description:
-    "How and when UC Santa Barbara undergraduates can join NeuroTech @ UCSB project teams and publishing groups.",
+    "How and when UC Santa Barbara undergraduates can join NeuroTech@UCSB project teams and publishing groups.",
 };
 
 export default function ApplyPage() {
@@ -23,6 +23,13 @@ export default function ApplyPage() {
       <div className="apply-container">
         <section className="apply-card" aria-labelledby="apply-heading">
           <SignalDivider className="apply-divider" />
+
+          {!isOpen && (
+            <span className="coming-soon-pill apply-soon-pill">
+              <span className="coming-soon-dot" aria-hidden="true" />
+              Applications Coming Soon
+            </span>
+          )}
 
           <h1 id="apply-heading" className="apply-heading">
             {application.headline}

@@ -1,6 +1,6 @@
-# NeuroTech @ UCSB
+# NeuroTech@UCSB
 
-Website for NeuroTech @ UCSB, built with Next.js (App Router) and TypeScript.
+Website for NeuroTech@UCSB, built with Next.js (App Router) and TypeScript.
 
 ## Run locally
 

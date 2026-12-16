@@ -7,7 +7,7 @@
 .apply-page {
   position: relative;
   min-height: 100vh;
-  background-color: var(--color-bg-deep);
+  background-color: transparent;
   color: var(--color-text);
   overflow-x: clip;
   padding: 126px 0 92px;
@@ -23,11 +23,16 @@
 
 .apply-card {
   border-radius: var(--radius-md);
-  border: 1px solid var(--border-subtle);
-  border-top: 3px solid var(--color-gold);
-  background-color: var(--color-bg-navy);
-  padding: clamp(2rem, 4.5vw, 3.4rem);
+  border: 1px solid rgba(147, 180, 212, 0.16);
+  border-top: 2px solid var(--color-gold);
+  background-color: rgba(6, 29, 53, 0.68);
+  backdrop-filter: blur(8px);
+  padding: clamp(2.2rem, 4.5vw, 3.6rem);
   box-shadow: var(--shadow-deep);
+}
+
+.apply-soon-pill {
+  margin-bottom: 18px;
 }
 
 .apply-divider {

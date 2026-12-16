@@ -3,7 +3,7 @@ import { getPublishingContent } from "@/content/get-content";
 import { PublishingView } from "../PublishingView";
 
 export const metadata: Metadata = {
-  title: "Podcast — NeuroTech @ UCSB",
+  title: "Podcast — NeuroTech@UCSB",
   description:
     "Conversations with UCSB researchers, project leads, and students building across neurotechnology.",
 };

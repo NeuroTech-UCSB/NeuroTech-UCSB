@@ -3,7 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProjectBySlug, getProjectsCatalog } from "@/content/get-content";
-import { SignalWaveArt } from "@/app/components/projects/SignalWaveArt";
+import {
+  PROJECT_DIAGRAM_CAPTIONS,
+  ProjectDiagram,
+} from "@/app/components/projects/ProjectDiagram";
 import "../projects.css";
 
 interface ProjectPageProps {
@@ -21,10 +24,10 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = getProjectBySlug(slug);
   if (!project) {
-    return { title: "Project Not Found — NeuroTech @ UCSB" };
+    return { title: "Project Not Found — NeuroTech@UCSB" };
   }
   return {
-    title: `${project.title} — NeuroTech @ UCSB`,
+    title: `${project.title} — NeuroTech@UCSB`,
     description: project.shortSummary,
   };
 }
@@ -60,15 +63,8 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           <span>{project.title}</span>
         </nav>
 
-        {/* Project Hero Header with Subtle Ambient Wave */}
+        {/* Open Editorial Header */}
         <header className="project-detail-hero">
-          <div className="project-detail-wave-bg" aria-hidden="true">
-            <SignalWaveArt
-              waveStyle={project.waveStyle}
-              accentTone={project.accentTone}
-            />
-          </div>
-
           <div className="project-detail-hero-inner">
             <p className="project-detail-kicker">{project.shortTag}</p>
             <h1 className="project-detail-title">{project.title}</h1>
@@ -79,6 +75,19 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         {/* Editorial Body + Context Sidebar */}
         <div className="project-detail-grid">
           <article className="project-editorial-column">
+            <figure className="project-diagram-frame">
+              <div className="project-diagram-canvas">
+                <ProjectDiagram
+                  waveStyle={project.waveStyle}
+                  label={project.title}
+                />
+              </div>
+              <figcaption className="project-diagram-meta">
+                <span>{PROJECT_DIAGRAM_CAPTIONS[project.waveStyle]}</span>
+                <span className="project-diagram-tag">{project.shortTag}</span>
+              </figcaption>
+            </figure>
+
             <section>
               <h2 className="project-section-heading">
                 What the team is exploring
@@ -153,7 +162,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 learning more about the work?
               </p>
               <Link href="/#contact" className="project-sponsor-link">
-                <span>Contact NeuroTech @ UCSB</span>
+                <span>Contact NeuroTech@UCSB</span>
                 <span aria-hidden="true">→</span>
               </Link>
             </div>

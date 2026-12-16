@@ -4,9 +4,10 @@ import "./globals.css";
 import { MotionProvider } from "./components/layout/MotionProvider";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
+import { SiteWaveBackdrop } from "./components/layout/SiteWaveBackdrop";
 
 /**
- * Fonts for NeuroTech @ UCSB:
+ * Fonts for NeuroTech@UCSB:
  * - Outfit:         Clean geometric display font for headlines & wordmark
  * - Inter:          Readable body font for paragraphs
  * - JetBrains Mono: Crisp technical font for navbar, labels, and buttons
@@ -30,7 +31,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "NeuroTech @ UCSB",
+  title: "NeuroTech@UCSB",
   description:
     "UC Santa Barbara's student neurotechnology community — building brain-computer interfaces, neural hardware, and open research.",
 };
@@ -51,8 +52,11 @@ export default function RootLayout({
           <a href="#main-content" className="skip-to-content">
             Skip to main content
           </a>
+          <SiteWaveBackdrop />
           <Navbar />
-          <main id="main-content">{children}</main>
+          <main id="main-content" className="site-main">
+            {children}
+          </main>
           <Footer />
         </MotionProvider>
       </body>

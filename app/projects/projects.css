@@ -8,7 +8,7 @@
 .projects-page {
   position: relative;
   min-height: 100vh;
-  background-color: var(--color-bg-deep);
+  background-color: transparent;
   color: var(--color-text);
   overflow-x: clip;
   padding: 120px 0 92px;
@@ -270,32 +270,49 @@
   color: var(--color-gold);
 }
 
-/* Top hero band with subtle abstract biosignal wave background */
+/* Open editorial header (lets the site-wide ambient waves breathe behind it) */
 .project-detail-hero {
   position: relative;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-subtle);
-  border-top: 3px solid var(--proj-accent, var(--color-cyan));
-  background: linear-gradient(155deg, var(--color-bg-navy) 0%, #051830 100%);
-  padding: clamp(2rem, 4.5vw, 3.5rem);
-  overflow: hidden;
-  box-shadow: var(--shadow-deep);
-}
-
-.project-detail-wave-bg {
-  position: absolute;
-  inset: 0 0 0 auto;
-  width: min(560px, 68%);
-  opacity: 0.32;
-  pointer-events: none;
-  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.9) 42%, #000 100%);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.9) 42%, #000 100%);
+  padding: 8px 0 36px;
+  border-bottom: 1px solid rgba(147, 180, 212, 0.16);
 }
 
 .project-detail-hero-inner {
   position: relative;
   z-index: 2;
-  max-width: 680px;
+  max-width: 720px;
+}
+
+.project-diagram-frame {
+  margin: 0;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(147, 180, 212, 0.16);
+  border-top: 2px solid var(--proj-accent, var(--color-cyan));
+  background: linear-gradient(160deg, rgba(6, 29, 53, 0.92) 0%, rgba(4, 19, 37, 0.96) 100%);
+  overflow: hidden;
+  box-shadow: var(--shadow-deep);
+}
+
+.project-diagram-canvas {
+  aspect-ratio: 16 / 9;
+  padding: 20px 20px 10px;
+}
+
+.project-diagram-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px 22px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-family: var(--font-tech);
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+}
+
+.project-diagram-tag {
+  color: var(--proj-accent, var(--color-cyan));
 }
 
 .project-detail-kicker {
@@ -406,8 +423,9 @@
 /* Right context sidebar */
 .project-sidebar {
   border-radius: var(--radius-md);
-  border: 1px solid var(--border-subtle);
-  background-color: var(--color-bg-navy);
+  border: 1px solid rgba(147, 180, 212, 0.16);
+  background-color: rgba(6, 29, 53, 0.64);
+  backdrop-filter: blur(6px);
   padding: 28px;
   display: flex;
   flex-direction: column;
