@@ -7,7 +7,7 @@
 .site-footer {
   position: relative;
   z-index: 5;
-  background-color: rgba(4, 19, 37, 0.94);
+  background-color: rgba(5, 7, 11, 0.98);
   color: var(--color-text-soft);
 }
 
@@ -63,8 +63,8 @@
 }
 
 .footer-quick-item {
-  font-family: var(--font-tech);
-  font-size: 0.8rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
   color: var(--color-text-muted);
   text-decoration: none;
   transition: color 0.15s ease;
@@ -92,8 +92,9 @@ a.footer-quick-item:hover {
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
   background-color: var(--color-bg-navy);
-  font-family: var(--font-tech);
-  font-size: 0.78rem;
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  font-weight: 500;
   color: var(--color-text);
   text-decoration: none;
   transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
@@ -201,9 +202,10 @@ a.footer-quick-item:hover {
 }
 
 .contact-label {
-  font-family: var(--font-tech);
-  font-size: 0.74rem;
-  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--color-text-soft);
 }
 
 .contact-input,
@@ -256,8 +258,8 @@ a.footer-quick-item:hover {
   border-radius: var(--radius-sm);
   background-color: var(--color-gold);
   color: var(--color-bg-navy);
-  font-family: var(--font-tech);
-  font-size: 0.82rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
   transition: transform 0.18s ease, background-color 0.18s ease;
@@ -370,8 +372,8 @@ a.footer-quick-item:hover {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-family: var(--font-tech);
-  font-size: 0.78rem;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
   color: var(--color-text-soft);
   text-decoration: none;
   transition: color 0.15s ease;

@@ -24,8 +24,7 @@
 .apply-card {
   border-radius: var(--radius-md);
   border: 1px solid rgba(147, 180, 212, 0.16);
-  border-top: 2px solid var(--color-gold);
-  background-color: rgba(6, 29, 53, 0.68);
+  background-color: rgba(6, 29, 53, 0.62);
   backdrop-filter: blur(8px);
   padding: clamp(2.2rem, 4.5vw, 3.6rem);
   box-shadow: var(--shadow-deep);
@@ -81,9 +80,10 @@
   border-radius: var(--radius-sm);
   background-color: var(--color-gold);
   color: var(--color-bg-navy);
-  font-family: var(--font-tech);
-  font-size: 0.82rem;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
   font-weight: 600;
+  white-space: nowrap;
   text-decoration: none;
   transition: background-color 0.16s ease, transform 0.16s ease;
 }
@@ -101,8 +101,10 @@
   border-radius: var(--radius-sm);
   border: 1px solid rgba(147, 180, 212, 0.34);
   color: var(--color-text);
-  font-family: var(--font-tech);
-  font-size: 0.82rem;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 500;
+  white-space: nowrap;
   text-decoration: none;
   transition: border-color 0.16s ease, color 0.16s ease;
 }
@@ -120,9 +122,9 @@
 }
 
 .apply-back-link {
-  font-family: var(--font-tech);
-  font-size: 0.8rem;
-  color: var(--color-cyan);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--color-text-soft);
   text-decoration: none;
 }
 

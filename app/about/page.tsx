@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getAboutPageContent } from "@/content/get-content";
 import { ClubLogo } from "@/app/components/layout/ClubLogo";
-import { SignalDivider } from "@/app/homepage/SignalDivider";
 import "./about.css";
 
 export const metadata: Metadata = {
@@ -44,18 +43,6 @@ export default function AboutPage() {
               </div>
             </aside>
           </div>
-
-          <div className="about-pillars-row" aria-label={content.pillarsHeading}>
-            {content.pillars.map((pillar) => (
-              <div key={pillar.id} className="about-pillar-col">
-                <span className="about-pillar-letter" aria-hidden="true">
-                  {pillar.code}
-                </span>
-                <h2 className="about-pillar-title">{pillar.title}</h2>
-                <p className="about-pillar-body">{pillar.description}</p>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -72,7 +59,6 @@ export default function AboutPage() {
                 {content.whyHeading}
               </h2>
               <p className="about-why-intro">{content.whyIntro}</p>
-              <SignalDivider className="about-why-divider" />
             </div>
 
             <ul className="about-reasons-list">

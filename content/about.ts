@@ -12,7 +12,7 @@ export const aboutPageContent: AboutPageContent = {
     "NeuroTech@UCSB is a student-run organization at UC Santa Barbara bringing undergraduates from neuroscience, biopsychology, engineering, computer science, and writing together to build hardware, explore brain-computer interfaces, and share what we learn.",
   missionHeading: "Our mission",
   missionBody:
-    "Classes at UCSB cover strong neuroscience and strong engineering, mostly in separate buildings. We give students a shared place to work hands-on with biosignals, learn from peers and faculty, and build real technical projects before graduation.",
+    "Students interested in neuroscience and engineering don't always get the chance to work together. We created a shared space to learn from each other, work with biosignals, and build neurotechnology projects before graduation.",
   mottoShort: "B·M·I",
   mottoFull: "Build · Mentor · Impact",
   pillarsHeading: "How the club works",
@@ -48,7 +48,7 @@ export const aboutPageContent: AboutPageContent = {
       body: "Biopsychology and engineering students rarely share lab benches as undergraduates. Our teams pair people studying brain physiology with people designing PCBs, firmware, and machine-learning models.",
     },
     {
-      title: "Learn by building real things",
+      title: "Learn by building together",
       body: "Reading papers teaches theory, while wiring an amplifier or cleaning a noisy EEG recording teaches what breaks in practice. Project teams give members room to test, debug, and iterate.",
     },
     {
@@ -56,7 +56,7 @@ export const aboutPageContent: AboutPageContent = {
       body: "From faculty-proposed studies like the Chronic Pain biofeedback project to informal mentoring across class years, students learn alongside people doing active work in the field.",
     },
     {
-      title: "Give students real work to show",
+      title: "Leave with tangible work",
       body: "Whether a member heads toward graduate research, medical school, hardware engineering, or science media, they leave with concrete projects, code, circuits, or published writeups.",
     },
   ],
@@ -75,7 +75,7 @@ export const aboutPageContent: AboutPageContent = {
     },
     {
       title: "Career & Research Prep",
-      detail: "Hands-on hardware, software, and human-subjects experience beyond coursework.",
+      detail: "Practical hardware, software, and human-subjects experience beyond coursework.",
     },
   ],
   partnerHeading: "For sponsors, faculty, and campus labs",

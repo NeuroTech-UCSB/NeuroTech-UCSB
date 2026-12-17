@@ -70,7 +70,18 @@ export default function PolarityCurtain() {
           ref={sheetRef}
           data-nav-theme="light"
           className="curtain-sheet-light"
-        />
+        >
+          <div className="light-nodes-field" aria-hidden="true">
+            <span className="light-micro-node light-node-black star-drift-a" style={{ left: "14%", top: "24%", width: "5px", height: "5px", animationDelay: "0s" }} />
+            <span className="light-micro-node light-node-gold star-drift-b" style={{ left: "31%", top: "18%", width: "4px", height: "4px", animationDelay: "1.2s" }} />
+            <span className="light-micro-node light-node-teal star-drift-c" style={{ left: "52%", top: "22%", width: "6px", height: "6px", animationDelay: "2.1s" }} />
+            <span className="light-micro-node light-node-black star-drift-a" style={{ left: "71%", top: "19%", width: "3px", height: "3px", animationDelay: "0.8s" }} />
+            <span className="light-micro-node light-node-gold star-drift-b" style={{ left: "86%", top: "26%", width: "5px", height: "5px", animationDelay: "1.7s" }} />
+            <span className="light-micro-node light-node-gray star-drift-c" style={{ left: "22%", top: "48%", width: "3px", height: "3px", animationDelay: "2.5s" }} />
+            <span className="light-micro-node light-node-navy star-drift-a" style={{ left: "64%", top: "46%", width: "6px", height: "6px", animationDelay: "1.4s" }} />
+            <span className="light-micro-node light-node-teal star-drift-b" style={{ left: "80%", top: "54%", width: "4px", height: "4px", animationDelay: "0.5s" }} />
+          </div>
+        </div>
       </div>
     </div>
   );

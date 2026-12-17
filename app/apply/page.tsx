@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getSiteSettings } from "@/content/get-content";
-import { SignalDivider } from "@/app/homepage/SignalDivider";
 import "./apply.css";
 
 export const metadata: Metadata = {
@@ -22,8 +21,6 @@ export default function ApplyPage() {
 
       <div className="apply-container">
         <section className="apply-card" aria-labelledby="apply-heading">
-          <SignalDivider className="apply-divider" />
-
           {!isOpen && (
             <span className="coming-soon-pill apply-soon-pill">
               <span className="coming-soon-dot" aria-hidden="true" />
@@ -66,7 +63,7 @@ export default function ApplyPage() {
                   rel="noopener noreferrer"
                   className="apply-primary-btn"
                 >
-                  <span>Follow {instagram.handle} for updates</span>
+                  <span>Follow {instagram.handle}</span>
                   <span aria-hidden="true">↗</span>
                 </a>
               )

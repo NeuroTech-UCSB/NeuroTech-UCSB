@@ -14,13 +14,14 @@ export const homepageContent: HomepageContent = {
     brandPrimary: "NeuroTech",
     brandSecondary: "@UCSB",
     tagline:
-      "Students at UC Santa Barbara building custom EEG headsets, brain-computer interfaces, optical brain sensors, clinical research, and neurotech media.",
+      "UC Santa Barbara students building neural hardware and brain-computer interfaces, running clinical research, and sharing neurotech media.",
     primaryCtaLabel: "See What We're Building",
     primaryCtaHref: "#building",
     bottomLine: "UC Santa Barbara's #1 Student Neurotechnology Organization",
   },
 
   whatWeDo: {
+    // Row 1 glides continuously left (Engineering, Hardware & Signal Processing)
     // Row 1 glides continuously left (Engineering, Hardware & Signal Processing)
     tickerRowLeft: [
       "EEG HARDWARE",

@@ -29,6 +29,7 @@ export function ProjectDiagram({ waveStyle, label }: ProjectDiagramProps) {
     <div
       role="img"
       aria-label={`${label} system diagram`}
+      className="project-diagram-wrap"
       style={{
         width: "100%",
         height: "100%",

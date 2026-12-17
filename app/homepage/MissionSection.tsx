@@ -38,12 +38,7 @@ export default function MissionSection({ data }: MissionSectionProps) {
             {[0, 1].map((copy) => (
               <div key={`left-${copy}`} className="marquee-group">
                 {data.tickerRowLeft.map((item, idx) => (
-                  <span
-                    key={`l-${copy}-${idx}`}
-                    className={`kinetic-ribbon-item ${
-                      idx % 3 === 0 ? "is-accent" : ""
-                    }`}
-                  >
+                  <span key={`l-${copy}-${idx}`} className="kinetic-ribbon-item">
                     {item}
                     <span className="kinetic-ribbon-dot">·</span>
                   </span>
@@ -58,12 +53,7 @@ export default function MissionSection({ data }: MissionSectionProps) {
             {[0, 1].map((copy) => (
               <div key={`right-${copy}`} className="marquee-group">
                 {data.tickerRowRight.map((item, idx) => (
-                  <span
-                    key={`r-${copy}-${idx}`}
-                    className={`kinetic-ribbon-item ${
-                      idx % 3 === 1 ? "is-gold" : ""
-                    }`}
-                  >
+                  <span key={`r-${copy}-${idx}`} className="kinetic-ribbon-item">
                     {item}
                     <span className="kinetic-ribbon-dot">·</span>
                   </span>
@@ -100,11 +90,6 @@ export default function MissionSection({ data }: MissionSectionProps) {
                 Student-built hardware.
               </h2>
               <p className="section-intro">{data.body}</p>
-
-              <div className="mission-motto-bar">
-                <span className="mission-motto-code">{data.mottoShort}</span>
-                <span className="mission-motto-words">{data.mottoFull}</span>
-              </div>
             </ScrollReveal>
 
             <div className="mission-pillars-stack">

@@ -12,25 +12,36 @@
  */
 
 :root {
-  /* Dark surfaces */
-  --color-bg-deep: #041325;
+  /* Dark surfaces (rich pitch-black canvas paired with signature UCSB navy panels) */
+  --color-bg-deep: #05070b;
   --color-bg-navy: #061d35;
   --color-bg-navy-mid: #082a4f;
   --color-bg-card: #0a2b52;
   --color-primary: #0c3c6e;
 
-  /* Crisp light surface (for the mid-page polarity shift from Figma) */
-  --color-surface-light: #f7fbff;
-  --color-surface-blue: #eaf4ff;
-  --color-border-light: #d5e3f0;
-  --color-ink-light: #061d35;
-  --color-ink-light-muted: #38597d;
+  /* Pure crisp light surface (for the mid-page polarity shift) */
+  --color-surface-light: #ffffff;
+  --color-surface-blue: #f4f7fb;
+  --color-border-light: #e2e8f0;
+  --color-ink-light: #0a0f18;
+  --color-ink-light-muted: #475569;
 
   /* Accents */
   --color-gold: #fcbe5f;
   --color-gold-hover: #f3ab3e;
+  --color-gold-dark: #d89220;
   --color-cyan: #4cc9c0;
   --color-cyan-dark: #147c75;
+
+  /* Neutrals (pitch black, pure white & balanced grays — easy to tweak here) */
+  --color-pitch-black: #000000;
+  --color-black: #0a0f18;
+  --color-white: #ffffff;
+  --color-gray-100: #f1f4f8;
+  --color-gray-300: #cbd5e1;
+  --color-gray-500: #64748b;
+  --color-gray-700: #334155;
+  --color-gray-900: #111827;
 
   /* Text on dark */
   --color-text: #ffffff;

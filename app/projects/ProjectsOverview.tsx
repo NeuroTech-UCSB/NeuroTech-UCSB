@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { ProjectCategory, ProjectsCatalogContent } from "@/content/types";
-import { SignalDivider } from "@/app/homepage/SignalDivider";
 import "./projects.css";
 
 interface ProjectsOverviewProps {
@@ -38,10 +37,7 @@ export default function ProjectsOverview({ content }: ProjectsOverviewProps) {
 
       <div className="projects-container">
         <header className="projects-intro-block">
-          <div className="projects-title-row">
-            <h1 className="projects-heading">{content.heading}</h1>
-            <SignalDivider className="projects-signal-rule" />
-          </div>
+          <h1 className="projects-heading">{content.heading}</h1>
           <p className="projects-intro-text">{content.intro}</p>
         </header>
 
@@ -97,11 +93,8 @@ export default function ProjectsOverview({ content }: ProjectsOverviewProps) {
                   </p>
                 </div>
 
-                <span className="project-row-cta">
-                  <span>Read more</span>
-                  <span className="project-row-cta-arrow" aria-hidden="true">
-                    →
-                  </span>
+                <span className="project-row-cta" aria-hidden="true">
+                  <span className="project-row-cta-arrow">→</span>
                 </span>
               </Link>
             </li>

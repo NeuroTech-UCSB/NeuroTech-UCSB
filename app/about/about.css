@@ -244,8 +244,8 @@
   gap: 7px;
   padding-bottom: 3px;
   border-bottom: 1px solid rgba(76, 201, 192, 0.42);
-  font-family: var(--font-tech);
-  font-size: 0.8rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
   font-weight: 600;
   color: var(--color-cyan);
   text-decoration: none;

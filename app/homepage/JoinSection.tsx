@@ -8,16 +8,20 @@ import { useMotionPreference } from "@/app/components/layout/MotionProvider";
 import { SignalDivider } from "./SignalDivider";
 
 const AMBIENT_NODES = [
-  { left: "9%", top: "22%", size: 4, tone: "cyan", delay: "0s" },
-  { left: "18%", top: "74%", size: 3, tone: "soft", delay: "1.4s" },
-  { left: "29%", top: "18%", size: 3, tone: "gold", delay: "2.1s" },
-  { left: "44%", top: "84%", size: 4, tone: "soft", delay: "0.8s" },
-  { left: "64%", top: "20%", size: 3, tone: "cyan", delay: "2.8s" },
-  { left: "76%", top: "72%", size: 4, tone: "gold", delay: "1.1s" },
-  { left: "86%", top: "22%", size: 3, tone: "soft", delay: "0.4s" },
-  { left: "91%", top: "56%", size: 4, tone: "cyan", delay: "2.3s" },
-  { left: "22%", top: "48%", size: 3, tone: "soft", delay: "1.9s" },
-  { left: "78%", top: "44%", size: 3, tone: "cyan", delay: "3.1s" },
+  { left: "8%", top: "20%", size: 5, tone: "cyan", delay: "0s", drift: "a" },
+  { left: "17%", top: "74%", size: 3, tone: "soft", delay: "1.4s", drift: "b" },
+  { left: "28%", top: "17%", size: 4, tone: "gold", delay: "2.1s", drift: "c" },
+  { left: "43%", top: "84%", size: 6, tone: "soft", delay: "0.8s", drift: "a" },
+  { left: "63%", top: "19%", size: 4, tone: "cyan", delay: "2.8s", drift: "b" },
+  { left: "75%", top: "72%", size: 6, tone: "gold", delay: "1.1s", drift: "c" },
+  { left: "86%", top: "22%", size: 3, tone: "soft", delay: "0.4s", drift: "a" },
+  { left: "91%", top: "56%", size: 5, tone: "cyan", delay: "2.3s", drift: "b" },
+  { left: "21%", top: "46%", size: 4, tone: "gold", delay: "1.9s", drift: "c" },
+  { left: "79%", top: "44%", size: 5, tone: "cyan", delay: "3.1s", drift: "a" },
+  { left: "12%", top: "36%", size: 3, tone: "soft", delay: "0.6s", drift: "b" },
+  { left: "54%", top: "14%", size: 3, tone: "gold", delay: "1.7s", drift: "c" },
+  { left: "67%", top: "86%", size: 4, tone: "cyan", delay: "2.5s", drift: "a" },
+  { left: "34%", top: "68%", size: 7, tone: "soft", delay: "1.2s", drift: "b" },
 ];
 
 interface JoinSectionProps {
@@ -117,7 +121,7 @@ export default function JoinSection({ settings }: JoinSectionProps) {
             {AMBIENT_NODES.map((node, index) => (
               <span
                 key={index}
-                className={`join-micro-node join-node-${node.tone}`}
+                className={`join-micro-node join-node-${node.tone} star-drift-${node.drift}`}
                 style={{
                   left: node.left,
                   top: node.top,

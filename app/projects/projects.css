@@ -101,8 +101,9 @@
   padding: 12px 2px;
   border: none;
   background: transparent;
-  font-family: var(--font-tech);
-  font-size: 0.82rem;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 500;
   color: var(--color-text-muted);
   cursor: pointer;
   transition: color 0.18s ease;
@@ -214,8 +215,8 @@
 
 .project-row-skills {
   margin: 12px 0 0;
-  font-family: var(--font-tech);
-  font-size: 0.74rem;
+  font-family: var(--font-body);
+  font-size: 0.86rem;
   line-height: 1.5;
   color: var(--color-text-muted);
 }
@@ -286,11 +287,9 @@
 .project-diagram-frame {
   margin: 0;
   border-radius: var(--radius-md);
-  border: 1px solid rgba(147, 180, 212, 0.16);
-  border-top: 2px solid var(--proj-accent, var(--color-cyan));
-  background: linear-gradient(160deg, rgba(6, 29, 53, 0.92) 0%, rgba(4, 19, 37, 0.96) 100%);
+  border: 1px solid rgba(147, 180, 212, 0.14);
+  background: linear-gradient(160deg, rgba(6, 29, 53, 0.82) 0%, rgba(4, 19, 37, 0.92) 100%);
   overflow: hidden;
-  box-shadow: var(--shadow-deep);
 }
 
 .project-diagram-canvas {
@@ -420,16 +419,13 @@
   width: 100%;
 }
 
-/* Right context sidebar */
+/* Right context sidebar — quiet open column (no dashboard box/chip clutter) */
 .project-sidebar {
-  border-radius: var(--radius-md);
-  border: 1px solid rgba(147, 180, 212, 0.16);
-  background-color: rgba(6, 29, 53, 0.64);
-  backdrop-filter: blur(6px);
-  padding: 28px;
+  padding: 24px 0 0;
+  border-top: 1px solid rgba(147, 180, 212, 0.16);
   display: flex;
   flex-direction: column;
-  gap: 26px;
+  gap: 28px;
 }
 
 .project-context-list {
@@ -451,59 +447,58 @@
 }
 
 .project-context-label {
-  font-family: var(--font-tech);
-  font-size: 0.7rem;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--proj-accent, var(--color-cyan));
+  color: var(--color-text);
 }
 
 .project-context-value {
-  margin: 6px 0 0;
-  font-size: 0.93rem;
-  line-height: 1.55;
-  color: var(--color-text-soft);
+  margin: 5px 0 0;
+  font-size: 0.94rem;
+  line-height: 1.58;
+  color: var(--color-text-muted);
 }
 
 .project-sidebar-block {
   padding-top: 22px;
-  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  border-top: 1px solid rgba(147, 180, 212, 0.14);
 }
 
 .project-sidebar-heading {
-  margin: 0 0 12px;
-  font-family: var(--font-tech);
-  font-size: 0.7rem;
+  margin: 0 0 10px;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-text-muted);
+  color: var(--color-text);
 }
 
 .project-skills-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px 0;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .project-skill-chip {
-  padding: 6px 11px;
-  border-radius: var(--radius-sm);
-  border: 1px solid rgba(147, 180, 212, 0.22);
-  background-color: rgba(4, 19, 37, 0.55);
-  font-family: var(--font-tech);
-  font-size: 0.74rem;
-  color: var(--color-text-soft);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+
+.project-skill-chip:not(:last-child)::after {
+  content: " · ";
+  color: rgba(147, 180, 212, 0.45);
+  margin: 0 6px;
 }
 
 .project-sponsor-note {
   margin: 0;
-  font-size: 0.88rem;
-  line-height: 1.6;
+  font-size: 0.9rem;
+  line-height: 1.62;
   color: var(--color-text-muted);
 }
 
@@ -512,8 +507,8 @@
   align-items: center;
   gap: 6px;
   margin-top: 12px;
-  font-family: var(--font-tech);
-  font-size: 0.8rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
   font-weight: 600;
   color: var(--color-gold);
   text-decoration: none;
@@ -590,5 +585,8 @@
   .project-sidebar {
     position: sticky;
     top: 96px;
+    padding: 4px 0 4px 32px;
+    border-top: none;
+    border-left: 1px solid rgba(147, 180, 212, 0.14);
   }
 }

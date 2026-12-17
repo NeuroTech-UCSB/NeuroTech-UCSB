@@ -3,7 +3,6 @@ import {
   getExplorePageContent,
   getVisibleConferences,
 } from "@/content/get-content";
-import { SignalDivider } from "@/app/homepage/SignalDivider";
 import { ExploreFaq } from "./ExploreFaq";
 import "./explore.css";
 
@@ -23,10 +22,7 @@ export default function ExplorePage() {
 
       <div className="explore-container">
         <header className="explore-header">
-          <div className="explore-title-row">
-            <h1 className="explore-heading">{content.heading}</h1>
-            <SignalDivider className="explore-signal-rule" />
-          </div>
+          <h1 className="explore-heading">{content.heading}</h1>
           <p className="explore-intro">{content.intro}</p>
 
           <nav aria-label="On this page" className="explore-jump-links">
