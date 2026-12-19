@@ -104,9 +104,9 @@ export function buildMainNavigation(): NavGroup[] {
       href: "/explore",
       items: [
         {
-          label: "Workshops & Learning",
+          label: "Planned Workshops",
           href: "/explore#workshops",
-          description: "How new members learn circuits, code, and biosignals",
+          description: "Upcoming intro sessions on biosignals, circuits, and Python",
         },
         {
           label: "Events & Conferences",

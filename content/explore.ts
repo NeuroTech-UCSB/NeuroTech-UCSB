@@ -12,30 +12,30 @@ import type { ExplorePageContent } from "./types";
 export const explorePageContent: ExplorePageContent = {
   heading: "Explore",
   intro:
-    "Workshops, statewide conferences, campus outreach, and straight answers about how NeuroTech@UCSB works.",
-  workshopsHeading: "Workshops & learning tracks",
+    "Planned workshops, statewide conferences, campus outreach, and straight answers about how NeuroTech@UCSB works.",
+  workshopsHeading: "Workshops are in the works",
   workshopsIntro:
-    "Most members join without having touched an EEG electrode or designed a circuit board before. Our workshops and onboarding sessions focus on practical foundations so students from any major can jump onto a team.",
+    "Because NeuroTech@UCSB is a newly founded chapter, we haven't hosted our workshop series yet. Over the coming quarters, we plan to launch beginner-friendly sessions covering the topics below so students from any major can pick up hands-on skills.",
   workshopAreas: [
     {
       title: "Biosignals & Neuroscience Basics",
       detail:
-        "How scalp EEG and near-infrared optical sensors pick up brain activity, what artifacts look like, and how human-subjects experiments are structured.",
+        "Planned intro to how scalp EEG and near-infrared optical sensors pick up brain activity, what artifacts look like, and how human-subjects experiments are structured.",
     },
     {
       title: "Circuits, PCBs & Wearable CAD",
       detail:
-        "Analog amplification, filtering microvolt signals, board layout fundamentals, and 3D-printing comfortable electrode or optical sensor housings.",
+        "Planned hands-on sessions on analog amplification, filtering microvolt signals, board layout fundamentals, and 3D-printing wearable sensor housings.",
     },
     {
       title: "Python Signal Processing & ML",
       detail:
-        "Filtering time-series recordings, extracting frequency features, and evaluating classifiers cleanly without overfitting noisy data.",
+        "Planned coding walkthroughs on filtering time-series recordings, extracting frequency features, and evaluating classifiers cleanly on noisy data.",
     },
     {
       title: "Science Writing & Media",
       detail:
-        "Turning dense papers and hardware builds into readable articles, visual explainers, and podcast conversations for campus audiences.",
+        "Planned publishing sessions on turning technical papers and hardware builds into readable articles, visual explainers, and podcast conversations.",
     },
   ],
   eventsHeading: "Events & conferences",
@@ -49,9 +49,9 @@ export const explorePageContent: ExplorePageContent = {
     "Common questions from UCSB students looking to join and from faculty or sponsors curious about how the club operates.",
   faqs: [
     {
-      question: "Do I need prior engineering or neuroscience experience to join?",
+      question: "Do I need a specific major or prior experience to join?",
       answer:
-        "No. Members come from biopsychology, electrical and computer engineering, computer science, physics, mechanical engineering, data science, and writing. Teams pair newer students with project leads and run hands-on onboarding so you can learn as you build.",
+        "No. Any UCSB major can join any team—whether you study Biopsychology, Psychological & Brain Sciences, Electrical or Computer Engineering, Computer Science, Physics, Statistics & Data Science, Communication, or something completely unrelated. Teams pair newer members with project leads so you can learn as you build.",
     },
     {
       question: "What are the project teams working on right now?",
@@ -61,12 +61,12 @@ export const explorePageContent: ExplorePageContent = {
     {
       question: "When do applications open?",
       answer:
-        "Recruitment typically opens in early fall quarter across project teams, publishing, and officer or intern roles. Follow @neurotech.ucsb on Instagram or reach out to neurotech.ucsb@gmail.com for the latest application dates.",
+        "Applications for this academic year have closed—recruitment will reopen next fall quarter across project teams, publishing, internships, and officer roles. Follow @neurotech.ucsb on Instagram or email neurotech.ucsb@gmail.com to stay posted on dates.",
     },
     {
       question: "Can I contribute if I'm more interested in research, writing, or media?",
       answer:
-        "Yes. Biopsychology and neuroscience students help design human-subjects studies and analyze data, while our publishing team writes technical explainers, documents club builds, and produces interviews for the NeuroTech@UCSB podcast.",
+        "Yes. Students interested in research help design human-subjects studies and analyze EEG data, while our publishing team writes plain-language explainers, documents club builds, and produces interviews for the NeuroTech@UCSB podcast.",
     },
     {
       question: "How can a sponsor, professor, or campus lab collaborate with the club?",

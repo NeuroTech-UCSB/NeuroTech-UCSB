@@ -46,6 +46,15 @@ export interface NavGroup {
   items: NavChildItem[];
 }
 
+export interface ApplicationFormTrack {
+  id: string;
+  label: string;
+  summary: string;
+  /** Paste a Google Form link (standard `/viewform` or embedded `?embedded=true` URL) */
+  formUrl: string | null;
+  open: boolean;
+}
+
 export interface ApplicationSettings {
   status: ApplicationStatus;
   formUrl: string | null;
@@ -54,6 +63,8 @@ export interface ApplicationSettings {
   body: string;
   openButtonLabel: string;
   fallbackButtonLabel: string;
+  /** Multiple role-specific Google Forms shown in tabs on `/apply` when recruitment is open */
+  forms?: ApplicationFormTrack[];
 }
 
 export interface SocialLink {
@@ -100,6 +111,8 @@ export interface DisciplineTrack {
   id: string;
   label: string;
   majors: string;
+  /** Verified UCSB majors rendered as crisp scannable tags */
+  majorTags: string[];
   description: string;
   skillsList: string[];
   projectIds: string[];
@@ -111,6 +124,8 @@ export interface HomepageContent {
     brandPrimary: string;
     brandSecondary: string;
     tagline: string;
+    /** Short cycling lines shown at bottom-left of hero (Sanity-ready) */
+    cyclingLines: string[];
     primaryCtaLabel: string;
     primaryCtaHref: string;
     bottomLine: string;

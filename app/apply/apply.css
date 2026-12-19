@@ -1,133 +1,256 @@
 /*
  * ============================================================================
- * APPLY.CSS — Clean Dark-Navy Recruitment Info Page (`/apply`)
+ * APPLY.CSS — Asymmetric 60/40 Recruitment Split + Connected Track Strip
  * ============================================================================
  */
 
-.apply-page {
-  position: relative;
-  min-height: 100vh;
-  background-color: transparent;
-  color: var(--color-text);
-  overflow-x: clip;
-  padding: 126px 0 92px;
+.apply-hero {
+  padding-top: clamp(56px, 7vw, 108px);
+  padding-bottom: clamp(56px, 6.5vw, 96px);
 }
 
-.apply-container {
-  position: relative;
-  z-index: 2;
-  max-width: 880px;
-  margin: 0 auto;
-  padding: 0 var(--page-side-padding);
+.apply-hero-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(290px, 0.82fr);
+  gap: clamp(36px, 5vw, 72px);
+  align-items: start;
 }
 
-.apply-card {
-  border-radius: var(--radius-md);
-  border: 1px solid rgba(147, 180, 212, 0.16);
-  background-color: rgba(6, 29, 53, 0.62);
-  backdrop-filter: blur(8px);
-  padding: clamp(2.2rem, 4.5vw, 3.6rem);
-  box-shadow: var(--shadow-deep);
-}
-
-.apply-soon-pill {
-  margin-bottom: 18px;
-}
-
-.apply-divider {
-  max-width: 220px;
-  margin-bottom: 28px;
-}
-
-.apply-heading {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-size: clamp(2.2rem, 4.4vw, 3.2rem);
+.apply-hero-title {
+  font-size: clamp(46px, 6.4vw, 92px);
   font-weight: 800;
-  line-height: 1.06;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.05em;
+  line-height: 1.02;
   color: var(--color-text);
+  margin: 14px 0 22px;
 }
 
-.apply-body {
-  margin: 18px 0 0;
-  font-size: 1.04rem;
-  line-height: 1.72;
-  color: var(--color-text-soft);
-  max-width: 58ch;
+.apply-status-row {
+  margin: 0 0 22px;
 }
 
-.apply-timing {
-  margin: 20px 0 0;
+.apply-hero-actions {
+  margin-top: 34px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 24px;
+}
+
+/* Right Recruitment Cycle Snapshot panel */
+.apply-cycle-panel {
+  padding: clamp(24px, 3vw, 32px);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(188, 211, 255, 0.16);
+  background: rgba(8, 22, 48, 0.65);
+}
+
+.apply-cycle-kicker {
+  margin: 0 0 18px;
   font-family: var(--font-tech);
-  font-size: 0.82rem;
-  color: var(--color-cyan);
-}
-
-.apply-actions {
-  margin-top: 32px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px;
-}
-
-.apply-primary-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 13px 24px;
-  border-radius: var(--radius-sm);
-  background-color: var(--color-gold);
-  color: var(--color-bg-navy);
-  font-family: var(--font-body);
-  font-size: 0.92rem;
+  font-size: 11px;
   font-weight: 600;
-  white-space: nowrap;
-  text-decoration: none;
-  transition: background-color 0.16s ease, transform 0.16s ease;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--color-yellow);
 }
 
-.apply-primary-btn:hover {
-  background-color: var(--color-gold-hover);
-  transform: translateY(-1px);
+.apply-cycle-grid {
+  margin: 0;
+  padding: 0;
 }
 
-.apply-secondary-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 13px 20px;
-  border-radius: var(--radius-sm);
-  border: 1px solid rgba(147, 180, 212, 0.34);
-  color: var(--color-text);
-  font-family: var(--font-body);
-  font-size: 0.92rem;
+.apply-cycle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 13px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.apply-cycle-row dt {
+  font-family: var(--font-tech);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.apply-cycle-row dd {
+  margin: 0;
+  font-size: 14.5px;
   font-weight: 500;
-  white-space: nowrap;
-  text-decoration: none;
-  transition: border-color 0.16s ease, color 0.16s ease;
+  color: var(--color-text);
+  text-align: right;
 }
 
-.apply-secondary-btn:hover {
-  border-color: var(--color-cyan);
-  color: var(--color-cyan);
+.apply-cycle-row dd.is-open {
+  color: var(--color-yellow);
+  font-weight: 700;
 }
 
-.apply-back-row {
-  margin-top: 28px;
+/* Connected multi-column Recruitment Tracks strip on .paper */
+.apply-tracks-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(26px, 3.2vw, 40px) clamp(24px, 3vw, 40px);
+}
+
+.apply-track-card {
+  padding-top: 22px;
+  border-top: 2px solid var(--color-paper-ink);
+}
+
+.apply-track-index {
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--font-tech);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--color-paper-accent);
+}
+
+.apply-track-title {
+  font-size: clamp(20px, 1.7vw, 24px);
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  color: var(--color-paper-ink);
+  margin: 0 0 10px;
+}
+
+.apply-track-summary {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.68;
+  color: var(--color-paper-muted);
+}
+
+/* Multi-form tabbed Google Forms hub (active when applications are open) */
+.apply-forms-section {
+  padding-bottom: clamp(64px, 7vw, 108px);
+}
+
+.apply-forms-head {
+  max-width: 700px;
+  margin-bottom: 32px;
+}
+
+.apply-forms-head h2 {
+  font-size: clamp(32px, 4vw, 54px);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  color: var(--color-text);
+  margin: 12px 0 14px;
+}
+
+.apply-forms-head p {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.68;
+  color: var(--color-text-soft);
+}
+
+.apply-forms-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px 28px;
+  gap: 10px;
+  margin-bottom: 24px;
 }
 
-.apply-back-link {
-  font-family: var(--font-body);
-  font-size: 0.9rem;
+.apply-form-tab {
+  padding: 11px 20px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.03);
   color: var(--color-text-soft);
-  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease,
+    color 0.18s ease;
 }
 
-.apply-back-link:hover {
-  color: var(--color-gold);
+.apply-form-tab:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+  color: var(--color-text);
+}
+
+.apply-form-tab.is-active {
+  background: var(--color-yellow);
+  border-color: var(--color-yellow);
+  color: var(--color-ink-on-yellow);
+}
+
+.apply-form-panel {
+  background: var(--color-bg-navy);
+  border: 1px solid rgba(188, 211, 255, 0.16);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.apply-form-panel-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 24px 28px;
+  border-bottom: 1px solid rgba(188, 211, 255, 0.12);
+}
+
+.apply-form-panel-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0 0 4px;
+}
+
+.apply-form-panel-summary {
+  margin: 0;
+  font-size: 15px;
+  color: var(--color-text-soft);
+}
+
+.apply-form-iframe-wrap {
+  background: #ffffff;
+}
+
+.apply-form-iframe {
+  display: block;
+  width: 100%;
+  min-height: 760px;
+  border: 0;
+}
+
+@media (max-width: 960px) {
+  .apply-hero-split {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .apply-tracks-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .apply-tracks-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .apply-form-panel-bar {
+    padding: 20px;
+  }
+
+  .apply-form-iframe {
+    min-height: 640px;
+  }
 }

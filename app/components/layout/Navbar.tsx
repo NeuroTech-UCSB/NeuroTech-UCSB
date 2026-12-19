@@ -6,30 +6,12 @@ import {
   useEffect,
   useRef,
   useState,
-  useSyncExternalStore,
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
-import {
-  ENABLE_SUBPAGE_LINKS,
-  getMainNavigation,
-  getSiteSettings,
-} from "@/content/get-content";
+import { getMainNavigation } from "@/content/get-content";
 import type { NavChildItem, NavGroup } from "@/content/types";
 import { ClubLogo } from "./ClubLogo";
 import "./navbar.css";
-
-function subscribeScroll(callback: () => void): () => void {
-  window.addEventListener("scroll", callback, { passive: true });
-  return () => window.removeEventListener("scroll", callback);
-}
-
-function getScrollY(): number {
-  return window.scrollY;
-}
-
-function getServerScrollY(): number {
-  return 0;
-}
 
 const PAGE_SECTIONS: Record<string, string[]> = {
   "/about": ["", "why", "neurotechx"],
@@ -37,18 +19,15 @@ const PAGE_SECTIONS: Record<string, string[]> = {
 };
 
 export default function Navbar() {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "/";
   const navGroups = getMainNavigation();
-  const settings = getSiteSettings();
 
-  const scrollY = useSyncExternalStore(
-    subscribeScroll,
-    getScrollY,
-    getServerScrollY
-  );
-  const scrolled = scrollY > 32;
-
-  const [overLight, setOverLight] = useState(false);
+  const [overLightState, setOverLightState] = useState<{
+    path: string;
+    light: boolean;
+  }>({ path: pathname, light: false });
+  const overLight = overLightState.path === pathname && overLightState.light;
+  const [scrolled, setScrolled] = useState(false);
   const [activeSectionState, setActiveSectionState] = useState<{
     path: string;
     section: string;
@@ -59,6 +38,44 @@ export default function Navbar() {
       ? activeSectionState.section
       : PAGE_SECTIONS[pathname]?.[0] ?? null;
 
+  // Polarity-adaptive header (smoothly transitions ink over `.paper` light bands)
+  useEffect(() => {
+    let rafId = 0;
+
+    const updateHeaderSurface = () => {
+      rafId = 0;
+      setScrolled(window.scrollY > 24);
+
+      const navMidY = 44;
+      let isLight = false;
+      document.querySelectorAll<HTMLElement>(".paper").forEach((band) => {
+        const rect = band.getBoundingClientRect();
+        if (rect.top <= navMidY && rect.bottom >= navMidY) {
+          isLight = true;
+        }
+      });
+      setOverLightState((prev) =>
+        prev.path === pathname && prev.light === isLight
+          ? prev
+          : { path: pathname, light: isLight }
+      );
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(updateHeaderSurface);
+    };
+
+    updateHeaderSurface();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [pathname]);
+
+  // Live scroll-spy for multi-section pages (/about & /explore)
   useEffect(() => {
     const sectionIds = PAGE_SECTIONS[pathname];
     if (!sectionIds) return;
@@ -66,6 +83,7 @@ export default function Navbar() {
     let rafId = 0;
 
     const updateActiveSection = () => {
+      rafId = 0;
       const triggerY = Math.min(window.innerHeight * 0.36, 260);
       let current = sectionIds[0];
 
@@ -96,67 +114,19 @@ export default function Navbar() {
     };
 
     const onScrollOrResize = () => {
-      cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(updateActiveSection);
+      if (!rafId) rafId = requestAnimationFrame(updateActiveSection);
     };
 
-    rafId = requestAnimationFrame(updateActiveSection);
+    updateActiveSection();
     window.addEventListener("scroll", onScrollOrResize, { passive: true });
     window.addEventListener("resize", onScrollOrResize);
     window.addEventListener("hashchange", onScrollOrResize);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", onScrollOrResize);
       window.removeEventListener("resize", onScrollOrResize);
       window.removeEventListener("hashchange", onScrollOrResize);
-    };
-  }, [pathname]);
-
-  useEffect(() => {
-    let rafId = 0;
-
-    const checkTheme = () => {
-      const lightBands = document.querySelectorAll<HTMLElement>(
-        '[data-nav-theme="light"]'
-      );
-      const darkOverlays = document.querySelectorAll<HTMLElement>(
-        '[data-nav-theme="dark"]'
-      );
-      const navMidY = 36;
-      let isLight = false;
-
-      lightBands.forEach((band) => {
-        const rect = band.getBoundingClientRect();
-        if (rect.top <= navMidY && rect.bottom >= navMidY) {
-          isLight = true;
-        }
-      });
-
-      if (isLight) {
-        darkOverlays.forEach((overlay) => {
-          const rect = overlay.getBoundingClientRect();
-          if (rect.top <= navMidY && rect.bottom >= navMidY) {
-            isLight = false;
-          }
-        });
-      }
-
-      setOverLight(isLight);
-    };
-
-    const onScrollOrResize = () => {
-      cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(checkTheme);
-    };
-
-    rafId = requestAnimationFrame(checkTheme);
-    window.addEventListener("scroll", onScrollOrResize, { passive: true });
-    window.addEventListener("resize", onScrollOrResize);
-    return () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", onScrollOrResize);
-      window.removeEventListener("resize", onScrollOrResize);
     };
   }, [pathname]);
 
@@ -237,84 +207,60 @@ export default function Navbar() {
     };
   }, [pathname]);
 
-  const joinIsExternal =
-    settings.application.status === "open" &&
-    Boolean(settings.application.formUrl);
-
   return (
     <header
       ref={navRef}
-      className={`site-header ${scrolled || mobileOpen ? "is-scrolled" : ""} ${
+      className={`site-header ${scrolled ? "is-scrolled" : ""} ${
         overLight && !mobileOpen ? "is-over-light" : ""
       }`}
     >
       <nav aria-label="Primary navigation" className="site-navbar">
         {/* Top-left official club logo (app/icon.png via ClubLogo) */}
-        <Link href="/" className="nav-brand">
-          <ClubLogo size={36} />
+        <Link
+          href="/"
+          className="nav-brand"
+          onClick={() => handleSamePageTopClick("/")}
+        >
+          <ClubLogo size={32} />
           <span className="nav-brand-name">
             NeuroTech<span className="nav-brand-accent">@UCSB</span>
           </span>
         </Link>
 
-        {/* Desktop navigation */}
+        {/* Center desktop navigation with moving neural-wave underlines */}
         <div className="nav-desktop">
-          {navGroups.map((group) =>
-            group.isDirectLink && group.href ? (
-              <Link
-                key={group.id}
-                href={group.href}
-                aria-current={pathname === group.href ? "page" : undefined}
-                className={`nav-direct-link ${
-                  pathname === group.href ? "is-current" : ""
-                }`}
-              >
-                {group.label}
-              </Link>
-            ) : (
-              <DesktopDropdown
-                key={group.id}
-                group={group}
-                isOpen={openDropdown === group.id}
-                isCurrent={isGroupCurrent(group)}
-                isItemActive={isItemActive}
-                onOpenHover={() => setOpenDropdown(group.id, true)}
-                onTriggerClick={() => {
-                  if (openDropdown === group.id && !openViaHover) {
-                    setOpenDropdown(null);
-                  } else {
-                    setOpenDropdown(group.id, false);
-                  }
-                }}
-                onNavigateTop={handleSamePageTopClick}
-                onClose={() => setOpenDropdown(null)}
-              />
-            )
-          )}
-
-          <div className="nav-divider" aria-hidden="true" />
-
-          {joinIsExternal ? (
-            <a
-              href={settings.application.formUrl as string}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="nav-join-button"
-            >
-              Join <span aria-hidden="true">↗</span>
-            </a>
-          ) : (
-            <Link
-              href={pathname === "/" ? "#join" : "/#join"}
-              className="nav-join-button"
-            >
-              Join
-            </Link>
-          )}
+          {navGroups.map((group) => (
+            <DesktopDropdown
+              key={group.id}
+              group={group}
+              isOpen={openDropdown === group.id}
+              isCurrent={isGroupCurrent(group)}
+              isItemActive={isItemActive}
+              onOpenHover={() => setOpenDropdown(group.id, true)}
+              onTriggerClick={() => {
+                if (openDropdown === group.id && !openViaHover) {
+                  setOpenDropdown(null);
+                } else {
+                  setOpenDropdown(group.id, false);
+                }
+              }}
+              onNavigateTop={handleSamePageTopClick}
+              onClose={() => setOpenDropdown(null)}
+            />
+          ))}
         </div>
 
-        {/* Mobile menu controls */}
-        <div className="nav-mobile-controls">
+        {/* Right Join Us CTA */}
+        <div className="nav-right">
+          <Link
+            href="/apply"
+            className={`nav-join-button ${pathname === "/apply" ? "is-current" : ""}`}
+            onClick={() => handleSamePageTopClick("/apply")}
+          >
+            <span>Join Us</span>
+            <span aria-hidden="true">↗</span>
+          </Link>
+
           <button
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
@@ -331,7 +277,7 @@ export default function Navbar() {
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
-              strokeWidth={1.8}
+              strokeWidth={1.9}
               aria-hidden="true"
             >
               {mobileOpen ? (
@@ -356,15 +302,14 @@ export default function Navbar() {
       {mobileOpen && (
         <div id="mobile-nav-drawer" className="nav-mobile-drawer">
           <div className="nav-mobile-inner">
-            {navGroups.map((group) =>
-              group.isDirectLink && group.href ? (
-                <div key={group.id} className="nav-mobile-group">
+            {navGroups.map((group) => (
+              <div key={group.id} className="nav-mobile-group">
+                {group.href ? (
                   <Link
                     href={group.href}
-                    aria-current={pathname === group.href ? "page" : undefined}
-                    onClick={() => setMobileOpen(false)}
-                    className={`nav-mobile-direct-link ${
-                      pathname === group.href ? "is-current" : ""
+                    onClick={() => handleSamePageTopClick(group.href!)}
+                    className={`nav-mobile-group-link ${
+                      isGroupCurrent(group) ? "is-current" : ""
                     }`}
                   >
                     <span>{group.label}</span>
@@ -372,58 +317,33 @@ export default function Navbar() {
                       →
                     </span>
                   </Link>
-                </div>
-              ) : (
-                <div key={group.id} className="nav-mobile-group">
-                  {group.href && ENABLE_SUBPAGE_LINKS ? (
-                    <Link
-                      href={group.href}
-                      onClick={() => handleSamePageTopClick(group.href!)}
-                      className="nav-mobile-group-link"
-                    >
-                      <span>{group.label}</span>
-                      <span className="nav-external-arrow" aria-hidden="true">
-                        →
-                      </span>
-                    </Link>
-                  ) : (
-                    <p className="nav-mobile-group-title">{group.label}</p>
-                  )}
-                  <ul className="nav-mobile-list">
-                    {group.items.map((item) => (
-                      <li key={`${group.id}-${item.label}`}>
-                        <MobileMenuItem
-                          item={item}
-                          isActive={isItemActive(item.href)}
-                          onNavigateTop={handleSamePageTopClick}
-                          onClose={() => setMobileOpen(false)}
-                        />
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )
-            )}
+                ) : (
+                  <p className="nav-mobile-group-title">{group.label}</p>
+                )}
 
-            {joinIsExternal ? (
-              <a
-                href={settings.application.formUrl as string}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setMobileOpen(false)}
-                className="nav-join-button nav-mobile-join"
-              >
-                Join the Club <span aria-hidden="true">↗</span>
-              </a>
-            ) : (
-              <Link
-                href={pathname === "/" ? "#join" : "/#join"}
-                onClick={() => setMobileOpen(false)}
-                className="nav-join-button nav-mobile-join"
-              >
-                Join the Club
-              </Link>
-            )}
+                <ul className="nav-mobile-list">
+                  {group.items.map((item) => (
+                    <li key={`${group.id}-${item.label}`}>
+                      <MobileMenuItem
+                        item={item}
+                        isActive={isItemActive(item.href)}
+                        onNavigateTop={handleSamePageTopClick}
+                        onClose={() => setMobileOpen(false)}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+
+            <Link
+              href="/apply"
+              onClick={() => handleSamePageTopClick("/apply")}
+              className="nav-join-button nav-mobile-join"
+            >
+              <span>Join Us</span>
+              <span aria-hidden="true">↗</span>
+            </Link>
           </div>
         </div>
       )}
@@ -469,7 +389,7 @@ function DesktopDropdown({
       viewBox="0 0 16 16"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.6}
+      strokeWidth={1.7}
       aria-hidden="true"
     >
       <path strokeLinecap="round" strokeLinejoin="round" d="M4 6l4 4 4-4" />
@@ -482,7 +402,7 @@ function DesktopDropdown({
       onMouseEnter={onOpenHover}
       onMouseLeave={onClose}
     >
-      {group.href && ENABLE_SUBPAGE_LINKS ? (
+      {group.href ? (
         <span
           className={`nav-dropdown-trigger nav-dropdown-split ${
             isOpen ? "is-open" : ""
@@ -585,24 +505,6 @@ function DesktopMenuItem({
     );
   }
 
-  if (!ENABLE_SUBPAGE_LINKS) {
-    return (
-      <button
-        type="button"
-        onClick={onClose}
-        className="nav-dropdown-item is-placeholder"
-      >
-        <div className="nav-dropdown-item-top">
-          <span className="nav-dropdown-item-label">{item.label}</span>
-          <span className="nav-soon-note">Soon</span>
-        </div>
-        {item.description && (
-          <p className="nav-dropdown-item-desc">{item.description}</p>
-        )}
-      </button>
-    );
-  }
-
   return (
     <Link
       href={item.href}
@@ -617,10 +519,7 @@ function DesktopMenuItem({
       <div className="nav-dropdown-item-top">
         <span className="nav-dropdown-item-label">{item.label}</span>
         {isActive ? (
-          <span className="nav-active-pill">
-            <span className="nav-active-dot" aria-hidden="true" />
-            Viewing
-          </span>
+          <span className="nav-active-pill">Viewing</span>
         ) : item.isOverview ? (
           <span className="nav-external-arrow" aria-hidden="true">
             →
@@ -662,15 +561,6 @@ function MobileMenuItem({
     );
   }
 
-  if (!ENABLE_SUBPAGE_LINKS) {
-    return (
-      <button type="button" onClick={onClose} className="nav-mobile-link">
-        <span>{item.label}</span>
-        <span className="nav-soon-note">Soon</span>
-      </button>
-    );
-  }
-
   return (
     <Link
       href={item.href}
@@ -681,12 +571,7 @@ function MobileMenuItem({
       className={`nav-mobile-link ${isActive ? "is-active-item" : ""}`}
     >
       <span>{item.label}</span>
-      {isActive && (
-        <span className="nav-active-pill">
-          <span className="nav-active-dot" aria-hidden="true" />
-          Viewing
-        </span>
-      )}
+      {isActive && <span className="nav-active-pill">Viewing</span>}
     </Link>
   );
 }

@@ -1,289 +1,177 @@
 /*
  * ============================================================================
- * EXPLORE.CSS — Workshops, Events/Conferences & Interactive FAQ (`/explore`)
+ * EXPLORE.CSS — 2x2 Planned Workshops, Split Events & Sticky-Margin FAQs
  * ============================================================================
  */
 
-.explore-page {
-  position: relative;
-  min-height: 100vh;
-  background-color: transparent;
-  color: var(--color-text);
-  overflow-x: clip;
-  padding: 120px 0 92px;
+.explore-head {
+  padding-top: clamp(56px, 6.5vw, 98px);
+  padding-bottom: clamp(44px, 5vw, 68px);
+  border-bottom: 1px solid var(--color-rule);
 }
 
-.explore-page::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 400px;
-  background: linear-gradient(
-    180deg,
-    rgba(12, 60, 110, 0.22) 0%,
-    rgba(4, 19, 37, 0) 100%
-  );
-  pointer-events: none;
-}
-
-.explore-container {
-  position: relative;
-  z-index: 2;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 var(--page-side-padding);
-}
-
-.explore-header {
-  max-width: 680px;
-}
-
-.explore-title-row {
+.explore-head-row {
   display: flex;
-  align-items: center;
-  gap: 20px;
   flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px 48px;
 }
 
-.explore-heading {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-size: clamp(2.4rem, 4.6vw, 3.6rem);
+.explore-head-title {
+  font-size: clamp(44px, 6.2vw, 90px);
   font-weight: 800;
-  line-height: 1.04;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.05em;
+  line-height: 1.02;
   color: var(--color-text);
+  margin: 12px 0 18px;
 }
 
-.explore-signal-rule {
-  flex: 1;
-  min-width: 90px;
-  max-width: 200px;
-}
-
-.explore-intro {
-  margin: 16px 0 0;
-  font-size: clamp(1rem, 1.4vw, 1.12rem);
-  line-height: 1.68;
-  color: var(--color-text-soft);
-  max-width: 58ch;
-}
-
-.explore-jump-links {
-  margin-top: 28px;
+.explore-index-nav {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px 24px;
-}
-
-.explore-jump-link {
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: var(--color-cyan);
-  text-decoration: none;
-  padding-bottom: 3px;
-  border-bottom: 1px solid rgba(76, 201, 192, 0.35);
-  transition: color 0.16s ease, border-color 0.16s ease;
-}
-
-.explore-jump-link:hover {
-  color: var(--color-gold);
-  border-bottom-color: var(--color-gold);
-}
-
-/* Section blocks — generous separation between groups on mobile & desktop */
-.explore-section {
-  scroll-margin-top: 96px;
-  margin-top: 84px;
-  padding-top: 64px;
-  border-top: 1px solid rgba(147, 180, 212, 0.14);
-}
-
-.explore-section-heading {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-size: clamp(1.65rem, 3vw, 2.3rem);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  color: var(--color-text);
-}
-
-.explore-section-intro {
-  margin: 14px 0 0;
-  font-size: 1rem;
-  line-height: 1.7;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  font-family: var(--font-tech);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--color-text-soft);
-  max-width: 60ch;
 }
 
-/* 1. Workshops 2x2 Editorial Overview */
+/* Open 2x2 Planned Workshops grid */
 .explore-workshops-grid {
-  margin-top: 32px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 22px 44px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 4vw, 52px) clamp(28px, 4vw, 60px);
 }
 
-.explore-workshop-item {
-  padding-top: 16px;
-  border-top: 1px solid rgba(147, 180, 212, 0.16);
+.explore-workshop-cell {
+  padding-top: 24px;
+  border-top: 1px solid var(--color-rule);
+}
+
+.explore-workshop-num {
+  display: block;
+  margin-bottom: 12px;
+  font-family: var(--font-tech);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--color-yellow);
 }
 
 .explore-workshop-title {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-size: 1.2rem;
+  font-size: clamp(22px, 2vw, 28px);
   font-weight: 700;
+  letter-spacing: -0.028em;
+  line-height: 1.22;
   color: var(--color-text);
+  margin: 0 0 12px;
 }
 
 .explore-workshop-detail {
-  margin: 10px 0 0;
-  font-size: 0.96rem;
-  line-height: 1.66;
-  color: var(--color-text-muted);
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.72;
+  color: var(--color-text-soft);
 }
 
-/* 2. Events & Conferences Asymmetric Band */
-.explore-events-grid {
-  margin-top: 36px;
+/* 2-column vertical-rule Events split on .paper */
+.explore-events-split {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 4.5vw, 64px);
+  border-top: 1px solid var(--color-paper-rule);
+  padding-top: clamp(32px, 4vw, 48px);
 }
 
-.explore-conference-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 20px;
-  border-radius: var(--radius-md);
-  border: 1px solid rgba(147, 180, 212, 0.16);
-  background-color: rgba(6, 29, 53, 0.56);
-  backdrop-filter: blur(6px);
-  padding: clamp(1.5rem, 3vw, 2.25rem);
-  text-decoration: none;
-  color: inherit;
-  transition: border-color 0.18s ease, transform 0.18s ease, background-color 0.18s ease;
-}
-
-.explore-conference-card:hover {
-  border-color: rgba(252, 190, 95, 0.5);
-  background-color: var(--color-bg-card);
-  transform: translateY(-2px);
+.explore-event-col.is-right {
+  padding-left: clamp(24px, 3.6vw, 52px);
+  border-left: 1px solid var(--color-paper-rule);
 }
 
 .explore-event-kicker {
-  margin: 0;
+  margin: 0 0 12px;
   font-family: var(--font-tech);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--color-gold);
+  color: var(--color-paper-accent);
 }
 
 .explore-event-title {
-  margin: 10px 0 0;
-  font-family: var(--font-heading);
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: var(--color-text);
+  font-size: clamp(24px, 2.3vw, 34px);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 1.18;
+  color: var(--color-paper-ink);
+  margin: 0 0 14px;
 }
 
-.explore-event-note {
-  margin: 12px 0 0;
-  font-size: 0.96rem;
-  line-height: 1.66;
-  color: var(--color-text-soft);
+.explore-event-link {
+  color: inherit;
 }
 
-.explore-event-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-tech);
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--color-cyan);
+.explore-event-link:hover {
+  color: var(--color-paper-accent);
 }
 
-.explore-outreach-box {
-  border-radius: var(--radius-md);
-  border: 1px solid rgba(147, 180, 212, 0.16);
-  background-color: rgba(6, 29, 53, 0.48);
-  backdrop-filter: blur(6px);
-  padding: clamp(1.5rem, 3vw, 2.25rem);
-}
-
-/* 3. Interactive FAQ Accordion */
-.faq-list {
-  margin-top: 34px;
-  border-top: 1px solid var(--border-subtle);
-}
-
-.faq-item {
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.faq-trigger {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 22px 4px;
-  border: none;
-  background: transparent;
-  color: var(--color-text);
-  text-align: left;
-  cursor: pointer;
-  transition: color 0.16s ease;
-}
-
-.faq-trigger:hover {
-  color: var(--color-gold);
-}
-
-.faq-question {
-  font-family: var(--font-heading);
-  font-size: clamp(1.06rem, 1.5vw, 1.22rem);
-  font-weight: 600;
-  line-height: 1.35;
-}
-
-.faq-plus {
-  flex-shrink: 0;
-  font-family: var(--font-tech);
-  font-size: 1.2rem;
-  line-height: 1;
-  color: var(--color-cyan);
-  transition: transform 0.2s ease;
-}
-
-.faq-trigger[aria-expanded="true"] .faq-plus {
-  transform: rotate(45deg);
-  color: var(--color-gold);
-}
-
-.faq-answer-wrap {
-  padding: 0 4px 22px;
-}
-
-.faq-answer {
+.explore-event-desc {
   margin: 0;
-  font-size: 0.98rem;
-  line-height: 1.7;
-  color: var(--color-text-soft);
-  max-width: 66ch;
+  font-size: 16px;
+  line-height: 1.74;
+  color: var(--color-paper-muted);
 }
 
-@media (min-width: 768px) {
-  .explore-workshops-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+/* Sticky-margin FAQ split (inspired by Open Project /apply/) */
+.explore-faq-split {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.34fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.explore-faq-sticky {
+  position: sticky;
+  top: calc(var(--nav-height) + 36px);
+}
+
+.explore-faq-heading {
+  font-size: clamp(36px, 4.4vw, 62px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+  color: var(--color-text);
+  margin: 12px 0 16px;
+}
+
+.explore-faq-intro {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.68;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 900px) {
+  .explore-workshops-grid,
+  .explore-events-split,
+  .explore-faq-split {
+    grid-template-columns: 1fr;
   }
 
-  .explore-events-grid {
-    grid-template-columns: 1.15fr 0.85fr;
+  .explore-event-col.is-right {
+    padding-left: 0;
+    padding-top: 32px;
+    border-left: none;
+    border-top: 1px solid var(--color-paper-rule);
+  }
+
+  .explore-faq-sticky {
+    position: static;
   }
 }

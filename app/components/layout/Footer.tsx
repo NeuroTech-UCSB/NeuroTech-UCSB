@@ -3,12 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import {
-  ENABLE_SUBPAGE_LINKS,
-  getMainNavigation,
-  getSiteSettings,
-} from "@/content/get-content";
-import { SignalDivider } from "@/app/homepage/SignalDivider";
+import { getMainNavigation, getSiteSettings } from "@/content/get-content";
 import { ClubLogo } from "./ClubLogo";
 import { useMotionPreference } from "./MotionProvider";
 import "./footer.css";
@@ -21,8 +16,8 @@ const CONTACT_TOPICS = [
 ];
 
 /**
- * Pages that show the full footer with the embedded "Contact us" email composer.
- * All other pages (such as `/projects`) automatically show the slim compact footer.
+ * Full footer with embedded Contact Us email composer displays on Homepage & About.
+ * Interior pages display the cleaner compact footer.
  */
 const FULL_FOOTER_PATHS = ["/", "/about"];
 
@@ -72,78 +67,90 @@ export default function Footer() {
   if (!showFullFooter) {
     return (
       <footer id="contact" className="site-footer site-footer-compact">
-        <div className="footer-compact-container">
-          <div className="footer-compact-main">
-            <Link href="/" className="footer-brand-link">
-              <ClubLogo size={28} />
-              <span className="footer-compact-brand">
-                NeuroTech<span className="nav-brand-accent">@UCSB</span>
-              </span>
-            </Link>
-
-            <nav aria-label="Footer sections" className="footer-compact-nav">
-              <Link href="/" className="footer-quick-item">
-                Home
+        <div className="wide">
+          <div className="footer-compact-top">
+            <div className="footer-brand-col">
+              <Link href="/" className="footer-brand-link">
+                <ClubLogo size={30} />
+                <span className="footer-brand-name">
+                  NeuroTech<span className="nav-brand-accent">@UCSB</span>
+                </span>
               </Link>
-              {navGroups.map((group) =>
-                (ENABLE_SUBPAGE_LINKS || group.isDirectLink) && group.href ? (
-                  <Link
-                    key={group.id}
-                    href={group.href}
-                    className="footer-quick-item"
-                  >
-                    {group.label}
-                  </Link>
-                ) : (
-                  <span key={group.id} className="footer-quick-item">
-                    {group.label}
-                  </span>
-                )
-              )}
-              <Link href="/#contact" className="footer-quick-item">
-                Contact
-              </Link>
-            </nav>
+              <p className="footer-university">{settings.university}</p>
 
-            <div className="footer-compact-socials">
-              {settings.socials
-                .filter((social) => Boolean(social.href))
-                .map((social) => (
-                  <a
-                    key={social.id}
-                    href={social.href as string}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="footer-compact-social-link"
-                  >
-                    <span>{social.label}</span>
-                    <span className="footer-social-arrow" aria-hidden="true">
-                      ↗
-                    </span>
-                  </a>
-                ))}
+              <div className="footer-email-row">
+                <a href={`mailto:${clubEmail}`} className="footer-email-link">
+                  {clubEmail}
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className={`footer-copy-pill ${copied ? "is-copied" : ""}`}
+                >
+                  {copied ? "Copied" : "Copy"}
+                </button>
+              </div>
+            </div>
+
+            <div className="footer-links-col">
+              <nav aria-label="Footer navigation" className="footer-nav-row">
+                <Link href="/" className="footer-nav-link">
+                  Home
+                </Link>
+                {navGroups.map((group) =>
+                  group.href ? (
+                    <Link
+                      key={group.id}
+                      href={group.href}
+                      className="footer-nav-link"
+                    >
+                      {group.label}
+                    </Link>
+                  ) : null
+                )}
+                <Link href="/apply" className="footer-nav-link">
+                  Join Us
+                </Link>
+                <Link href="/#contact" className="footer-nav-link">
+                  Contact us →
+                </Link>
+              </nav>
+
+              <div className="footer-social-row">
+                {settings.socials
+                  .filter((social) => Boolean(social.href))
+                  .map((social) => (
+                    <a
+                      key={social.id}
+                      href={social.href as string}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="footer-social-link"
+                    >
+                      <span>{social.label}</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  ))}
+              </div>
             </div>
           </div>
 
-          <div className="footer-compact-bottom">
+          <div className="footer-bottom">
             <p className="footer-copyright">
-              &copy; {new Date().getFullYear()} {settings.clubName} ·{" "}
-              <a href={`mailto:${clubEmail}`} className="footer-compact-email">
-                {clubEmail}
-              </a>
+              &copy; {new Date().getFullYear()} {settings.clubName}
             </p>
 
             <button
               type="button"
               onClick={toggleMotion}
               aria-pressed={reducedMotion}
-              className="nav-motion-button"
+              className="footer-motion-btn"
             >
               <span
-                className={`nav-motion-dot ${reducedMotion ? "is-off" : ""}`}
+                className={`footer-motion-dot ${reducedMotion ? "is-off" : ""}`}
                 aria-hidden="true"
               />
-              {reducedMotion ? "Reduced motion active" : "Motion enabled — Pause"}
+              {reducedMotion ? "Play animations" : "Pause animations"}
             </button>
           </div>
         </div>
@@ -153,12 +160,9 @@ export default function Footer() {
 
   return (
     <footer id="contact" className="site-footer">
-      <div className="footer-container">
-        <SignalDivider className="footer-top-divider" />
-
-        <div className="footer-grid">
-          {/* Left column: Brand, compact section links, and confirmed socials */}
-          <div className="footer-info-column">
+      <div className="wide">
+        <div className="footer-full-grid">
+          <div className="footer-brand-col">
             <Link href="/" className="footer-brand-link">
               <ClubLogo size={32} />
               <span className="footer-brand-name">
@@ -173,25 +177,37 @@ export default function Footer() {
               and run research together on campus.
             </p>
 
-            <nav aria-label="Footer sections" className="footer-quick-nav">
+            <div className="footer-email-row">
+              <a href={`mailto:${clubEmail}`} className="footer-email-link">
+                {clubEmail}
+              </a>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className={`footer-copy-pill ${copied ? "is-copied" : ""}`}
+              >
+                {copied ? "Copied" : "Copy"}
+              </button>
+            </div>
+
+            <nav aria-label="Footer navigation" className="footer-nav-row">
               {navGroups.map((group) =>
-                (ENABLE_SUBPAGE_LINKS || group.isDirectLink) && group.href ? (
+                group.href ? (
                   <Link
                     key={group.id}
                     href={group.href}
-                    className="footer-quick-item"
+                    className="footer-nav-link"
                   >
                     {group.label}
                   </Link>
-                ) : (
-                  <span key={group.id} className="footer-quick-item">
-                    {group.label}
-                  </span>
-                )
+                ) : null
               )}
+              <Link href="/apply" className="footer-nav-link">
+                Join Us
+              </Link>
             </nav>
 
-            <div className="footer-socials">
+            <div className="footer-social-row">
               {settings.socials
                 .filter((social) => Boolean(social.href))
                 .map((social) => (
@@ -203,47 +219,20 @@ export default function Footer() {
                     className="footer-social-link"
                   >
                     <span>{social.label}</span>
-                    <span className="footer-social-arrow" aria-hidden="true">
-                      ↗
-                    </span>
+                    <span aria-hidden="true">↗</span>
                   </a>
                 ))}
             </div>
           </div>
 
-          {/* Right column: Interactive embedded Contact composer */}
-          <div className="footer-contact-card">
-            <div className="footer-contact-header">
+          {/* Embedded Contact Us composer */}
+          <div className="footer-contact-panel">
+            <div className="footer-contact-head">
               <h2 className="footer-contact-heading">Contact us</h2>
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className={`footer-copy-email-btn ${copied ? "is-copied" : ""}`}
-              >
-                {copied && (
-                  <svg
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    className="success-check-svg"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M3 8.5L6.5 12L13 4.5"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="success-check-path"
-                    />
-                  </svg>
-                )}
-                <span className="text-swap-slot">
-                  <span className={`text-swap-track ${copied ? "is-swapped" : ""}`}>
-                    <span aria-hidden={copied}>Copy {clubEmail}</span>
-                    <span aria-hidden={!copied}>Copied to clipboard</span>
-                  </span>
-                </span>
-              </button>
+              <p className="footer-contact-sub">
+                Draft an email directly to our officers, project leads, or
+                sponsorship team.
+              </p>
             </div>
 
             <form onSubmit={handleContactSubmit} className="contact-form">
@@ -291,43 +280,27 @@ export default function Footer() {
                   required
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Ask about a project team, workshop, lab partnership, or sponsorship..."
+                  placeholder="Ask about a project team, workshop, faculty study, or sponsoring the club..."
                   className="contact-textarea"
                 />
               </div>
 
-              <div className="contact-form-footer">
-                <button type="submit" className="contact-submit-btn">
+              <div className="contact-form-actions">
+                <button type="submit" className="pill-btn">
                   <span>Compose Email</span>
-                  <span aria-hidden="true">→</span>
+                  <span className="arrow-glyph" aria-hidden="true">
+                    →
+                  </span>
                 </button>
-
-                <p className="contact-helper-note">
-                  Opens your email app addressed to {clubEmail}
-                </p>
+                <span className="contact-helper-note">
+                  Opens your mail app to {clubEmail}
+                </span>
               </div>
 
               {launchedDraft && (
                 <p className="contact-status-feedback" role="status">
-                  <svg
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    className="success-check-svg"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M3 8.5L6.5 12L13 4.5"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="success-check-path"
-                    />
-                  </svg>
-                  <span>
-                    Email draft ready — if your mail app did not open, click
-                    Copy above.
-                  </span>
+                  Email draft ready — if your mail app did not open, click Copy
+                  next to {clubEmail}.
                 </p>
               )}
             </form>
@@ -343,13 +316,13 @@ export default function Footer() {
             type="button"
             onClick={toggleMotion}
             aria-pressed={reducedMotion}
-            className="nav-motion-button"
+            className="footer-motion-btn"
           >
             <span
-              className={`nav-motion-dot ${reducedMotion ? "is-off" : ""}`}
+              className={`footer-motion-dot ${reducedMotion ? "is-off" : ""}`}
               aria-hidden="true"
             />
-            {reducedMotion ? "Reduced motion active" : "Motion enabled — Pause"}
+            {reducedMotion ? "Play animations" : "Pause animations"}
           </button>
         </div>
       </div>

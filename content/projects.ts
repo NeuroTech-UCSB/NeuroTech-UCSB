@@ -4,16 +4,12 @@
  * ============================================================================
  *
  * This single file powers:
- *   1. The `/projects` overview page
+ *   1. The Homepage "See what we're building" cards & `/projects` overview
  *   2. All six individual project pages (`/projects/<slug>`)
  *
- * HOW TO UPDATE PROJECTS:
- * - Edit copy:     Change any text inside quotes (`"..."`) and save.
- * - Reorder:       Cut and paste any `{ ... }` block higher or lower in `projects`.
- * - Add photos:    Save a horizontal image in `/public/images/` (for example,
- *                  `/public/images/diy-eeg.jpg`), set `imageSrc: "/images/diy-eeg.jpg"`,
- *                  and fill in `imageAlt`. Until real club photos are ready, leave
- *                  `imageSrc: null` so the layout stays clean without empty boxes.
+ * - `shortSummary` is the short plain-English hook shown on project cards.
+ * - `overviewParagraphs` & `howItWorksBody` give the full technical breakdown
+ *   once someone clicks into the project page.
  */
 
 import type { ProjectsCatalogContent } from "./types";
@@ -21,7 +17,7 @@ import type { ProjectsCatalogContent } from "./types";
 export const projectsCatalogContent: ProjectsCatalogContent = {
   heading: "Projects",
   intro:
-    "Our six student teams work across custom neural hardware, brain-computer interfaces, optical sensing, machine learning, and faculty-proposed biofeedback research. Most teams are in early build and research stages this year.",
+    "Six student-led teams at UC Santa Barbara exploring custom brain-sensing hardware, hands-free interfaces, optical sensing, machine learning, and faculty-proposed research.",
   projects: [
     {
       slug: "adaptive-bci-room",
@@ -32,7 +28,7 @@ export const projectsCatalogContent: ProjectsCatalogContent = {
       accentTone: "gold",
       waveStyle: "ssvep",
       shortSummary:
-        "Exploring how EEG and frequency-tagged visual cues (SSVEP) can translate focused attention into reliable hands-free control signals.",
+        "Exploring how looking at a flashing light could turn a lamp or fan on and off using only your brainwaves.",
       overviewParagraphs: [
         "Adaptive BCI Room is investigating steady-state visual evoked potentials (SSVEP), a brain-computer interface approach where a person wearing an EEG headset focuses on a light pulsing at a specific frequency.",
         "For example, an SSVEP interface could let someone switch a lamp, fan, or speaker on or off by looking toward a flashing light placed next to it. Right now, the team is focusing on the EEG signal processing, embedded firmware, and classification methods behind that concept.",
@@ -54,8 +50,9 @@ export const projectsCatalogContent: ProjectsCatalogContent = {
         { label: "Focus Area", value: "BCI & Control" },
         { label: "Core Method", value: "EEG & SSVEP frequency matching" },
         {
-          label: "Disciplines",
-          value: "Electrical & Computer Engineering, CS, Neuroscience",
+          label: "Who Can Join",
+          value:
+            "Open to all UCSB majors (common overlap: EE, CE, CS, Biopsychology, Psychological & Brain Sciences)",
         },
       ],
       imageSrc: null,
@@ -69,7 +66,7 @@ export const projectsCatalogContent: ProjectsCatalogContent = {
       accentTone: "cyan",
       waveStyle: "analog",
       shortSummary:
-        "Designing and building a low-cost EEG headset from scratch so student teams can collect real brain signals without commercial hardware barriers.",
+        "Commercial EEG headsets cost thousands—so we're designing and building our own brain-sensing headset from scratch.",
       overviewParagraphs: [
         "Research-grade commercial EEG headsets often cost hundreds or thousands of dollars, which limits how many student teams can run hardware experiments at once. DIY EEG exists to lower that barrier.",
         "The team is working through the full hardware cycle: mechanical headset framing in CAD, custom analog amplification and filtering circuits, embedded firmware for digital readout, and bench testing on real biosignals.",
@@ -92,8 +89,9 @@ export const projectsCatalogContent: ProjectsCatalogContent = {
           value: "Accessible, student-built EEG hardware for club teams",
         },
         {
-          label: "Disciplines",
-          value: "Electrical Engineering, Mechanical Engineering, CE, CS",
+          label: "Who Can Join",
+          value:
+            "Open to all UCSB majors (common overlap: Electrical, Mechanical & Computer Engineering, Physics, CS)",
         },
       ],
       imageSrc: null,
@@ -107,7 +105,7 @@ export const projectsCatalogContent: ProjectsCatalogContent = {
       accentTone: "gold",
       waveStyle: "flight",
       shortSummary:
-        "Connecting EEG and muscle biosignals through a real-time machine-learning pipeline to drive simulated and physical quadcopter controls.",
+        "Teaching a quadcopter to respond to real brain and muscle signals instead of a handheld controller.",
       overviewParagraphs: [
         "PsyCopter continues our club's brain- and human-computer interface drone project. The team works on translating neural and muscular inputs into stable, intentional flight commands.",
         "Because safe drone control leaves very little margin for noisy predictions, the work brings together biosignal acquisition, machine learning, 3D modeling, embedded firmware, and simulation testing before live flight trials.",
@@ -130,8 +128,9 @@ export const projectsCatalogContent: ProjectsCatalogContent = {
           value: "Biosignal acquisition, ML classification, flight control",
         },
         {
-          label: "Disciplines",
-          value: "Computer Science, Mechanical & Computer Engineering",
+          label: "Who Can Join",
+          value:
+            "Open to all UCSB majors (common overlap: Computer Science, Mechanical & Computer Engineering, Physics)",
         },
       ],
       imageSrc: null,
@@ -145,7 +144,7 @@ export const projectsCatalogContent: ProjectsCatalogContent = {
       accentTone: "cyan",
       waveStyle: "optical",
       shortSummary:
-        "Building a wearable, lower-cost functional near-infrared spectroscopy sensor to track relative changes in brain oxygenation.",
+        "Using gentle near-infrared light to read brain activity through a low-cost wearable sensor.",
       overviewParagraphs: [
         "While EEG measures electrical activity across the scalp, functional near-infrared spectroscopy (fNIRS) uses near-infrared light to track relative blood-oxygenation changes linked to cortical activity. Mini fNIRS explores how to build a compact, affordable optical sensor for student experiments.",
         "The team combines optical circuit design, analog front-end hardware, and Python signal processing to measure returning light intensity and separate shallow scalp signals from deeper cortical readings.",
@@ -168,8 +167,9 @@ export const projectsCatalogContent: ProjectsCatalogContent = {
           value: "Functional Near-Infrared Spectroscopy (fNIRS)",
         },
         {
-          label: "Disciplines",
-          value: "Electrical Engineering, Physics, Computer Science",
+          label: "Who Can Join",
+          value:
+            "Open to all UCSB majors (common overlap: Electrical Engineering, Physics, Computer Science, Biopsychology)",
         },
       ],
       imageSrc: null,
@@ -183,7 +183,7 @@ export const projectsCatalogContent: ProjectsCatalogContent = {
       accentTone: "cobalt",
       waveStyle: "clinical",
       shortSummary:
-        "Investigating how early abnormal EEG patterns can be detected using convolutional neural networks and signal-processing techniques.",
+        "Training neural networks to spot abnormal brainwave patterns as early as possible on clinical EEG recordings.",
       overviewParagraphs: [
         "Catching Seizures is a student research group studying how early machine learning and time-frequency signal analysis can identify abnormal EEG patterns.",
         "This team works primarily with clinical EEG datasets, literature review, preprocessing pipelines, and model evaluation using convolutional neural networks (CNNs) and related methods.",
@@ -205,8 +205,9 @@ export const projectsCatalogContent: ProjectsCatalogContent = {
           value: "Early detection of abnormal EEG activity with CNNs",
         },
         {
-          label: "Disciplines",
-          value: "Data Science, Computer Science, Biopsychology, Statistics",
+          label: "Who Can Join",
+          value:
+            "Open to all UCSB majors (common overlap: Statistics & Data Science, CS, Biopsychology, Applied Mathematics)",
         },
       ],
       imageSrc: null,
@@ -220,7 +221,7 @@ export const projectsCatalogContent: ProjectsCatalogContent = {
       accentTone: "cobalt",
       waveStyle: "biofeedback",
       shortSummary:
-        "A UCSB faculty-proposed study investigating whether EEG brain-wave recordings show measurable differences before and after using the CalmWand biofeedback device.",
+        "Testing with UCSB Prof. Emeritus Dr. Paul Hansma whether a handheld biofeedback device leaves a measurable shift in EEG brainwaves.",
       overviewParagraphs: [
         "Proposed by UCSB Physics Professor Emeritus Dr. Paul Hansma, this interdisciplinary project brings students into human-subjects biofeedback research around chronic pain.",
         "Dr. Hansma developed the CalmWand, a handheld biofeedback tool aimed at helping users calm nervous-system stress responses. The club's student team is studying whether EEG recordings capture measurable brain-wave changes before and after a CalmWand session.",
@@ -242,8 +243,9 @@ export const projectsCatalogContent: ProjectsCatalogContent = {
           value: "Dr. Paul Hansma (Professor Emeritus of Physics, UCSB)",
         },
         {
-          label: "Disciplines",
-          value: "Biopsychology, Neuroscience, Data Science, Physics",
+          label: "Who Can Join",
+          value:
+            "Open to all UCSB majors (common overlap: Biopsychology, Psychological & Brain Sciences, Physiology, Statistics & Data Science, Physics)",
         },
       ],
       imageSrc: null,

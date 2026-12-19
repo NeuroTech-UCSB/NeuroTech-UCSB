@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 export function PublishingSwitchNav() {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "";
   const isArticles = pathname.startsWith("/publications/medium-blog");
 
   return (

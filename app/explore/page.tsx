@@ -3,126 +3,153 @@ import {
   getExplorePageContent,
   getVisibleConferences,
 } from "@/content/get-content";
-import { ExploreFaq } from "./ExploreFaq";
+import { SectionProgressRail } from "@/app/components/shared/SectionProgressRail";
+import { JoinBand } from "@/app/components/shared/JoinBand";
 import "./explore.css";
 
 export const metadata: Metadata = {
   title: "Explore — NeuroTech@UCSB",
   description:
-    "Workshops, California NeuroTech Conference (CNTC), campus outreach, and frequently asked questions for NeuroTech@UCSB.",
+    "Planned workshops, California NeuroTech Conference (CNTC), campus outreach, and frequently asked questions about NeuroTech@UCSB.",
 };
 
+const EXPLORE_PROGRESS_SECTIONS = [
+  { id: "workshops", label: "Workshops" },
+  { id: "events", label: "Events" },
+  { id: "faq", label: "FAQ" },
+];
+
 export default function ExplorePage() {
-  const content = getExplorePageContent();
+  const explore = getExplorePageContent();
   const conferences = getVisibleConferences();
 
   return (
-    <div className="explore-page">
-      <div className="film-grain" aria-hidden="true" />
+    <>
+      <SectionProgressRail sections={EXPLORE_PROGRESS_SECTIONS} />
 
-      <div className="explore-container">
-        <header className="explore-header">
-          <h1 className="explore-heading">{content.heading}</h1>
-          <p className="explore-intro">{content.intro}</p>
+      {/* Compact editorial header with inline moving-underline index */}
+      <section className="explore-head">
+        <div className="wrap">
+          <div className="explore-head-row">
+            <div>
+              <p className="eyebrow">Explore</p>
+              <h1 className="explore-head-title">{explore.heading}</h1>
+              <p className="page-lead">{explore.intro}</p>
+            </div>
 
-          <nav aria-label="On this page" className="explore-jump-links">
-            <a href="#workshops" className="explore-jump-link">
-              Workshops &amp; Learning
-            </a>
-            <a href="#events" className="explore-jump-link">
-              Events &amp; Conferences
-            </a>
-            <a href="#faq" className="explore-jump-link">
-              FAQ
-            </a>
-          </nav>
-        </header>
+            <nav aria-label="Jump to section" className="explore-index-nav">
+              <a href="#workshops" className="sweep-link">
+                01 Planned Workshops
+              </a>
+              <a href="#events" className="sweep-link">
+                02 Events &amp; Conferences
+              </a>
+              <a href="#faq" className="sweep-link">
+                03 FAQ
+              </a>
+            </nav>
+          </div>
+        </div>
+      </section>
 
-        {/* 1. Workshops & Learning */}
-        <section
-          id="workshops"
-          className="explore-section"
-          aria-labelledby="workshops-heading"
-        >
-          <h2 id="workshops-heading" className="explore-section-heading">
-            {content.workshopsHeading}
-          </h2>
-          <p className="explore-section-intro">{content.workshopsIntro}</p>
+      {/* Planned Workshops — Open 2x2 editorial grid (distinct from numbered single rows) */}
+      <section id="workshops" className="block explore-workshops-section">
+        <div className="wrap">
+          <div className="section-head">
+            <p className="eyebrow">Planned Workshops</p>
+            <h2>{explore.workshopsHeading}</h2>
+            <p>{explore.workshopsIntro}</p>
+          </div>
 
-          <div className="explore-workshops-grid">
-            {content.workshopAreas.map((area) => (
-              <div key={area.title} className="explore-workshop-item">
+          <ol className="explore-workshops-grid">
+            {explore.workshopAreas.map((area, index) => (
+              <li key={area.title} className="explore-workshop-cell">
+                <span className="explore-workshop-num">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
                 <h3 className="explore-workshop-title">{area.title}</h3>
                 <p className="explore-workshop-detail">{area.detail}</p>
-              </div>
+              </li>
             ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Events & Conferences — 2-column vertical-rule editorial split on .paper lab sheet */}
+      <section id="events" className="paper paper-reveal block">
+        <div className="wrap">
+          <div className="section-head">
+            <p className="eyebrow">Community</p>
+            <h2>{explore.eventsHeading}</h2>
+            <p>{explore.eventsIntro}</p>
           </div>
-        </section>
 
-        {/* 2. Events & Conferences */}
-        <section
-          id="events"
-          className="explore-section"
-          aria-labelledby="events-heading"
-        >
-          <h2 id="events-heading" className="explore-section-heading">
-            {content.eventsHeading}
-          </h2>
-          <p className="explore-section-intro">{content.eventsIntro}</p>
-
-          <div className="explore-events-grid">
-            {conferences.map((conf) => (
-              <a
-                key={conf.id}
-                href={conf.href}
-                target={conf.isExternal ? "_blank" : undefined}
-                rel={conf.isExternal ? "noopener noreferrer" : undefined}
-                className="explore-conference-card"
-              >
-                <div>
+          <div className="explore-events-split">
+            <div className="explore-event-col">
+              {conferences.map((conf) => (
+                <div key={conf.id}>
                   <p className="explore-event-kicker">Statewide Conference</p>
-                  <h3 className="explore-event-title">{conf.label}</h3>
+                  <h3 className="explore-event-title">
+                    {conf.isExternal ? (
+                      <a
+                        href={conf.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="sweep-link explore-event-link"
+                      >
+                        <span>{conf.label}</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    ) : (
+                      <span>{conf.label}</span>
+                    )}
+                  </h3>
                   {conf.note && (
-                    <p className="explore-event-note">{conf.note}</p>
+                    <p className="explore-event-desc">{conf.note}</p>
                   )}
                 </div>
+              ))}
+            </div>
 
-                <span className="explore-event-cta">
-                  <span>Visit conference site</span>
-                  <span aria-hidden="true">↗</span>
-                </span>
-              </a>
-            ))}
-
-            <div className="explore-outreach-box">
-              <p
-                className="explore-event-kicker"
-                style={{ color: "var(--color-cyan)" }}
-              >
-                UC Santa Barbara
-              </p>
+            <div className="explore-event-col is-right">
+              <p className="explore-event-kicker">UCSB Campus</p>
               <h3 className="explore-event-title">
-                {content.campusOutreachTitle}
+                {explore.campusOutreachTitle}
               </h3>
-              <p className="explore-event-note">{content.campusOutreachBody}</p>
+              <p className="explore-event-desc">{explore.campusOutreachBody}</p>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* 3. FAQ */}
-        <section
-          id="faq"
-          className="explore-section"
-          aria-labelledby="faq-heading"
-        >
-          <h2 id="faq-heading" className="explore-section-heading">
-            {content.faqHeading}
-          </h2>
-          <p className="explore-section-intro">{content.faqIntro}</p>
+      {/* Open Project-inspired Sticky-Margin FAQ Layout (all items start closed) */}
+      <section id="faq" className="block">
+        <div className="wrap">
+          <div className="explore-faq-split">
+            <div className="explore-faq-sticky">
+              <p className="eyebrow">Questions</p>
+              <h2 className="explore-faq-heading">FAQ</h2>
+              <p className="explore-faq-intro">{explore.faqIntro}</p>
+            </div>
 
-          <ExploreFaq items={content.faqs} />
-        </section>
-      </div>
-    </div>
+            <div className="accordion-list explore-faq-list">
+              {explore.faqs.map((faq) => (
+                <details key={faq.question} className="accordion-item">
+                  <summary className="accordion-summary">
+                    <span className="accordion-title">{faq.question}</span>
+                    <span className="accordion-plus" aria-hidden="true" />
+                  </summary>
+                  <div className="accordion-body">
+                    <p>{faq.answer}</p>
+                  </div>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <JoinBand />
+    </>
   );
 }

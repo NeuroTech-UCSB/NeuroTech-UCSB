@@ -1,133 +1,168 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { getAboutPageContent } from "@/content/get-content";
-import { ClubLogo } from "@/app/components/layout/ClubLogo";
+import { SectionProgressRail } from "@/app/components/shared/SectionProgressRail";
+import { JoinBand } from "@/app/components/shared/JoinBand";
 import "./about.css";
 
 export const metadata: Metadata = {
   title: "About — NeuroTech@UCSB",
   description:
-    "How NeuroTech@UCSB brings undergraduates across engineering, neuroscience, computer science, and writing together to build neural hardware and run campus research.",
+    "Who we are, why we started NeuroTech@UCSB, and how our UC Santa Barbara student chapter connects to the NeuroTechX network.",
 };
 
+const ABOUT_PROGRESS_SECTIONS = [
+  { id: "mission", label: "Mission" },
+  { id: "why", label: "Why We Started" },
+  { id: "neurotechx", label: "NeuroTechX" },
+  { id: "collaborate", label: "Collaborate" },
+];
+
 export default function AboutPage() {
-  const content = getAboutPageContent();
+  const about = getAboutPageContent();
 
   return (
-    <div className="about-page">
-      <div className="film-grain" aria-hidden="true" />
+    <>
+      <SectionProgressRail sections={ABOUT_PROGRESS_SECTIONS} />
 
-      {/* 1. Who We Are — Open Editorial Header + B·M·I */}
-      <section className="about-hero-section" aria-labelledby="about-heading">
-        <div className="about-container">
-          <div className="about-hero-grid">
-            <div>
-              <div className="about-crest-row">
-                <ClubLogo size={42} />
-                <span className="about-crest-label">
-                  UC Santa Barbara · Student Neurotechnology
-                </span>
-              </div>
-              <h1 id="about-heading" className="about-heading">
-                {content.heading}
-              </h1>
-              <p className="about-lead">{content.lead}</p>
-            </div>
+      {/* Centered, intimate editorial hero (distinct from left-aligned pages) */}
+      <section className="about-hero">
+        <div className="wrap about-hero-inner">
+          <p className="eyebrow">About NeuroTech@UCSB</p>
+          <h1 className="about-hero-title">{about.heading}</h1>
+          <p className="about-hero-lead">{about.lead}</p>
 
-            <aside className="about-mission-block" aria-label="Club mission">
-              <p className="about-kicker">{content.missionHeading}</p>
-              <p className="about-mission-text">{content.missionBody}</p>
-              <div className="about-motto-strip">
-                <span className="about-motto-code">{content.mottoShort}</span>
-                <span className="about-motto-words">{content.mottoFull}</span>
-              </div>
-            </aside>
-          </div>
+          <nav aria-label="Jump to section" className="about-jump-links">
+            <a href="#mission" className="sweep-link">
+              Mission
+            </a>
+            <span className="about-jump-sep" aria-hidden="true">
+              /
+            </span>
+            <a href="#why" className="sweep-link">
+              Why we started
+            </a>
+            <span className="about-jump-sep" aria-hidden="true">
+              /
+            </span>
+            <a href="#neurotechx" className="sweep-link">
+              NeuroTechX chapter
+            </a>
+          </nav>
         </div>
       </section>
 
-      {/* 2. Why We Started — Sticky Heading + Open Narrative List */}
-      <section
-        id="why"
-        className="about-why-section"
-        aria-labelledby="about-why-heading"
-      >
-        <div className="about-container">
-          <div className="about-why-grid">
-            <div className="about-why-lead">
-              <h2 id="about-why-heading" className="about-section-heading">
-                {content.whyHeading}
-              </h2>
-              <p className="about-why-intro">{content.whyIntro}</p>
+      {/* Centered thesis + 3-column horizontal progression pillars (Build -> Mentor -> Impact) */}
+      <section id="mission" className="block about-mission-section">
+        <div className="wrap">
+          <div className="about-thesis-wrap">
+            <p className="eyebrow">{about.mottoFull}</p>
+            <h2 className="about-thesis-heading">{about.missionHeading}</h2>
+            <p className="about-thesis-body">
+              Students interested in neuroscience and engineering don&apos;t
+              always get the chance to work together. We created a{" "}
+              <span className="marker-highlight">shared campus space</span> to
+              learn from each other, work with real biosignals, and build
+              neurotechnology projects before graduation.
+            </p>
+          </div>
+
+          <ol className="about-pillars-grid">
+            {about.pillars.map((pillar, index) => (
+              <li
+                key={pillar.id}
+                className={`about-pillar-col is-tone-${index}`}
+              >
+                <div className="about-pillar-top">
+                  <span className="about-pillar-code">{pillar.code}</span>
+                  <span className="about-pillar-step">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <h3 className="about-pillar-title">{pillar.title}</h3>
+                <p className="about-pillar-desc">{pillar.description}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Why We Started — sticky left editorial heading + open 2x2 grid on .paper lab sheet */}
+      <section id="why" className="paper paper-reveal block">
+        <div className="wrap">
+          <div className="about-why-split">
+            <div className="about-why-sticky">
+              <p className="eyebrow">Our story</p>
+              <h2 className="about-why-heading">{about.whyHeading}</h2>
+              <p className="about-why-intro">{about.whyIntro}</p>
             </div>
 
-            <ul className="about-reasons-list">
-              {content.reasons.map((reason) => (
-                <li key={reason.title} className="about-reason-row">
+            <ol className="about-reasons-grid">
+              {about.reasons.map((reason, index) => (
+                <li key={reason.title} className="about-reason-cell">
+                  <span className="about-reason-num">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
                   <h3 className="about-reason-title">{reason.title}</h3>
                   <p className="about-reason-body">{reason.body}</p>
                 </li>
               ))}
-            </ul>
+            </ol>
           </div>
         </div>
       </section>
 
-      {/* 3. NeuroTechX Chapter — Clean Borderless Split + Partner Note */}
-      <section
-        id="neurotechx"
-        className="about-network-section"
-        aria-labelledby="about-network-heading"
-      >
-        <div className="about-container">
-          <div className="about-network-grid">
-            <div className="about-network-main">
-              <p className="about-kicker">Broader network</p>
-              <h2 id="about-network-heading" className="about-section-heading">
-                {content.networkHeading}
-              </h2>
-              <p className="about-network-body">{content.networkBody}</p>
-              <div className="about-network-links">
+      {/* NeuroTechX Chapter — asymmetric 2-column split */}
+      <section id="neurotechx" className="block">
+        <div className="wrap">
+          <div className="about-network-split">
+            <div className="about-network-lead">
+              <p className="eyebrow">Global Network</p>
+              <h2 className="about-network-heading">{about.networkHeading}</h2>
+              <p className="about-network-body">{about.networkBody}</p>
+
+              <div className="about-network-cta">
                 <a
-                  href={content.networkUrl}
+                  href={about.networkUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="about-text-link"
+                  className="fill-swipe-cta"
                 >
-                  <span>Visit NeuroTechX</span>
-                  <span aria-hidden="true">↗</span>
+                  <span className="fill-swipe-label">
+                    <span>Visit NeuroTechX</span>
+                    <span aria-hidden="true">↗</span>
+                  </span>
                 </a>
-                <Link href="/projects" className="about-text-link is-subtle">
-                  <span>Browse our projects</span>
-                  <span aria-hidden="true">→</span>
-                </Link>
               </div>
             </div>
 
-            <aside className="about-network-aside" aria-label="Chapter focus">
-              <ul className="about-highlights-list">
-                {content.networkHighlights.map((item) => (
-                  <li key={item.title} className="about-highlight-row">
-                    <span className="about-highlight-title">{item.title}</span>
-                    <span className="about-highlight-detail">{item.detail}</span>
-                  </li>
-                ))}
-              </ul>
-            </aside>
-          </div>
-
-          <div className="about-partner-strip">
-            <p className="about-partner-text">
-              <strong>Sponsors, faculty, and campus labs:</strong>{" "}
-              {content.partnerBody}
-            </p>
-            <a href="#contact" className="about-text-link">
-              <span>Reach out below</span>
-              <span aria-hidden="true">↓</span>
-            </a>
+            <ol className="about-network-list">
+              {about.networkHighlights.map((item, index) => (
+                <li key={item.title} className="about-network-item">
+                  <span className="about-network-num">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <h3 className="about-network-item-title">{item.title}</h3>
+                    <p className="about-network-item-detail">{item.detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>
-    </div>
+
+      {/* Sponsors & Faculty Band with gentle ambient glow bloom */}
+      <JoinBand
+        id="collaborate"
+        eyebrow="Collaborate"
+        heading={about.partnerHeading}
+        body={about.partnerBody}
+        primaryHref="#contact"
+        primaryLabel="Contact us"
+        primaryArrow="↓"
+        hideInstagram
+      />
+    </>
   );
 }

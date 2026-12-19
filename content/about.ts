@@ -29,7 +29,7 @@ export const aboutPageContent: AboutPageContent = {
       code: "M",
       title: "Mentor",
       description:
-        "Experienced project leads, workshops, and peer guidance help undergraduates from any major pick up hardware, Python signal processing, CAD, and research skills.",
+        "Experienced project leads and peer guidance help undergraduates from any UCSB major pick up hardware, Python signal processing, CAD, and research skills.",
     },
     {
       id: "impact",
@@ -71,7 +71,7 @@ export const aboutPageContent: AboutPageContent = {
     },
     {
       title: "Education",
-      detail: "Beginner workshops, peer mentoring, articles, and a student-run podcast.",
+      detail: "Peer mentoring, planned beginner workshops, articles, and a student-run podcast.",
     },
     {
       title: "Career & Research Prep",

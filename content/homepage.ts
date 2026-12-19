@@ -1,10 +1,10 @@
 /**
  * ============================================================================
- * HOMEPAGE CONTENT — EDIT ALL HOMEPAGE TEXT HERE
+ * HOMEPAGE CONTENT — EDIT ALL HOMEPAGE TEXT HERE (SANITY-READY)
  * ============================================================================
  *
  * Change any string below and save to update the homepage immediately.
- * Full individual project pages live in `content/projects.ts`.
+ * Full individual project pages & card hooks live in `content/projects.ts`.
  */
 
 import type { HomepageContent } from "./types";
@@ -14,15 +14,17 @@ export const homepageContent: HomepageContent = {
     brandPrimary: "NeuroTech",
     brandSecondary: "@UCSB",
     tagline:
-      "UC Santa Barbara students building neural hardware and brain-computer interfaces, running clinical research, and sharing neurotech media.",
-    primaryCtaLabel: "See What We're Building",
-    primaryCtaHref: "#building",
-    bottomLine: "UC Santa Barbara's #1 Student Neurotechnology Organization",
+      "Student-built neural hardware, brain-computer interfaces, and research at UC Santa Barbara.",
+    cyclingLines: [
+      "UC Santa Barbara's student neurotech community.",
+      "Open to every major — no experience needed.",
+    ],
+    primaryCtaLabel: "Explore Projects",
+    primaryCtaHref: "/projects",
+    bottomLine: "UC Santa Barbara's Student Neurotechnology Organization",
   },
 
   whatWeDo: {
-    // Row 1 glides continuously left (Engineering, Hardware & Signal Processing)
-    // Row 1 glides continuously left (Engineering, Hardware & Signal Processing)
     tickerRowLeft: [
       "EEG HARDWARE",
       "SSVEP INTERFACES",
@@ -33,7 +35,6 @@ export const homepageContent: HomepageContent = {
       "MACHINE LEARNING",
       "3D PRINTING & CAD",
     ],
-    // Row 2 glides continuously right (Biopsych, Research & Publishing)
     tickerRowRight: [
       "BIOPSYCHOLOGY",
       "HUMAN SUBJECTS RESEARCH",
@@ -42,13 +43,13 @@ export const homepageContent: HomepageContent = {
       "NEUROTECH ARTICLES",
       "CLUB PODCAST",
       "SCIENCE COMMUNICATION",
-      "CAMPUS WORKSHOPS",
+      "CAMPUS OUTREACH",
     ],
     mottoShort: "B·M·I",
     mottoFull: "Build · Mentor · Impact",
     heading: "Real biosignals. Student-built hardware.",
     body:
-      "NeuroTech@UCSB brings undergraduates from neuroscience, biopsychology, engineering, computer science, and writing into the same room. Together we design neural hardware, run research studies with UCSB faculty, and share what we learn.",
+      "NeuroTech@UCSB brings undergraduates from across UC Santa Barbara into the same room. Together we design neural hardware, run research studies with UCSB faculty, and share what we learn.",
     pillars: [
       {
         id: "build",
@@ -62,7 +63,7 @@ export const homepageContent: HomepageContent = {
         code: "M",
         title: "Mentor",
         description:
-          "Project leads and beginner workshops help members pick up circuits, Python signal processing, CAD, and research methods, no matter their starting major.",
+          "Project leads and peer onboarding help members pick up circuits, Python signal processing, CAD, and research methods, no matter their major or starting point.",
       },
       {
         id: "impact",
@@ -77,98 +78,28 @@ export const homepageContent: HomepageContent = {
   projectsSpotlight: {
     heading: "See what we're building",
     body:
-      "Six student-led teams across neural hardware, brain-computer interfaces, machine learning, and faculty-proposed research.",
+      "Six student-led teams across custom hardware, brain-computer interfaces, machine learning, and faculty research. Click any project for the full technical breakdown.",
     viewAllLabel: "View all projects",
     viewAllHref: "/projects",
-    projects: [
-      {
-        id: "adaptive-bci-room",
-        slug: "adaptive-bci-room",
-        accentTone: "gold",
-        waveStyle: "ssvep",
-        title: "Adaptive BCI Room",
-        shortTag: "SSVEP · Brain-Computer Interface",
-        skills:
-          "Embedded Firmware · Signal Processing · Machine Learning · Neuro Research",
-        summary:
-          "Exploring how EEG and frequency-tagged visual stimuli (SSVEP) can turn focused visual attention into hands-free control signals, with switching everyday room devices on or off as a motivating example application.",
-        href: "/projects/adaptive-bci-room",
-      },
-      {
-        id: "diy-eeg",
-        slug: "diy-eeg",
-        accentTone: "cyan",
-        waveStyle: "analog",
-        title: "DIY EEG",
-        shortTag: "Open Hardware · Custom Headset",
-        skills:
-          "Circuit / PCB Design · Embedded Firmware · Signal Processing · 3D Printing / CAD",
-        summary:
-          "Commercial EEG headsets are expensive, so this team is designing and building NeuroTech@UCSB's own EEG headset from scratch: custom amplifier and filter circuits, 3D-printed framing, firmware, and live signal testing.",
-        href: "/projects/diy-eeg",
-      },
-      {
-        id: "psycopter",
-        slug: "psycopter",
-        accentTone: "gold",
-        waveStyle: "flight",
-        title: "PsyCopter",
-        shortTag: "BCI / HCI · Drone Control",
-        skills:
-          "Embedded Firmware · ML Implementation · 3D Modelling · Simulation & Testing",
-        summary:
-          "Working on a brain- and human-computer interface pipeline that cleans EEG and muscle recordings, classifies user intent, and maps those outputs to simulated and live quadcopter controls.",
-        href: "/projects/psycopter",
-      },
-      {
-        id: "mini-fnirs",
-        slug: "mini-fnirs",
-        accentTone: "cyan",
-        waveStyle: "optical",
-        title: "Mini fNIRS",
-        shortTag: "Optical Sensing · Wearable",
-        skills:
-          "Signal Processing · Optical Circuit Design · Circuit Design · Python",
-        summary:
-          "Developing a lower-cost, wearable functional near-infrared spectroscopy (fNIRS) sensor that uses near-infrared light to track relative changes in cortical oxygenation.",
-        href: "/projects/mini-fnirs",
-      },
-      {
-        id: "catching-seizures",
-        slug: "catching-seizures",
-        accentTone: "cobalt",
-        waveStyle: "clinical",
-        title: "Catching Seizures",
-        shortTag: "Deep Learning · Clinical EEG",
-        skills: "Machine Learning · Signal Processing · Conducting Research",
-        summary:
-          "Researching how early abnormal EEG activity can be identified using convolutional neural networks (CNNs) and signal-processing pipelines on clinical recordings.",
-        href: "/projects/catching-seizures",
-      },
-      {
-        id: "chronic-pain-project",
-        slug: "chronic-pain",
-        accentTone: "cobalt",
-        waveStyle: "biofeedback",
-        title: "Chronic Pain Project",
-        shortTag: "Faculty Study · EEG Biofeedback",
-        skills: "Data Analysis · Human Subjects Research · Signal Processing",
-        summary:
-          "Proposed by UCSB Physics Professor Emeritus Dr. Paul Hansma, this student team studies whether EEG brain-wave recordings show measurable changes before and after using his CalmWand biofeedback device.",
-        href: "/projects/chronic-pain",
-      },
-    ],
+    projects: [],
   },
 
   disciplines: {
-    heading: "Built across every major",
+    heading: "Open to every UCSB major",
     body:
-      "You don't need an engineering or lab background to contribute. Pick a focus area below to see the skills we practice and which teams use them.",
+      "Any student can join any team regardless of major—no engineering or lab background required. Pick a focus area to see what we practice and where UCSB majors often overlap.",
     tracks: [
       {
         id: "hardware",
         label: "Hardware & Circuits",
-        majors: "Electrical Engineering · Computer Engineering · Physics · ME",
+        majors: "Hardware, PCBs & wearable enclosures",
+        majorTags: [
+          "Electrical Engineering",
+          "Computer Engineering",
+          "Mechanical Engineering",
+          "Physics",
+          "Chemical Engineering",
+        ],
         description:
           "Work on low-noise biosignal PCBs, near-infrared optical emitter and detector boards, and 3D-printed wearable enclosures built by hand on campus.",
         skillsList: [
@@ -182,7 +113,15 @@ export const homepageContent: HomepageContent = {
       {
         id: "software-ml",
         label: "Signal Processing & ML",
-        majors: "Computer Science · Data Science · Statistics · Math",
+        majors: "Python, filtering & neural decoders",
+        majorTags: [
+          "Computer Science",
+          "Statistics & Data Science",
+          "Mathematics",
+          "Applied Mathematics",
+          "Physics",
+          "Electrical Engineering",
+        ],
         description:
           "Filter microvolt EEG recordings in Python, extract frequency features for SSVEP and flight control, and train classifiers on clinical datasets.",
         skillsList: [
@@ -202,7 +141,14 @@ export const homepageContent: HomepageContent = {
       {
         id: "embedded",
         label: "Embedded & Robotics",
-        majors: "Computer Engineering · Mechanical Engineering · CS · EE",
+        majors: "Firmware, sensors & live control",
+        majorTags: [
+          "Computer Engineering",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Computer Science",
+          "Physics",
+        ],
         description:
           "Write microcontroller firmware to stream biosignal data cleanly and connect classified neural intent to physical switches or drone controls.",
         skillsList: [
@@ -216,8 +162,15 @@ export const homepageContent: HomepageContent = {
       {
         id: "neuro-research",
         label: "Biopsych & Research",
-        majors:
-          "Biopsychology · Psychological & Brain Sciences · Biology · CogSci",
+        majors: "Human studies, protocols & analysis",
+        majorTags: [
+          "Biopsychology",
+          "Psychological & Brain Sciences",
+          "Biological Sciences",
+          "Physiology",
+          "Pharmacology",
+          "Biochemistry-Molecular Biology",
+        ],
         description:
           "Plan human-subjects study protocols, review neuroscience literature, analyze pre- and post-session EEG recordings with UCSB faculty, and connect biology with engineering.",
         skillsList: [
@@ -235,7 +188,16 @@ export const homepageContent: HomepageContent = {
       {
         id: "publishing",
         label: "Publishing & Media",
-        majors: "Communication · Writing · Neuroscience · All Majors",
+        majors: "Articles, podcast & science writing",
+        majorTags: [
+          "Communication",
+          "English",
+          "Film & Media Studies",
+          "Writing & Literature (CCS)",
+          "Art",
+          "Linguistics",
+          "Biopsychology",
+        ],
         description:
           "Explain neurotechnology clearly for students outside the lab. Write project breakdowns, record interviews with UCSB researchers for our podcast, and help run campus outreach.",
         skillsList: [
@@ -257,8 +219,8 @@ export const homepageContent: HomepageContent = {
             href: "/publications/podcast",
           },
           {
-            name: "Workshops & Campus Outreach",
-            tag: "Explore · Beginner-Friendly Education",
+            name: "Events & Campus Outreach",
+            tag: "Explore · Conferences & Community",
             href: "/explore",
           },
         ],

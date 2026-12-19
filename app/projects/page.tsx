@@ -1,14 +1,27 @@
 import type { Metadata } from "next";
 import { getProjectsCatalog } from "@/content/get-content";
-import ProjectsOverview from "./ProjectsOverview";
+import { JoinBand } from "@/app/components/shared/JoinBand";
+import { ProjectsDirectory } from "./ProjectsDirectory";
+import "./projects.css";
 
 export const metadata: Metadata = {
   title: "Projects — NeuroTech@UCSB",
   description:
-    "Explore NeuroTech@UCSB's six student teams across custom EEG and optical hardware, brain-computer interfaces, machine learning, and faculty-proposed biofeedback research.",
+    "Six student-led NeuroTech@UCSB teams working across custom EEG hardware, brain-computer interfaces, optical fNIRS sensing, machine learning, and faculty research.",
 };
 
 export default function ProjectsPage() {
-  const content = getProjectsCatalog();
-  return <ProjectsOverview content={content} />;
+  const catalog = getProjectsCatalog();
+
+  return (
+    <>
+      <section className="projects-workspace-section">
+        <div className="wide">
+          <ProjectsDirectory projects={catalog.projects} />
+        </div>
+      </section>
+
+      <JoinBand />
+    </>
+  );
 }

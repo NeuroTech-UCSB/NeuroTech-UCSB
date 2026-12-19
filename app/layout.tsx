@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Outfit } from "next/font/google";
+import { Inter, JetBrains_Mono, Manrope } from "next/font/google";
 import "./globals.css";
 import { MotionProvider } from "./components/layout/MotionProvider";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
-import { SiteWaveBackdrop } from "./components/layout/SiteWaveBackdrop";
+import { PageTransitionShell } from "./components/layout/PageTransitionShell";
 
 /**
  * Fonts for NeuroTech@UCSB:
- * - Outfit:         Clean geometric display font for headlines & wordmark
- * - Inter:          Readable body font for paragraphs
- * - JetBrains Mono: Crisp technical font for navbar, labels, and buttons
+ * - Manrope:        Crisp geometric display font for headlines, brand & headings
+ * - Inter:          Clean body font for paragraphs, nav & buttons
+ * - JetBrains Mono: Selective technical font for eyebrows, row numbers & captions
  */
-const outfit = Outfit({
+const manrope = Manrope({
   subsets: ["latin"],
-  variable: "--font-outfit",
+  variable: "--font-manrope",
   display: "swap",
 });
 
@@ -45,17 +45,16 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${outfit.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${manrope.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body>
         <MotionProvider>
           <a href="#main-content" className="skip-to-content">
             Skip to main content
           </a>
-          <SiteWaveBackdrop />
           <Navbar />
-          <main id="main-content" className="site-main">
-            {children}
+          <main id="main-content">
+            <PageTransitionShell>{children}</PageTransitionShell>
           </main>
           <Footer />
         </MotionProvider>

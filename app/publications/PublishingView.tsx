@@ -11,20 +11,22 @@ export function PublishingView({ content }: PublishingViewProps) {
   const instagram = settings.socials.find(
     (social) => social.id === "instagram" && social.href
   );
+  const linkedin = settings.socials.find(
+    (social) => social.id === "linkedin" && social.href
+  );
 
   return (
     <div key={content.slug} className="publishing-content-swap">
-      {/* Airy, centered Coming Soon hero over the ambient flowing waves */}
+      {/* Airy, cinematic centered Coming Soon hero (zero glowing AI dot pills) */}
       <header className="publishing-hero-centered">
-        <p className="publishing-eyebrow">{content.eyebrow}</p>
+        <p className="eyebrow">{content.eyebrow}</p>
         <h1 className="publishing-heading">
           {isPodcast ? "Podcast" : "Articles"}
         </h1>
 
-        <span className="coming-soon-pill publishing-soon-pill">
-          <span className="coming-soon-dot" aria-hidden="true" />
-          Coming Soon
-        </span>
+        <p className="status-line-centered publishing-soon-status">
+          In Production · Coming Soon
+        </p>
 
         <p className="publishing-intro">{content.intro}</p>
         <p className="publishing-subnote">{content.availabilityNote}</p>
@@ -35,16 +37,27 @@ export function PublishingView({ content }: PublishingViewProps) {
               href={instagram.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="publishing-text-link"
+              className="pill-btn-outline"
             >
               <span>Follow {instagram.handle}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          )}
+          {linkedin?.href && (
+            <a
+              href={linkedin.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pill-btn-outline"
+            >
+              <span>LinkedIn</span>
               <span aria-hidden="true">↗</span>
             </a>
           )}
           {settings.contactEmail && (
             <a
               href={`mailto:${settings.contactEmail}`}
-              className="publishing-text-link"
+              className="text-arrow-link publishing-email-link"
             >
               <span>{settings.contactEmail}</span>
             </a>
@@ -52,18 +65,24 @@ export function PublishingView({ content }: PublishingViewProps) {
         </div>
       </header>
 
-      {/* Quiet, borderless preview of planned topics (no horizontal rule clashing with waves) */}
+      {/* Borderless preview of planned topics — no hard rule clashing with waves */}
       <section
         aria-labelledby="publishing-topics-heading"
         className="publishing-topics-section"
       >
-        <p id="publishing-topics-heading" className="publishing-topics-heading">
+        <p
+          id="publishing-topics-heading"
+          className="eyebrow publishing-topics-heading"
+        >
           {content.focusAreasHeading}
         </p>
 
         <ul className="publishing-topics-grid">
-          {content.focusAreas.map((area) => (
+          {content.focusAreas.map((area, index) => (
             <li key={area.title} className="publishing-topic-item">
+              <span className="publishing-topic-index">
+                {String(index + 1).padStart(2, "0")}
+              </span>
               <h2 className="publishing-topic-title">{area.title}</h2>
               <p className="publishing-topic-detail">{area.detail}</p>
             </li>
