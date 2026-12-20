@@ -14,14 +14,18 @@ interface JoinBandProps {
   primaryLabel?: string;
   primaryArrow?: string;
   hideInstagram?: boolean;
+  /** "overtake" = centerpiece accelerating sticky curved dark dome sweeping over light band (Homepage); "band" = standard closing band */
+  mode?: "overtake" | "band";
 }
 
 /**
- * Rising Curved Dark Dome Closing Band (inspired by the beloved old Join section).
+ * Closing Join Band.
  *
- * Enters cleanly AFTER the preceding section finishes (never covering text above
- * early): the curved dark cosmic dome sweeps smoothly up while the Join heading,
- * description, and CTA rise and fade in RIGHT INSIDE the curved dome.
+ * - `mode="overtake"` (Homepage): Exact accelerating sticky curved dark dome
+ *   centerpiece takeover—waits cleanly below the white section, sweeps rapidly
+ *   upward (~3x scroll speed) over the light sheet, and rises/fades "Join the club"
+ *   into dead center inside the shooting curved dome.
+ * - `mode="band"` (Interior pages): Standard rising dark dome closing band.
  */
 export function JoinBand({
   id = "join",
@@ -32,25 +36,84 @@ export function JoinBand({
   primaryLabel,
   primaryArrow = "→",
   hideInstagram = false,
+  mode = "band",
 }: JoinBandProps) {
   const settings = getSiteSettings();
   const { application } = settings;
   const { reducedMotion } = useMotionPreference();
 
+  // Standard band refs
   const outerRef = useRef<HTMLElement>(null);
   const surfaceRef = useRef<HTMLDivElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
 
+  // Centerpiece sticky overtake refs
+  const trackRef = useRef<HTMLDivElement>(null);
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const overtakeContentRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
+    const mql = window.matchMedia("(min-width: 768px)");
+    let rafId = 0;
+
+    if (mode === "overtake") {
+      const track = trackRef.current;
+      const sheet = sheetRef.current;
+      const content = overtakeContentRef.current;
+      if (!track || !sheet || !content) return;
+
+      const update = () => {
+        rafId = 0;
+        if (reducedMotion || !mql.matches) {
+          sheet.style.setProperty("--dark-wipe", "1");
+          content.style.setProperty("--join-rise", "1");
+          content.dataset.ready = "true";
+          return;
+        }
+
+        const rect = track.getBoundingClientRect();
+        const vh = window.innerHeight || 800;
+        const travel = Math.max(1, track.offsetHeight - vh);
+
+        // Waits cleanly below light content, then sweeps dark curved dome rapidly up
+        const delay = travel * 0.22;
+        const rawWipe = (-rect.top - delay) / (travel * 0.62);
+        const tWipe = Math.max(0, Math.min(1, rawWipe));
+        const darkWipe = tWipe * tWipe * (3 - 2 * tWipe);
+
+        // Centered "Join the club" copy rises & fades right into dead center inside the dome
+        const rawRise = (-rect.top - travel * 0.42) / (travel * 0.58);
+        const tRise = Math.max(0, Math.min(1, rawRise));
+        const joinRise = 1 - Math.pow(1 - tRise, 3);
+
+        sheet.style.setProperty("--dark-wipe", darkWipe.toFixed(4));
+        content.style.setProperty("--join-rise", joinRise.toFixed(4));
+        content.dataset.ready = joinRise > 0.35 ? "true" : "false";
+      };
+
+      const onScroll = () => {
+        if (!rafId) rafId = requestAnimationFrame(update);
+      };
+
+      update();
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
+      mql.addEventListener("change", onScroll);
+
+      return () => {
+        if (rafId) cancelAnimationFrame(rafId);
+        window.removeEventListener("scroll", onScroll);
+        window.removeEventListener("resize", onScroll);
+        mql.removeEventListener("change", onScroll);
+      };
+    }
+
     const outer = outerRef.current;
     const surface = surfaceRef.current;
     const inner = innerRef.current;
     const glow = glowRef.current;
     if (!outer || !surface || !inner || !glow) return;
-
-    const mql = window.matchMedia("(min-width: 768px)");
-    let rafId = 0;
 
     const update = () => {
       rafId = 0;
@@ -105,7 +168,7 @@ export function JoinBand({
       window.removeEventListener("resize", onScroll);
       mql.removeEventListener("change", onScroll);
     };
-  }, [reducedMotion]);
+  }, [mode, reducedMotion]);
 
   const instagram = settings.socials.find(
     (social) => social.id === "instagram" && social.href
@@ -121,6 +184,75 @@ export function JoinBand({
     primaryLabel ??
     (isOpen ? application.openButtonLabel : application.fallbackButtonLabel);
 
+  const innerContent = (
+    <>
+      <p className="eyebrow">{eyebrow}</p>
+      <h2 className="join-band-heading">{heading ?? application.headline}</h2>
+      <p className="join-band-body">{body ?? application.body}</p>
+
+      <div className="join-band-actions">
+        {resolvedHref.startsWith("#") ? (
+          <a href={resolvedHref} className="fill-swipe-cta is-outlined">
+            <span className="fill-swipe-label">
+              <span>{resolvedLabel}</span>
+              <span className="arrow-glyph" aria-hidden="true">
+                {primaryArrow}
+              </span>
+            </span>
+          </a>
+        ) : (
+          <Link href={resolvedHref} className="fill-swipe-cta is-outlined">
+            <span className="fill-swipe-label">
+              <span>{resolvedLabel}</span>
+              <span className="arrow-glyph" aria-hidden="true">
+                {primaryArrow}
+              </span>
+            </span>
+          </Link>
+        )}
+
+        {!hideInstagram && instagram?.href && (
+          <a
+            href={instagram.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="sweep-link"
+          >
+            <span>Follow {instagram.handle}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        )}
+      </div>
+    </>
+  );
+
+  if (mode === "overtake") {
+    return (
+      <div ref={trackRef} className="join-overtake-track">
+        <span id={id} className="join-overtake-anchor" aria-hidden="true" />
+
+        <div className="join-overtake-sticky">
+          <div
+            ref={sheetRef}
+            data-nav-theme="dark"
+            className="join-overtake-sheet"
+          >
+            <div className="join-band-glow" aria-hidden="true" />
+          </div>
+
+          <section
+            aria-label={heading ?? application.headline}
+            className="join-overtake-stage"
+          >
+            <div ref={overtakeContentRef} className="join-overtake-inner">
+              {innerContent}
+            </div>
+          </section>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <section id={id} ref={outerRef} className="join-band-outer">
       <div ref={surfaceRef} data-nav-theme="dark" className="join-band-surface">
@@ -128,48 +260,7 @@ export function JoinBand({
 
         <div className="wrap join-band-wrap">
           <div ref={innerRef} className="join-band-inner">
-            <p className="eyebrow">{eyebrow}</p>
-            <h2 className="join-band-heading">
-              {heading ?? application.headline}
-            </h2>
-            <p className="join-band-body">{body ?? application.body}</p>
-
-            <div className="join-band-actions">
-              {resolvedHref.startsWith("#") ? (
-                <a href={resolvedHref} className="fill-swipe-cta is-outlined">
-                  <span className="fill-swipe-label">
-                    <span>{resolvedLabel}</span>
-                    <span className="arrow-glyph" aria-hidden="true">
-                      {primaryArrow}
-                    </span>
-                  </span>
-                </a>
-              ) : (
-                <Link
-                  href={resolvedHref}
-                  className="fill-swipe-cta is-outlined"
-                >
-                  <span className="fill-swipe-label">
-                    <span>{resolvedLabel}</span>
-                    <span className="arrow-glyph" aria-hidden="true">
-                      {primaryArrow}
-                    </span>
-                  </span>
-                </Link>
-              )}
-
-              {!hideInstagram && instagram?.href && (
-                <a
-                  href={instagram.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="sweep-link"
-                >
-                  <span>Follow {instagram.handle}</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              )}
-            </div>
+            {innerContent}
           </div>
         </div>
       </div>

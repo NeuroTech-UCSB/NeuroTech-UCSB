@@ -17,7 +17,7 @@ export const homepageContent: HomepageContent = {
     tagline:
       "Student-built neural hardware, brain-computer interfaces, and research at UC Santa Barbara.",
     cyclingLines: [
-      "UC Santa Barbara's student neurotech community.",
+      "UC Santa Barbara's biggest student neurotech organzation.",
       "Open to every major — no experience needed.",
     ],
     primaryCtaLabel: "Explore Projects",

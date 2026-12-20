@@ -131,8 +131,12 @@ export default function HomePage() {
       </CurvedSection>
 
       {/* Act 4: Unified Curved Dark Return — Interactive UCSB Major Explorer */}
-      <CurvedSection id="disciplines" tone="dark">
-        <div className="wrap block">
+      <CurvedSection
+        id="disciplines"
+        tone="dark"
+        className="disciplines-dark-stage"
+      >
+        <div className="wrap block pre-join-clearance">
           <div className="section-head">
             <p className="eyebrow">All Majors Welcome</p>
             <h2>Open to every UCSB major</h2>
@@ -146,8 +150,8 @@ export default function HomePage() {
         </div>
       </CurvedSection>
 
-      {/* Act 5: Rising Curved Dark Dome with Join the Club fading in inside */}
-      <JoinBand />
+      {/* Act 5: Centerpiece Accelerating Sticky Pitch-Black Curved Dome Overtake */}
+      <JoinBand mode="overtake" />
     </>
   );
 }
