@@ -123,8 +123,10 @@ export interface HomepageContent {
   hero: {
     brandPrimary: string;
     brandSecondary: string;
+    /** Compact mono subtitle tucked cleanly under the hero wordmark */
+    subLabel: string;
     tagline: string;
-    /** Short cycling lines shown at bottom-left of hero (Sanity-ready) */
+    /** Short cycling lines shown at bottom-left/center of hero (Sanity-ready) */
     cyclingLines: string[];
     primaryCtaLabel: string;
     primaryCtaHref: string;

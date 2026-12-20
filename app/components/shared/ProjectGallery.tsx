@@ -4,7 +4,11 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useMotionPreference } from "@/app/components/layout/MotionProvider";
 import { ProjectDiagram } from "@/app/components/projects/ProjectDiagram";
-import type { ProjectCategory, ProjectEntry } from "@/content/types";
+import type {
+  ProjectCategory,
+  ProjectEntry,
+  ProjectWaveStyle,
+} from "@/content/types";
 
 type FilterValue = "all" | ProjectCategory;
 
@@ -15,15 +19,22 @@ const FILTERS: { value: FilterValue; label: string }[] = [
   { value: "research", label: "Clinical & Research" },
 ];
 
+const LAB_STAMP: Record<ProjectWaveStyle, string> = {
+  ssvep: "SSVEP",
+  analog: "EEG PCB",
+  flight: "BCI FLIGHT",
+  optical: "fNIRS",
+  clinical: "CNN EEG",
+  biofeedback: "UCSB STUDY",
+};
+
 interface ProjectGalleryProps {
   projects: ProjectEntry[];
   showFilters?: boolean;
 }
 
 /**
- * Scroll Animation #3: Project Cards Focus Sweep.
- * Cards glide in smoothly row-by-row when first scrolled into view,
- * and hovering one card gently dims non-hovered siblings via pure CSS.
+ * Project Showcase Grid with lab-notebook corner stamps & sibling-dim hover sweep.
  */
 export function ProjectGallery({
   projects,
@@ -108,6 +119,9 @@ export function ProjectGallery({
                 waveStyle={project.waveStyle}
                 label={project.title}
               />
+              <span className={`project-lab-stamp is-${project.accentTone}`}>
+                {LAB_STAMP[project.waveStyle]}
+              </span>
             </div>
 
             <p className="project-card-tag">{project.shortTag}</p>

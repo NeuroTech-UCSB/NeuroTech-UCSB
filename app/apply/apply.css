@@ -17,10 +17,9 @@
 }
 
 .apply-hero-title {
-  font-size: clamp(46px, 6.4vw, 92px);
-  font-weight: 800;
-  letter-spacing: -0.05em;
-  line-height: 1.02;
+  font-size: clamp(50px, 6.8vw, 102px);
+  letter-spacing: -0.025em;
+  line-height: 1;
   color: var(--color-text);
   margin: 14px 0 22px;
 }
@@ -92,43 +91,134 @@
   font-weight: 700;
 }
 
-/* Connected multi-column Recruitment Tracks strip on .paper */
-.apply-tracks-grid {
+/* Open Project-inspired Spline-Connected Process & Track Rail on .paper */
+.apply-spline-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) 110px minmax(0, 1.08fr);
+  gap: 0;
+  align-items: stretch;
+}
+
+.apply-steps-col {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 14px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 36px;
+}
+
+.apply-step-item {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(26px, 3.2vw, 40px) clamp(24px, 3vw, 40px);
+  grid-template-columns: 44px 1fr;
+  gap: 16px;
+  align-items: start;
 }
 
-.apply-track-card {
-  padding-top: 22px;
-  border-top: 2px solid var(--color-paper-ink);
-}
-
-.apply-track-index {
-  display: block;
-  margin-bottom: 10px;
+.apply-step-marker {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-family: var(--font-tech);
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  color: var(--color-paper-ink);
+  border: 1.5px solid var(--color-paper-ink);
+  background: var(--color-white);
+}
+
+.apply-step-marker.is-circle {
+  border-radius: 50%;
+  border-color: var(--color-paper-accent);
   color: var(--color-paper-accent);
 }
 
-.apply-track-title {
-  font-size: clamp(20px, 1.7vw, 24px);
-  font-weight: 750;
-  letter-spacing: -0.025em;
-  color: var(--color-paper-ink);
-  margin: 0 0 10px;
+.apply-step-marker.is-square {
+  border-radius: 6px;
+  background: var(--color-yellow);
+  border-color: var(--color-paper-ink);
 }
 
-.apply-track-summary {
+.apply-step-marker.is-diamond {
+  border-radius: 6px;
+  transform: rotate(45deg);
+  border-color: var(--color-cyan-dark);
+  color: var(--color-cyan-dark);
+}
+
+.apply-step-marker.is-diamond .apply-step-num {
+  transform: rotate(-45deg);
+}
+
+.apply-step-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-paper-ink);
+  margin: 0 0 6px;
+}
+
+.apply-step-detail {
   margin: 0;
   font-size: 15px;
-  line-height: 1.68;
+  line-height: 1.66;
+  color: var(--color-paper-muted);
+}
+
+.apply-spline-connectors {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.apply-rail-tracks {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 22px;
+  border-left: 1.5px solid rgba(4, 20, 45, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.apply-rail-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 12px;
+  align-items: baseline;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--color-paper-rule);
+}
+
+.apply-rail-track:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.apply-rail-node {
+  font-family: var(--font-tech);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--color-paper-accent);
+}
+
+.apply-rail-title {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-paper-ink);
+  margin: 0 0 5px;
+}
+
+.apply-rail-summary {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.62;
   color: var(--color-paper-muted);
 }
 
@@ -236,16 +326,17 @@
     gap: 36px;
   }
 
-  .apply-tracks-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .apply-spline-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .apply-spline-connectors {
+    display: none;
   }
 }
 
 @media (max-width: 600px) {
-  .apply-tracks-grid {
-    grid-template-columns: 1fr;
-  }
-
   .apply-form-panel-bar {
     padding: 20px;
   }

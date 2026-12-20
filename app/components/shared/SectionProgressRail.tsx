@@ -46,15 +46,27 @@ export function SectionProgressRail({ sections }: SectionProgressRailProps) {
 
       setActiveId((prev) => (prev === current ? prev : current));
 
-      // Check if viewport midpoint is currently over a `.paper` light band
+      // Check if viewport midpoint is currently over a `.paper` light band or rising dome
       const midY = window.innerHeight * 0.5;
       let overLight = false;
-      document.querySelectorAll<HTMLElement>(".paper").forEach((band) => {
-        const rect = band.getBoundingClientRect();
-        if (rect.top <= midY && rect.bottom >= midY) {
-          overLight = true;
-        }
-      });
+      document
+        .querySelectorAll<HTMLElement>('.paper, [data-nav-theme="light"]')
+        .forEach((band) => {
+          const rect = band.getBoundingClientRect();
+          if (rect.top <= midY && rect.bottom >= midY) {
+            overLight = true;
+          }
+        });
+      if (overLight) {
+        document
+          .querySelectorAll<HTMLElement>('[data-nav-theme="dark"]')
+          .forEach((overlay) => {
+            const rect = overlay.getBoundingClientRect();
+            if (rect.top <= midY && rect.bottom >= midY) {
+              overLight = false;
+            }
+          });
+      }
       setOnPaper((prev) => (prev === overLight ? prev : overLight));
     };
 

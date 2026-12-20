@@ -7,64 +7,70 @@
  */
 
 :root {
-  /* Primary dark navy canvas & surfaces */
+  /* Primary dark cosmic navy canvas & surfaces */
   --color-navy: #030b1b;
-  --color-bg-deep: #030b1b;
-  --color-bg-navy: #081936;
+  --color-bg-deep: #020712;
+  --color-bg-navy: #071732;
   --color-bg-navy-glow: #14417b;
-  --color-bg-dropdown: #081730;
-  --color-bg-input: #07162d;
+  --color-bg-dropdown: #061329;
+  --color-bg-input: #06142a;
   --color-primary: #164db0;
 
-  /* Crisp cool ice-white light section (.paper) */
-  --color-paper: #f1f6fc;
+  /* Tactile architectural lab-notebook light sheet (.paper) */
+  --color-paper: #f6f8fc;
   --color-paper-ink: #04142d;
-  --color-paper-muted: #43546b;
-  --color-paper-rule: rgba(3, 17, 41, 0.19);
+  --color-paper-muted: #42536b;
+  --color-paper-rule: rgba(4, 20, 45, 0.16);
   --color-paper-accent: #164db0;
 
-  /* Brand accents */
+  /* Signature NeuroTech brand accents */
   --color-yellow: #ffd044;
   --color-gold: #ffd044;
-  --color-gold-hover: #ffdc77;
-  --color-ink-on-yellow: #071022;
+  --color-gold-hover: #ffe07d;
+  --color-ink-on-yellow: #050f22;
   --color-cyan: #4cc9c0;
   --color-cyan-dark: #147c75;
+  --color-cobalt: #6ea8ff;
   --color-focus: #409dfa;
 
   /* Text on dark */
   --color-text: #fafcff;
-  --color-text-soft: #c3cedf;
-  --color-text-hero: #ccd5e5;
-  --color-text-muted: #8ea1bd;
+  --color-text-soft: #c5d1e3;
+  --color-text-hero: #d3ddeb;
+  --color-text-muted: #8b9eba;
 
-  /* Neutrals (black, white & balanced grays) */
+  /* Neutrals */
   --color-pitch-black: #000000;
   --color-white: #ffffff;
-  --color-rule: rgba(255, 255, 255, 0.15);
+  --color-rule: rgba(255, 255, 255, 0.14);
   --color-header-rule: rgba(188, 211, 255, 0.11);
 
+  /* Motion easing curves (inspired by studio craft) */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-fill: cubic-bezier(0.13, 1, 0.26, 1);
+
   /* Layout metrics */
-  --nav-height: 88px;
+  --nav-height: 82px;
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 18px;
   --radius-pill: 999px;
 
   /* Fonts (loaded in app/layout.tsx) */
-  --font-heading: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-serif-display: var(--font-serif), Georgia, "Times New Roman", serif;
+  --font-heading: var(--font-display), system-ui, -apple-system, sans-serif;
   --font-body: var(--font-inter), system-ui, -apple-system, sans-serif;
-  --font-tech: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-tech: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 @media (max-width: 1000px) {
   :root {
-    --nav-height: 76px;
+    --nav-height: 74px;
   }
 }
 
 @media (max-width: 739px) {
   :root {
-    --nav-height: 68px;
+    --nav-height: 66px;
   }
 }

@@ -67,6 +67,7 @@ export default function Footer() {
   if (!showFullFooter) {
     return (
       <footer id="contact" className="site-footer site-footer-compact">
+        <ClubLogo size={260} className="footer-watermark" />
         <div className="wide">
           <div className="footer-compact-top">
             <div className="footer-brand-col">
@@ -160,6 +161,7 @@ export default function Footer() {
 
   return (
     <footer id="contact" className="site-footer">
+      <ClubLogo size={340} className="footer-watermark" />
       <div className="wide">
         <div className="footer-full-grid">
           <div className="footer-brand-col">

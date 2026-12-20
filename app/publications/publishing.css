@@ -105,12 +105,13 @@
 }
 
 .publishing-heading {
-  font-size: clamp(50px, 7.2vw, 108px);
-  font-weight: 800;
-  letter-spacing: -0.055em;
-  line-height: 1.02;
+  font-family: var(--font-serif-display);
+  font-size: clamp(60px, 8.6vw, 128px);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 0.98;
   color: var(--color-text);
-  margin: 14px 0 24px;
+  margin: 14px 0 26px;
 }
 
 .publishing-soon-status {

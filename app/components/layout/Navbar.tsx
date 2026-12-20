@@ -48,12 +48,26 @@ export default function Navbar() {
 
       const navMidY = 44;
       let isLight = false;
-      document.querySelectorAll<HTMLElement>(".paper").forEach((band) => {
-        const rect = band.getBoundingClientRect();
-        if (rect.top <= navMidY && rect.bottom >= navMidY) {
-          isLight = true;
-        }
-      });
+      document
+        .querySelectorAll<HTMLElement>('.paper, [data-nav-theme="light"]')
+        .forEach((band) => {
+          const rect = band.getBoundingClientRect();
+          if (rect.top <= navMidY && rect.bottom >= navMidY) {
+            isLight = true;
+          }
+        });
+
+      if (isLight) {
+        document
+          .querySelectorAll<HTMLElement>('[data-nav-theme="dark"]')
+          .forEach((overlay) => {
+            const rect = overlay.getBoundingClientRect();
+            if (rect.top <= navMidY && rect.bottom >= navMidY) {
+              isLight = false;
+            }
+          });
+      }
+
       setOverLightState((prev) =>
         prev.path === pathname && prev.light === isLight
           ? prev

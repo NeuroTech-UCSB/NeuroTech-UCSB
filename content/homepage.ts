@@ -13,6 +13,7 @@ export const homepageContent: HomepageContent = {
   hero: {
     brandPrimary: "NeuroTech",
     brandSecondary: "@UCSB",
+    subLabel: "a student-led organization",
     tagline:
       "Student-built neural hardware, brain-computer interfaces, and research at UC Santa Barbara.",
     cyclingLines: [

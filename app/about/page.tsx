@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getAboutPageContent } from "@/content/get-content";
 import { SectionProgressRail } from "@/app/components/shared/SectionProgressRail";
+import { CurvedSection } from "@/app/components/shared/CurvedSection";
 import { JoinBand } from "@/app/components/shared/JoinBand";
 import "./about.css";
 
@@ -24,7 +25,7 @@ export default function AboutPage() {
     <>
       <SectionProgressRail sections={ABOUT_PROGRESS_SECTIONS} />
 
-      {/* Centered, intimate editorial hero (distinct from left-aligned pages) */}
+      {/* Centered editorial hero */}
       <section className="about-hero">
         <div className="wrap about-hero-inner">
           <p className="eyebrow">About NeuroTech@UCSB</p>
@@ -33,25 +34,25 @@ export default function AboutPage() {
 
           <nav aria-label="Jump to section" className="about-jump-links">
             <a href="#mission" className="sweep-link">
-              Mission
+              mission
             </a>
             <span className="about-jump-sep" aria-hidden="true">
               /
             </span>
             <a href="#why" className="sweep-link">
-              Why we started
+              why we started
             </a>
             <span className="about-jump-sep" aria-hidden="true">
               /
             </span>
             <a href="#neurotechx" className="sweep-link">
-              NeuroTechX chapter
+              neurotechx
             </a>
           </nav>
         </div>
       </section>
 
-      {/* Centered thesis + 3-column horizontal progression pillars (Build -> Mentor -> Impact) */}
+      {/* Narrow centered origin essay + 3-column progression pillars */}
       <section id="mission" className="block about-mission-section">
         <div className="wrap">
           <div className="about-thesis-wrap">
@@ -61,7 +62,8 @@ export default function AboutPage() {
               Students interested in neuroscience and engineering don&apos;t
               always get the chance to work together. We created a{" "}
               <span className="marker-highlight">shared campus space</span> to
-              learn from each other, work with real biosignals, and build
+              learn from each other, work with{" "}
+              <span className="wave-underline">real biosignals</span>, and build
               neurotechnology projects before graduation.
             </p>
           </div>
@@ -86,9 +88,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Why We Started — sticky left editorial heading + open 2x2 grid on .paper lab sheet */}
-      <section id="why" className="paper paper-reveal block">
-        <div className="wrap">
+      {/* Unified Zero-Seam Curved Lab-Paper Sheet: Why We Started */}
+      <CurvedSection id="why" tone="paper">
+        <div className="wrap block">
           <div className="about-why-split">
             <div className="about-why-sticky">
               <p className="eyebrow">Our story</p>
@@ -109,11 +111,11 @@ export default function AboutPage() {
             </ol>
           </div>
         </div>
-      </section>
+      </CurvedSection>
 
-      {/* NeuroTechX Chapter — asymmetric 2-column split */}
-      <section id="neurotechx" className="block">
-        <div className="wrap">
+      {/* Unified Curved Dark Return: NeuroTechX Chapter */}
+      <CurvedSection id="neurotechx" tone="dark">
+        <div className="wrap block">
           <div className="about-network-split">
             <div className="about-network-lead">
               <p className="eyebrow">Global Network</p>
@@ -125,7 +127,7 @@ export default function AboutPage() {
                   href={about.networkUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="fill-swipe-cta"
+                  className="fill-swipe-cta is-outlined"
                 >
                   <span className="fill-swipe-label">
                     <span>Visit NeuroTechX</span>
@@ -150,9 +152,9 @@ export default function AboutPage() {
             </ol>
           </div>
         </div>
-      </section>
+      </CurvedSection>
 
-      {/* Sponsors & Faculty Band with gentle ambient glow bloom */}
+      {/* Sponsors & Faculty Band */}
       <JoinBand
         id="collaborate"
         eyebrow="Collaborate"

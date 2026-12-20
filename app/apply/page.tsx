@@ -6,6 +6,7 @@ import {
   getSiteSettings,
 } from "@/content/get-content";
 import { DisciplineTracks } from "@/app/components/shared/DisciplineTracks";
+import { CurvedSection } from "@/app/components/shared/CurvedSection";
 import type { ApplicationFormTrack } from "@/content/types";
 import { ApplicationFormsHub } from "./ApplicationFormsHub";
 import "./apply.css";
@@ -15,6 +16,30 @@ export const metadata: Metadata = {
   description:
     "How to join NeuroTech@UCSB across project teams, research, publishing, internships, and leadership.",
 };
+
+const JOIN_STEPS = [
+  {
+    num: "1",
+    shape: "circle",
+    title: "Explore our teams",
+    detail:
+      "Browse our six hardware, BCI, and clinical projects—plus publishing and officer tracks. Any UCSB major is welcome.",
+  },
+  {
+    num: "2",
+    shape: "square",
+    title: "Pick an open track",
+    detail:
+      "When fall recruitment opens, dedicated forms for each open track appear directly on this page.",
+  },
+  {
+    num: "3",
+    shape: "diamond",
+    title: "Learn & build on campus",
+    detail:
+      "Get paired with project leads and teammates from across UCSB to design, code, test, or publish together.",
+  },
+];
 
 export default function ApplyPage() {
   const settings = getSiteSettings();
@@ -26,7 +51,6 @@ export default function ApplyPage() {
     (social) => social.id === "instagram" && social.href
   );
 
-  // Build the active list of open embedded Google Forms from content/site-settings.ts
   const configuredForms = (application.forms ?? []).filter(
     (form): form is ApplicationFormTrack & { formUrl: string } =>
       Boolean(form.open && form.formUrl)
@@ -55,13 +79,13 @@ export default function ApplyPage() {
 
   return (
     <>
-      {/* Asymmetric 60/40 Recruitment Split (distinct from every other route) */}
+      {/* Asymmetric 60/40 Recruitment Split */}
       <section className="apply-hero">
         <div className="wrap">
           <div className="apply-hero-split">
             <div className="apply-hero-left">
               <p className="eyebrow">Join Us</p>
-              <h1 className="apply-hero-title">{application.headline}</h1>
+              <h1 className="apply-hero-title">Join NeuroTech@UCSB</h1>
 
               {!hasOpenForms && (
                 <div className="apply-status-row">
@@ -82,7 +106,7 @@ export default function ApplyPage() {
                     href={instagram.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="fill-swipe-cta"
+                    className="fill-swipe-cta is-outlined"
                   >
                     <span className="fill-swipe-label">
                       <span>Follow {instagram.handle}</span>
@@ -100,7 +124,7 @@ export default function ApplyPage() {
               </div>
             </div>
 
-            {/* Right: Crisp architectural Recruitment Cycle Snapshot */}
+            {/* Right: Recruitment Cycle Snapshot */}
             <aside
               aria-label="Recruitment cycle overview"
               className="apply-cycle-panel"
@@ -135,48 +159,107 @@ export default function ApplyPage() {
         </div>
       </section>
 
-      {/* Live multi-form Google Forms hub (renders automatically once opened in site-settings.ts) */}
+      {/* Live Multi-Form Tabbed Google Forms Hub when open, OR Spline-Connected Flow on unified curved lab paper */}
       {hasOpenForms ? (
         <ApplicationFormsHub forms={openForms} />
       ) : (
         plannedRoles.length > 0 && (
-          <section className="paper paper-reveal block">
-            <div className="wrap">
+          <CurvedSection tone="paper">
+            <div className="wrap block">
               <div className="section-head">
-                <p className="eyebrow">Recruitment Tracks</p>
+                <p className="eyebrow">How Recruitment Works</p>
                 <h2>Ways to get involved next cycle</h2>
                 <p>
                   When applications reopen
                   {application.returnTiming
                     ? ` ${application.returnTiming.toLowerCase()}`
                     : ""}
-                  , dedicated forms for each open role will appear directly on
-                  this page.
+                  , dedicated Google Forms for each open role appear right here.
                 </p>
               </div>
 
-              <ol className="apply-tracks-grid">
-                {plannedRoles.map((role, index) => (
-                  <li key={role.id} className="apply-track-card">
-                    <span className="apply-track-index">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <h3 className="apply-track-title">{role.label}</h3>
-                    <p className="apply-track-summary">{role.summary}</p>
-                  </li>
-                ))}
-              </ol>
+              <div className="apply-spline-layout">
+                <ol className="apply-steps-col">
+                  {JOIN_STEPS.map((step) => (
+                    <li key={step.num} className="apply-step-item">
+                      <span
+                        className={`apply-step-marker is-${step.shape}`}
+                        aria-hidden="true"
+                      >
+                        <span className="apply-step-num">{step.num}</span>
+                      </span>
+                      <div>
+                        <h3 className="apply-step-title">{step.title}</h3>
+                        <p className="apply-step-detail">{step.detail}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+
+                <svg
+                  className="apply-spline-connectors"
+                  viewBox="0 0 140 460"
+                  preserveAspectRatio="none"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M 4 64 C 72 64, 68 48, 136 48"
+                    stroke="#164db0"
+                    strokeWidth="1.5"
+                    strokeOpacity="0.45"
+                  />
+                  <path
+                    d="M 4 64 C 72 64, 68 136, 136 136"
+                    stroke="#164db0"
+                    strokeWidth="1.5"
+                    strokeOpacity="0.35"
+                  />
+                  <path
+                    d="M 4 230 C 72 230, 68 230, 136 230"
+                    stroke="#c99300"
+                    strokeWidth="1.8"
+                    strokeOpacity="0.65"
+                  />
+                  <path
+                    d="M 4 230 C 72 230, 68 320, 136 320"
+                    stroke="#c99300"
+                    strokeWidth="1.5"
+                    strokeOpacity="0.4"
+                  />
+                  <path
+                    d="M 4 388 C 72 388, 68 412, 136 412"
+                    stroke="#147c75"
+                    strokeWidth="1.7"
+                    strokeOpacity="0.6"
+                  />
+                </svg>
+
+                <ol className="apply-rail-tracks">
+                  {plannedRoles.map((role, index) => (
+                    <li key={role.id} className="apply-rail-track">
+                      <span className="apply-rail-node">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <div>
+                        <h3 className="apply-rail-title">{role.label}</h3>
+                        <p className="apply-rail-summary">{role.summary}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
             </div>
-          </section>
+          </CurvedSection>
         )
       )}
 
-      {/* Interactive Discipline & UCSB Major Explorer */}
-      <section className="block">
-        <div className="wrap">
+      {/* Unified Curved Dark Return: Interactive UCSB Major Explorer */}
+      <CurvedSection tone="dark">
+        <div className="wrap block">
           <div className="section-head">
             <p className="eyebrow">All Majors Welcome</p>
-            <h2>{homepage.disciplines.heading}</h2>
+            <h2>Open to every UCSB major</h2>
             <p>{homepage.disciplines.body}</p>
           </div>
 
@@ -185,7 +268,7 @@ export default function ApplyPage() {
             projects={projectsCatalog.projects}
           />
         </div>
-      </section>
+      </CurvedSection>
     </>
   );
 }

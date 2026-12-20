@@ -4,6 +4,7 @@ import {
   getVisibleConferences,
 } from "@/content/get-content";
 import { SectionProgressRail } from "@/app/components/shared/SectionProgressRail";
+import { CurvedSection } from "@/app/components/shared/CurvedSection";
 import { JoinBand } from "@/app/components/shared/JoinBand";
 import "./explore.css";
 
@@ -27,13 +28,13 @@ export default function ExplorePage() {
     <>
       <SectionProgressRail sections={EXPLORE_PROGRESS_SECTIONS} />
 
-      {/* Compact editorial header with inline moving-underline index */}
+      {/* Compact editorial header with clickable 01 / 02 / 03 index */}
       <section className="explore-head">
         <div className="wrap">
           <div className="explore-head-row">
             <div>
               <p className="eyebrow">Explore</p>
-              <h1 className="explore-head-title">{explore.heading}</h1>
+              <h1 className="explore-head-title">Explore NeuroTech</h1>
               <p className="page-lead">{explore.intro}</p>
             </div>
 
@@ -52,7 +53,7 @@ export default function ExplorePage() {
         </div>
       </section>
 
-      {/* Planned Workshops — Open 2x2 editorial grid (distinct from numbered single rows) */}
+      {/* Planned Workshops — Open 2x2 editorial grid */}
       <section id="workshops" className="block explore-workshops-section">
         <div className="wrap">
           <div className="section-head">
@@ -75,9 +76,9 @@ export default function ExplorePage() {
         </div>
       </section>
 
-      {/* Events & Conferences — 2-column vertical-rule editorial split on .paper lab sheet */}
-      <section id="events" className="paper paper-reveal block">
-        <div className="wrap">
+      {/* Unified Zero-Seam Curved Lab-Paper Sheet: Events & Conferences */}
+      <CurvedSection id="events" tone="paper">
+        <div className="wrap block">
           <div className="section-head">
             <p className="eyebrow">Community</p>
             <h2>{explore.eventsHeading}</h2>
@@ -86,29 +87,38 @@ export default function ExplorePage() {
 
           <div className="explore-events-split">
             <div className="explore-event-col">
-              {conferences.map((conf) => (
-                <div key={conf.id}>
-                  <p className="explore-event-kicker">Statewide Conference</p>
-                  <h3 className="explore-event-title">
-                    {conf.isExternal ? (
-                      <a
-                        href={conf.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="sweep-link explore-event-link"
-                      >
-                        <span>{conf.label}</span>
-                        <span aria-hidden="true">↗</span>
-                      </a>
-                    ) : (
-                      <span>{conf.label}</span>
+              {conferences.map((conf) =>
+                conf.isExternal ? (
+                  <a
+                    key={conf.id}
+                    href={conf.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="explore-event-card-link"
+                  >
+                    <p className="explore-event-kicker">Statewide Conference</p>
+                    <h3 className="explore-event-title">
+                      <span className="explore-event-title-text">
+                        {conf.label}
+                      </span>
+                      <span className="explore-event-arrow" aria-hidden="true">
+                        ↗
+                      </span>
+                    </h3>
+                    {conf.note && (
+                      <p className="explore-event-desc">{conf.note}</p>
                     )}
-                  </h3>
-                  {conf.note && (
-                    <p className="explore-event-desc">{conf.note}</p>
-                  )}
-                </div>
-              ))}
+                  </a>
+                ) : (
+                  <div key={conf.id}>
+                    <p className="explore-event-kicker">Statewide Conference</p>
+                    <h3 className="explore-event-title">{conf.label}</h3>
+                    {conf.note && (
+                      <p className="explore-event-desc">{conf.note}</p>
+                    )}
+                  </div>
+                )
+              )}
             </div>
 
             <div className="explore-event-col is-right">
@@ -120,11 +130,11 @@ export default function ExplorePage() {
             </div>
           </div>
         </div>
-      </section>
+      </CurvedSection>
 
-      {/* Open Project-inspired Sticky-Margin FAQ Layout (all items start closed) */}
-      <section id="faq" className="block">
-        <div className="wrap">
+      {/* Unified Curved Dark Return: Sticky-Margin FAQ Layout (all start closed) */}
+      <CurvedSection id="faq" tone="dark">
+        <div className="wrap block">
           <div className="explore-faq-split">
             <div className="explore-faq-sticky">
               <p className="eyebrow">Questions</p>
@@ -147,7 +157,7 @@ export default function ExplorePage() {
             </div>
           </div>
         </div>
-      </section>
+      </CurvedSection>
 
       <JoinBand />
     </>

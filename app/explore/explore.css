@@ -104,21 +104,37 @@
   color: var(--color-paper-accent);
 }
 
-.explore-event-title {
-  font-size: clamp(24px, 2.3vw, 34px);
-  font-weight: 750;
-  letter-spacing: -0.03em;
-  line-height: 1.18;
-  color: var(--color-paper-ink);
-  margin: 0 0 14px;
-}
-
-.explore-event-link {
+.explore-event-card-link {
+  display: block;
+  text-decoration: none;
   color: inherit;
 }
 
-.explore-event-link:hover {
+.explore-event-card-link:hover .explore-event-title {
   color: var(--color-paper-accent);
+}
+
+.explore-event-card-link:hover .explore-event-arrow {
+  transform: translate(3px, -3px);
+}
+
+.explore-event-title {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: clamp(24px, 2.3vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  color: var(--color-paper-ink);
+  margin: 0 0 14px;
+  transition: color 0.18s ease;
+}
+
+.explore-event-arrow {
+  display: inline-block;
+  font-size: 0.8em;
+  transition: transform 0.2s ease;
 }
 
 .explore-event-desc {

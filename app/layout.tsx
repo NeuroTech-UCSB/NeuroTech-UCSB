@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Manrope } from "next/font/google";
+import {
+  IBM_Plex_Mono,
+  Instrument_Serif,
+  Inter,
+  Space_Grotesk,
+} from "next/font/google";
 import "./globals.css";
 import { MotionProvider } from "./components/layout/MotionProvider";
 import Navbar from "./components/layout/Navbar";
@@ -7,26 +12,37 @@ import Footer from "./components/layout/Footer";
 import { PageTransitionShell } from "./components/layout/PageTransitionShell";
 
 /**
- * Fonts for NeuroTech@UCSB:
- * - Manrope:        Crisp geometric display font for headlines, brand & headings
- * - Inter:          Clean body font for paragraphs, nav & buttons
- * - JetBrains Mono: Selective technical font for eyebrows, row numbers & captions
+ * High-contrast editorial + technical typography for NeuroTech@UCSB:
+ * - Instrument Serif: Clean upright editorial display headings
+ * - Space Grotesk:    Bold geometric wordmark & clean structural subheadings
+ * - IBM Plex Mono:    Crisp technical monospace for nav, tags, controls & notes
+ * - Inter:            Effortless readability for longer body paragraphs
  */
-const manrope = Manrope({
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
-  variable: "--font-manrope",
+  weight: ["400"],
+  style: ["normal"],
+  variable: "--font-serif",
+  display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
   display: "swap",
 });
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
@@ -44,8 +60,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-scroll-behavior="smooth"
-      className={`${manrope.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${instrumentSerif.variable} ${spaceGrotesk.variable} ${ibmPlexMono.variable} ${inter.variable}`}
     >
       <body>
         <MotionProvider>

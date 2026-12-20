@@ -22,12 +22,11 @@ interface ProjectsDirectoryProps {
 }
 
 /**
- * Zero-hero 50/50 Master-Detail Projects Workspace (inspired by Open Project's
- * `/projects/` workspace, built natively for NeuroTech@UCSB).
+ * Zero-hero 50/50 Interactive Master-Detail Projects Workspace.
  *
- * Desktop: Left scrollable directory + Right sticky live schematic preview that
- * shifts accent tint cleanly to each project's tone (gold / cyan / cobalt).
- * Mobile: Clean vertical cards below the filter strip.
+ * - Hovering or focusing any project row immediately previews its live schematic
+ *   and tints the right pane to that project's accent tone (gold / cyan / cobalt).
+ * - Clicking ANY project row navigates directly to `/projects/[slug]`!
  */
 export function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
   const [filter, setFilter] = useState<FilterValue>("all");
@@ -56,11 +55,11 @@ export function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
 
   return (
     <div className="projects-workspace-shell">
-      {/* Compact utility bar (no giant hero pushing projects below the fold) */}
+      {/* Compact utility bar */}
       <div className="projects-workspace-head">
         <div>
           <p className="eyebrow">Student Teams</p>
-          <h1 className="projects-workspace-title">Projects</h1>
+          <h1 className="projects-workspace-title">Our Projects</h1>
         </div>
 
         <div className="projects-workspace-controls">
@@ -93,28 +92,25 @@ export function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
 
       {/* Desktop 50/50 Master-Detail Split */}
       <div className="projects-master-detail">
-        {/* Left: Interactive directory list */}
-        <div
+        {/* Left: Direct-click project rows (hover previews, click opens page!) */}
+        <ul
           className="projects-directory-list"
-          role="list"
           aria-label="NeuroTech@UCSB projects"
         >
           {visibleProjects.map((project, index) => {
             const isSelected = project.slug === activeProject.slug;
             return (
-              <div
+              <li
                 key={project.slug}
-                role="listitem"
-                onMouseEnter={() => setActiveSlug(project.slug)}
                 className={`directory-row is-tone-${project.accentTone} ${
                   isSelected ? "is-active" : ""
                 }`}
               >
-                <button
-                  type="button"
-                  onClick={() => setActiveSlug(project.slug)}
-                  aria-pressed={isSelected}
-                  className="directory-row-btn"
+                <Link
+                  href={`/projects/${project.slug}`}
+                  onMouseEnter={() => setActiveSlug(project.slug)}
+                  onFocus={() => setActiveSlug(project.slug)}
+                  className="directory-row-link"
                 >
                   <span className="directory-row-index">
                     {String(index + 1).padStart(2, "0")}
@@ -131,34 +127,31 @@ export function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
                   <span className="directory-row-caret" aria-hidden="true">
                     →
                   </span>
-                </button>
-
-                {/* Mobile direct link underneath each item */}
-                <Link
-                  href={`/projects/${project.slug}`}
-                  className="directory-mobile-link sweep-link"
-                >
-                  <span>Read technical breakdown</span>
-                  <span aria-hidden="true">→</span>
                 </Link>
-              </div>
+              </li>
             );
           })}
-        </div>
+        </ul>
 
-        {/* Right: Sticky live preview pane tinted to active project's accent tone */}
+        {/* Right: Sticky live preview pane tinted to hovered project's accent */}
         <aside
           key={activeProject.slug}
-          aria-label={`${activeProject.title} preview`}
+          aria-label={`${activeProject.title} live preview`}
           className={`projects-preview-pane is-tone-${activeProject.accentTone}`}
         >
           <div className="projects-preview-card">
-            <div className="diagram-box projects-preview-diagram">
-              <ProjectDiagram
-                waveStyle={activeProject.waveStyle}
-                label={activeProject.title}
-              />
-            </div>
+            <Link
+              href={`/projects/${activeProject.slug}`}
+              className="projects-preview-diagram-link"
+              aria-label={`Open ${activeProject.title} project page`}
+            >
+              <div className="diagram-box projects-preview-diagram">
+                <ProjectDiagram
+                  waveStyle={activeProject.waveStyle}
+                  label={activeProject.title}
+                />
+              </div>
+            </Link>
 
             <div className="projects-preview-meta-bar">
               <span className="projects-preview-tag">
@@ -185,10 +178,10 @@ export function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
             <div className="projects-preview-actions">
               <Link
                 href={`/projects/${activeProject.slug}`}
-                className="fill-swipe-cta"
+                className="fill-swipe-cta is-outlined"
               >
                 <span className="fill-swipe-label">
-                  <span>Read technical breakdown</span>
+                  <span>Open project page</span>
                   <span className="arrow-glyph" aria-hidden="true">
                     →
                   </span>
