@@ -1,13 +1,14 @@
 /*
  * ============================================================================
- * THEME.CSS — CHANGE COLORS & FONTS IN ONE PLACE
+ * THEME.CSS — CHANGE COLORS & FONTS FOR THE ENTIRE SITE IN ONE PLACE
  * ============================================================================
  *
- * Edit any hex color below to update the entire NeuroTech@UCSB website at once.
+ * CSS variables (`--color-...`) act like shared shortcuts used across every
+ * stylesheet. Change any color code below and save to update the whole site.
  */
 
 :root {
-  /* Primary dark cosmic navy canvas & surfaces */
+  /* Dark navy backgrounds & panels */
   --color-navy: #030b1b;
   --color-bg-deep: #020712;
   --color-bg-navy: #071732;
@@ -16,14 +17,14 @@
   --color-bg-input: #06142a;
   --color-primary: #164db0;
 
-  /* Tactile architectural lab-notebook light sheet (.paper) */
-  --color-paper: #f6f8fc;
-  --color-paper-ink: #04142d;
-  --color-paper-muted: #42536b;
-  --color-paper-rule: rgba(4, 20, 45, 0.16);
-  --color-paper-accent: #164db0;
+  /* Clean off-white light section surface & dark navy text */
+  --color-light-surface: #f6f8fc;
+  --color-light-ink: #04142d;
+  --color-light-muted: #42536b;
+  --color-light-rule: rgba(4, 20, 45, 0.16);
+  --color-light-accent: #164db0;
 
-  /* Signature NeuroTech brand accents */
+  /* NeuroTech@UCSB brand accents (gold, cyan, cobalt blue) */
   --color-yellow: #ffd044;
   --color-gold: #ffd044;
   --color-gold-hover: #ffe07d;
@@ -33,30 +34,29 @@
   --color-cobalt: #6ea8ff;
   --color-focus: #409dfa;
 
-  /* Text on dark */
+  /* Text colors on dark backgrounds */
   --color-text: #fafcff;
   --color-text-soft: #c5d1e3;
-  --color-text-hero: #d3ddeb;
   --color-text-muted: #8b9eba;
 
-  /* Neutrals */
+  /* Neutrals & hairline dividers */
   --color-pitch-black: #000000;
   --color-white: #ffffff;
   --color-rule: rgba(255, 255, 255, 0.14);
   --color-header-rule: rgba(188, 211, 255, 0.11);
 
-  /* Motion easing curves (inspired by studio craft) */
+  /* Animation easing curves */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-fill: cubic-bezier(0.13, 1, 0.26, 1);
 
-  /* Layout metrics */
+  /* Shared top navbar height & corner roundness */
   --nav-height: 82px;
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 18px;
   --radius-pill: 999px;
 
-  /* Fonts (loaded in app/layout.tsx) */
+  /* Font families (loaded once in `app/layout.tsx`) */
   --font-serif-display: var(--font-serif), Georgia, "Times New Roman", serif;
   --font-heading: var(--font-display), system-ui, -apple-system, sans-serif;
   --font-body: var(--font-inter), system-ui, -apple-system, sans-serif;

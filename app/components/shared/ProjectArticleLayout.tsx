@@ -1,4 +1,5 @@
 "use client";
+// Runs in the browser to highlight which reading section you are currently viewing.
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -8,25 +9,30 @@ import {
 } from "@/app/components/projects/ProjectDiagram";
 import type { ProjectEntry } from "@/content/types";
 
-type DetailStage = "overview" | "how" | "skills";
+type ReadingSection = "overview" | "how" | "skills";
 
-const STAGES: { id: DetailStage; num: string; label: string }[] = [
+const READING_STEPS: { id: ReadingSection; num: string; label: string }[] = [
   { id: "overview", num: "01", label: "Overview" },
   { id: "how", num: "02", label: "How it works" },
   { id: "skills", num: "03", label: "Skills" },
 ];
 
-interface ProjectDetailTrackerProps {
+interface ProjectArticleLayoutProps {
   project: ProjectEntry;
 }
 
 /**
- * Scroll Animation #5: Project Detail Sticky Diagram Accent.
- * Tracks which narrative block (`Overview`, `How it works`, `Skills`) is in view
- * and subtly shifts the sticky left diagram's accent border & stage readout.
+ * ============================================================================
+ * PROJECT ARTICLE LAYOUT — Sticky Visual Sidebar + Technical Writeup
+ * ============================================================================
+ *
+ * Used on every individual project page (`/projects/<slug>`).
+ * As you scroll through Overview -> How it works -> Skills on the right,
+ * the sticky diagram frame on the left updates its active reading step.
  */
-export function ProjectDetailTracker({ project }: ProjectDetailTrackerProps) {
-  const [stage, setStage] = useState<DetailStage>("overview");
+export function ProjectArticleLayout({ project }: ProjectArticleLayoutProps) {
+  const [currentSection, setCurrentSection] =
+    useState<ReadingSection>("overview");
   const overviewRef = useRef<HTMLDivElement>(null);
   const howRef = useRef<HTMLDivElement>(null);
   const skillsRef = useRef<HTMLDivElement>(null);
@@ -34,12 +40,15 @@ export function ProjectDetailTracker({ project }: ProjectDetailTrackerProps) {
   useEffect(() => {
     let rafId = 0;
 
-    const updateStage = () => {
+    const updateReadingSection = () => {
       rafId = 0;
       const triggerY = Math.min(window.innerHeight * 0.44, 340);
-      let next: DetailStage = "overview";
+      let next: ReadingSection = "overview";
 
-      if (howRef.current && howRef.current.getBoundingClientRect().top <= triggerY) {
+      if (
+        howRef.current &&
+        howRef.current.getBoundingClientRect().top <= triggerY
+      ) {
         next = "how";
       }
       if (
@@ -48,14 +57,14 @@ export function ProjectDetailTracker({ project }: ProjectDetailTrackerProps) {
       ) {
         next = "skills";
       }
-      setStage((prev) => (prev === next ? prev : next));
+      setCurrentSection((prev) => (prev === next ? prev : next));
     };
 
     const onScroll = () => {
-      if (!rafId) rafId = requestAnimationFrame(updateStage);
+      if (!rafId) rafId = requestAnimationFrame(updateReadingSection);
     };
 
-    updateStage();
+    updateReadingSection();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
@@ -66,32 +75,33 @@ export function ProjectDetailTracker({ project }: ProjectDetailTrackerProps) {
   }, []);
 
   return (
-    <div className="project-feature-grid" data-stage={stage}>
-      {/* Sticky left column: diagram + live reading stage indicator + metadata */}
+    <div className="project-feature-grid" data-stage={currentSection}>
+      {/* Sticky left sidebar: diagram, 3-step reading indicator, and verified facts */}
       <aside className="project-visual-col">
         <figure className="project-figure">
-          <div className={`diagram-box project-diagram-stage is-${stage}`}>
+          <div
+            className={`diagram-box project-diagram-stage is-${currentSection}`}
+          >
             <ProjectDiagram
-              waveStyle={project.waveStyle}
+              waveStyle={project.diagramType}
               label={project.title}
             />
           </div>
           <figcaption className="project-diagram-caption">
-            {PROJECT_DIAGRAM_CAPTIONS[project.waveStyle]}
+            {PROJECT_DIAGRAM_CAPTIONS[project.diagramType]}
           </figcaption>
         </figure>
 
-        {/* Subtle 3-step reading indicator synced to scroll */}
         <ol className="project-stage-strip" aria-label="Reading progress">
-          {STAGES.map((item) => (
+          {READING_STEPS.map((step) => (
             <li
-              key={item.id}
+              key={step.id}
               className={`project-stage-step ${
-                stage === item.id ? "is-active" : ""
+                currentSection === step.id ? "is-active" : ""
               }`}
             >
-              <span className="project-stage-num">{item.num}</span>
-              <span>{item.label}</span>
+              <span className="project-stage-num">{step.num}</span>
+              <span>{step.label}</span>
             </li>
           ))}
         </ol>

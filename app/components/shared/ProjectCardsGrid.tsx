@@ -1,25 +1,27 @@
 "use client";
+// Runs in the browser for the category filter buttons and scroll entrance animation.
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { useMotionPreference } from "@/app/components/layout/MotionProvider";
+import { useAnimationSettings } from "@/app/components/layout/AnimationSettings";
 import { ProjectDiagram } from "@/app/components/projects/ProjectDiagram";
 import type {
   ProjectCategory,
+  ProjectDiagramType,
   ProjectEntry,
-  ProjectWaveStyle,
 } from "@/content/types";
 
-type FilterValue = "all" | ProjectCategory;
+type CategoryFilter = "all" | ProjectCategory;
 
-const FILTERS: { value: FilterValue; label: string }[] = [
+const CATEGORY_FILTERS: { value: CategoryFilter; label: string }[] = [
   { value: "all", label: "All projects" },
   { value: "bci", label: "BCI & Control" },
   { value: "hardware", label: "Hardware & Sensing" },
   { value: "research", label: "Clinical & Research" },
 ];
 
-const LAB_STAMP: Record<ProjectWaveStyle, string> = {
+// Small corner badge displayed inside each project's schematic box
+const CHANNEL_TAG: Record<ProjectDiagramType, string> = {
   ssvep: "SSVEP",
   analog: "EEG PCB",
   flight: "BCI FLIGHT",
@@ -28,23 +30,29 @@ const LAB_STAMP: Record<ProjectWaveStyle, string> = {
   biofeedback: "UCSB STUDY",
 };
 
-interface ProjectGalleryProps {
+interface ProjectCardsGridProps {
   projects: ProjectEntry[];
   showFilters?: boolean;
 }
 
 /**
- * Project Showcase Grid with lab-notebook corner stamps & sibling-dim hover sweep.
+ * ============================================================================
+ * PROJECT CARDS GRID — Filterable 3-Column Grid of Student Projects
+ * ============================================================================
+ *
+ * - Project titles, hooks, and skills come from `content/projects.ts`.
+ * - Card hover dimming (`opacity: 0.8`) and layout live in `app/globals.css`.
  */
-export function ProjectGallery({
+export function ProjectCardsGrid({
   projects,
   showFilters = true,
-}: ProjectGalleryProps) {
-  const [activeFilter, setActiveFilter] = useState<FilterValue>("all");
-  const [revealed, setRevealed] = useState(false);
+}: ProjectCardsGridProps) {
+  const [activeFilter, setActiveFilter] = useState<CategoryFilter>("all");
+  const [hasRevealed, setHasRevealed] = useState(false);
   const gridRef = useRef<HTMLDivElement>(null);
-  const { reducedMotion } = useMotionPreference();
+  const { reducedMotion } = useAnimationSettings();
 
+  // Gently reveal cards in sequence once the grid scrolls into view
   useEffect(() => {
     const el = gridRef.current;
     if (!el || reducedMotion) return;
@@ -52,7 +60,7 @@ export function ProjectGallery({
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
-          setRevealed(true);
+          setHasRevealed(true);
           observer.disconnect();
         }
       },
@@ -67,7 +75,7 @@ export function ProjectGallery({
       ? projects
       : projects.filter((project) => project.category === activeFilter);
 
-  const isVisible = reducedMotion || revealed;
+  const isVisible = reducedMotion || hasRevealed;
 
   return (
     <div>
@@ -77,7 +85,7 @@ export function ProjectGallery({
           role="group"
           aria-label="Filter projects by focus area"
         >
-          {FILTERS.map((filter) => {
+          {CATEGORY_FILTERS.map((filter) => {
             const count =
               filter.value === "all"
                 ? projects.length
@@ -116,11 +124,11 @@ export function ProjectGallery({
           >
             <div className="diagram-box">
               <ProjectDiagram
-                waveStyle={project.waveStyle}
+                waveStyle={project.diagramType}
                 label={project.title}
               />
-              <span className={`project-lab-stamp is-${project.accentTone}`}>
-                {LAB_STAMP[project.waveStyle]}
+              <span className={`project-channel-tag is-${project.accentColor}`}>
+                {CHANNEL_TAG[project.diagramType]}
               </span>
             </div>
 

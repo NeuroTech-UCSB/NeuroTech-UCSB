@@ -1,11 +1,20 @@
+/**
+ * ============================================================================
+ * EXPLORE PAGE (`/explore`) — Planned Workshops, Events, Conferences & FAQ
+ * ============================================================================
+ *
+ * To edit workshops, campus outreach copy, or FAQs, open `content/explore.ts`.
+ * To add future conference links (like CNTC '27), open `content/navigation.ts`.
+ */
+
 import type { Metadata } from "next";
 import {
   getExplorePageContent,
   getVisibleConferences,
 } from "@/content/get-content";
-import { SectionProgressRail } from "@/app/components/shared/SectionProgressRail";
-import { CurvedSection } from "@/app/components/shared/CurvedSection";
-import { JoinBand } from "@/app/components/shared/JoinBand";
+import { SideScrollMenu } from "@/app/components/shared/SideScrollMenu";
+import { CurvedDividerSection } from "@/app/components/shared/CurvedDividerSection";
+import { JoinClubBanner } from "@/app/components/shared/JoinClubBanner";
 import "./explore.css";
 
 export const metadata: Metadata = {
@@ -14,7 +23,7 @@ export const metadata: Metadata = {
     "Planned workshops, California NeuroTech Conference (CNTC), campus outreach, and frequently asked questions about NeuroTech@UCSB.",
 };
 
-const EXPLORE_PROGRESS_SECTIONS = [
+const EXPLORE_SIDE_SECTIONS = [
   { id: "workshops", label: "Workshops" },
   { id: "events", label: "Events" },
   { id: "faq", label: "FAQ" },
@@ -26,26 +35,26 @@ export default function ExplorePage() {
 
   return (
     <>
-      <SectionProgressRail sections={EXPLORE_PROGRESS_SECTIONS} />
+      <SideScrollMenu sections={EXPLORE_SIDE_SECTIONS} />
 
-      {/* Compact editorial header with clickable 01 / 02 / 03 index */}
-      <section className="explore-head">
-        <div className="wrap">
-          <div className="explore-head-row">
+      {/* Page header with 01 / 02 / 03 quick jump links */}
+      <section className="explore-header">
+        <div className="page-container">
+          <div className="explore-header-row">
             <div>
-              <p className="eyebrow">Explore</p>
-              <h1 className="explore-head-title">Explore NeuroTech</h1>
-              <p className="page-lead">{explore.intro}</p>
+              <p className="section-label">Explore</p>
+              <h1 className="explore-header-title">Explore NeuroTech</h1>
+              <p className="page-intro-text">{explore.intro}</p>
             </div>
 
             <nav aria-label="Jump to section" className="explore-index-nav">
-              <a href="#workshops" className="sweep-link">
+              <a href="#workshops" className="underline-hover-link">
                 01 Planned Workshops
               </a>
-              <a href="#events" className="sweep-link">
+              <a href="#events" className="underline-hover-link">
                 02 Events &amp; Conferences
               </a>
-              <a href="#faq" className="sweep-link">
+              <a href="#faq" className="underline-hover-link">
                 03 FAQ
               </a>
             </nav>
@@ -53,11 +62,14 @@ export default function ExplorePage() {
         </div>
       </section>
 
-      {/* Planned Workshops — Open 2x2 editorial grid */}
-      <section id="workshops" className="block explore-workshops-section">
-        <div className="wrap">
+      {/* Planned Workshops — 2x2 grid */}
+      <section
+        id="workshops"
+        className="section-spacing explore-workshops-section"
+      >
+        <div className="page-container">
           <div className="section-head">
-            <p className="eyebrow">Planned Workshops</p>
+            <p className="section-label">Planned Workshops</p>
             <h2>{explore.workshopsHeading}</h2>
             <p>{explore.workshopsIntro}</p>
           </div>
@@ -76,11 +88,11 @@ export default function ExplorePage() {
         </div>
       </section>
 
-      {/* Unified Zero-Seam Curved Lab-Paper Sheet: Events & Conferences */}
-      <CurvedSection id="events" tone="paper">
-        <div className="wrap block">
+      {/* Curved Light Section: Events & Conferences */}
+      <CurvedDividerSection id="events" tone="light">
+        <div className="page-container section-spacing">
           <div className="section-head">
-            <p className="eyebrow">Community</p>
+            <p className="section-label">Community</p>
             <h2>{explore.eventsHeading}</h2>
             <p>{explore.eventsIntro}</p>
           </div>
@@ -130,14 +142,14 @@ export default function ExplorePage() {
             </div>
           </div>
         </div>
-      </CurvedSection>
+      </CurvedDividerSection>
 
-      {/* Unified Curved Dark Return: Sticky-Margin FAQ Layout (all start closed) */}
-      <CurvedSection id="faq" tone="dark">
-        <div className="wrap block">
+      {/* Curved Dark Return: Sticky-Margin FAQ Accordion (all start closed) */}
+      <CurvedDividerSection id="faq" tone="dark">
+        <div className="page-container section-spacing">
           <div className="explore-faq-split">
             <div className="explore-faq-sticky">
-              <p className="eyebrow">Questions</p>
+              <p className="section-label">Questions</p>
               <h2 className="explore-faq-heading">FAQ</h2>
               <p className="explore-faq-intro">{explore.faqIntro}</p>
             </div>
@@ -157,9 +169,9 @@ export default function ExplorePage() {
             </div>
           </div>
         </div>
-      </CurvedSection>
+      </CurvedDividerSection>
 
-      <JoinBand />
+      <JoinClubBanner />
     </>
   );
 }

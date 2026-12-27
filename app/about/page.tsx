@@ -1,8 +1,17 @@
+/**
+ * ============================================================================
+ * ABOUT PAGE (`/about`) — Who We Are, Why We Started & NeuroTechX Network
+ * ============================================================================
+ *
+ * To edit text on this page, open `content/about.ts`.
+ * To edit layout or spacing, open `app/about/about.css`.
+ */
+
 import type { Metadata } from "next";
 import { getAboutPageContent } from "@/content/get-content";
-import { SectionProgressRail } from "@/app/components/shared/SectionProgressRail";
-import { CurvedSection } from "@/app/components/shared/CurvedSection";
-import { JoinBand } from "@/app/components/shared/JoinBand";
+import { SideScrollMenu } from "@/app/components/shared/SideScrollMenu";
+import { CurvedDividerSection } from "@/app/components/shared/CurvedDividerSection";
+import { JoinClubBanner } from "@/app/components/shared/JoinClubBanner";
 import "./about.css";
 
 export const metadata: Metadata = {
@@ -11,7 +20,7 @@ export const metadata: Metadata = {
     "Who we are, why we started NeuroTech@UCSB, and how our UC Santa Barbara student chapter connects to the NeuroTechX network.",
 };
 
-const ABOUT_PROGRESS_SECTIONS = [
+const ABOUT_SIDE_SECTIONS = [
   { id: "mission", label: "Mission" },
   { id: "why", label: "Why We Started" },
   { id: "neurotechx", label: "NeuroTechX" },
@@ -23,48 +32,50 @@ export default function AboutPage() {
 
   return (
     <>
-      <SectionProgressRail sections={ABOUT_PROGRESS_SECTIONS} />
+      <SideScrollMenu sections={ABOUT_SIDE_SECTIONS} />
 
-      {/* Centered editorial hero */}
-      <section className="about-hero">
-        <div className="wrap about-hero-inner">
-          <p className="eyebrow">About NeuroTech@UCSB</p>
-          <h1 className="about-hero-title">{about.heading}</h1>
-          <p className="about-hero-lead">{about.lead}</p>
+      {/* Centered page header with quick jump links */}
+      <section className="about-header">
+        <div className="page-container about-header-inner">
+          <p className="section-label">About NeuroTech@UCSB</p>
+          <h1 className="about-header-title">{about.heading}</h1>
+          <p className="about-header-intro">{about.intro}</p>
 
           <nav aria-label="Jump to section" className="about-jump-links">
-            <a href="#mission" className="sweep-link">
-              mission
+            <a href="#mission" className="underline-hover-link">
+              Mission
             </a>
             <span className="about-jump-sep" aria-hidden="true">
               /
             </span>
-            <a href="#why" className="sweep-link">
-              why we started
+            <a href="#why" className="underline-hover-link">
+              Why We Started
             </a>
             <span className="about-jump-sep" aria-hidden="true">
               /
             </span>
-            <a href="#neurotechx" className="sweep-link">
-              neurotechx
+            <a href="#neurotechx" className="underline-hover-link">
+              NeuroTechX
             </a>
           </nav>
         </div>
       </section>
 
-      {/* Narrow centered origin essay + 3-column progression pillars */}
-      <section id="mission" className="block about-mission-section">
-        <div className="wrap">
+      {/* Mission thesis + 3-column Build / Mentor / Impact pillars */}
+      <section id="mission" className="section-spacing about-mission-section">
+        <div className="page-container">
           <div className="about-thesis-wrap">
-            <p className="eyebrow">{about.mottoFull}</p>
+            <p className="section-label">{about.mottoFull}</p>
             <h2 className="about-thesis-heading">{about.missionHeading}</h2>
             <p className="about-thesis-body">
-              Students interested in neuroscience and engineering don&apos;t
-              always get the chance to work together. We created a{" "}
-              <span className="marker-highlight">shared campus space</span> to
-              learn from each other, work with{" "}
-              <span className="wave-underline">real biosignals</span>, and build
-              neurotechnology projects before graduation.
+              Students interested in neuroscience and engineering rarely get to
+              work on the same projects as undergraduates. We started a{" "}
+              <strong className="bold-emphasis">shared campus space</strong> to
+              learn from each other, record{" "}
+              <span className="eeg-underline-group">
+                <span className="eeg-wave-underline">real biosignals</span>,
+              </span>{" "}
+              and build neurotechnology before graduation.
             </p>
           </div>
 
@@ -88,12 +99,12 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Unified Zero-Seam Curved Lab-Paper Sheet: Why We Started */}
-      <CurvedSection id="why" tone="paper">
-        <div className="wrap block">
+      {/* Curved Light Section: Why We Started */}
+      <CurvedDividerSection id="why" tone="light">
+        <div className="page-container section-spacing">
           <div className="about-why-split">
             <div className="about-why-sticky">
-              <p className="eyebrow">Our story</p>
+              <p className="section-label">Our story</p>
               <h2 className="about-why-heading">{about.whyHeading}</h2>
               <p className="about-why-intro">{about.whyIntro}</p>
             </div>
@@ -111,14 +122,14 @@ export default function AboutPage() {
             </ol>
           </div>
         </div>
-      </CurvedSection>
+      </CurvedDividerSection>
 
-      {/* Unified Curved Dark Return: NeuroTechX Chapter */}
-      <CurvedSection id="neurotechx" tone="dark">
-        <div className="wrap block">
+      {/* Curved Dark Return: NeuroTechX Chapter */}
+      <CurvedDividerSection id="neurotechx" tone="dark">
+        <div className="page-container section-spacing">
           <div className="about-network-split">
             <div className="about-network-lead">
-              <p className="eyebrow">Global Network</p>
+              <p className="section-label">Global Network</p>
               <h2 className="about-network-heading">{about.networkHeading}</h2>
               <p className="about-network-body">{about.networkBody}</p>
 
@@ -127,9 +138,9 @@ export default function AboutPage() {
                   href={about.networkUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="fill-swipe-cta is-outlined"
+                  className="slide-fill-button is-outlined"
                 >
-                  <span className="fill-swipe-label">
+                  <span className="slide-fill-label">
                     <span>Visit NeuroTechX</span>
                     <span aria-hidden="true">↗</span>
                   </span>
@@ -152,12 +163,12 @@ export default function AboutPage() {
             </ol>
           </div>
         </div>
-      </CurvedSection>
+      </CurvedDividerSection>
 
-      {/* Sponsors & Faculty Band */}
-      <JoinBand
+      {/* Sponsors & Faculty Closing Banner */}
+      <JoinClubBanner
         id="collaborate"
-        eyebrow="Collaborate"
+        sectionLabel="Collaborate"
         heading={about.partnerHeading}
         body={about.partnerBody}
         primaryHref="#contact"

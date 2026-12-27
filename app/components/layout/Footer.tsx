@@ -1,12 +1,26 @@
 "use client";
+// Runs in the browser because it handles the Contact form, Copy Email button,
+// and Pause/Play Animations toggle.
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { getMainNavigation, getSiteSettings } from "@/content/get-content";
 import { ClubLogo } from "./ClubLogo";
-import { useMotionPreference } from "./MotionProvider";
+import { useAnimationSettings } from "./AnimationSettings";
 import "./footer.css";
+
+/**
+ * ============================================================================
+ * SITE FOOTER — Bottom Links, Socials & Contact Email Form
+ * ============================================================================
+ *
+ * - On the Homepage (`/`) and About page (`/about`), shows the full footer
+ *   with the interactive Contact Us email draft form.
+ * - On interior pages (`/projects`, `/explore`, `/apply`, `/publications`),
+ *   shows a slimmer footer to keep pages clean.
+ * - Email address and social links come from `content/site-settings.ts`.
+ */
 
 const CONTACT_TOPICS = [
   "General Question",
@@ -15,17 +29,13 @@ const CONTACT_TOPICS = [
   "Sponsorship & Events",
 ];
 
-/**
- * Full footer with embedded Contact Us email composer displays on Homepage & About.
- * Interior pages display the cleaner compact footer.
- */
 const FULL_FOOTER_PATHS = ["/", "/about"];
 
 export default function Footer() {
   const pathname = usePathname() ?? "/";
   const navGroups = getMainNavigation();
   const settings = getSiteSettings();
-  const { reducedMotion, toggleMotion } = useMotionPreference();
+  const { reducedMotion, toggleMotion } = useAnimationSettings();
 
   const showFullFooter = FULL_FOOTER_PATHS.some((path) =>
     path === "/"
@@ -33,6 +43,7 @@ export default function Footer() {
       : pathname === path || pathname.startsWith(`${path}/`)
   );
 
+  // Stores what the visitor types into the contact form
   const [name, setName] = useState("");
   const [topic, setTopic] = useState(CONTACT_TOPICS[0]);
   const [message, setMessage] = useState("");
@@ -41,6 +52,7 @@ export default function Footer() {
 
   const clubEmail = settings.contactEmail ?? "neurotech.ucsb@gmail.com";
 
+  // Copies the club email address to the visitor's clipboard
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(clubEmail);
@@ -51,6 +63,7 @@ export default function Footer() {
     }
   };
 
+  // Opens the visitor's default email app with a pre-filled draft
   const handleContactSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const cleanName = name.trim() || "Website Visitor";
@@ -64,11 +77,12 @@ export default function Footer() {
     setLaunchedDraft(true);
   };
 
+  // Compact footer for interior pages
   if (!showFullFooter) {
     return (
       <footer id="contact" className="site-footer site-footer-compact">
         <ClubLogo size={260} className="footer-watermark" />
-        <div className="wide">
+        <div className="wide-container">
           <div className="footer-compact-top">
             <div className="footer-brand-col">
               <Link href="/" className="footer-brand-link">
@@ -159,10 +173,11 @@ export default function Footer() {
     );
   }
 
+  // Full footer with embedded Contact Us form (Homepage & About)
   return (
     <footer id="contact" className="site-footer">
       <ClubLogo size={340} className="footer-watermark" />
-      <div className="wide">
+      <div className="wide-container">
         <div className="footer-full-grid">
           <div className="footer-brand-col">
             <Link href="/" className="footer-brand-link">
@@ -173,10 +188,10 @@ export default function Footer() {
             </Link>
 
             <p className="footer-description">
-              A student-run neurotechnology organization at the{" "}
-              {settings.university}. Undergraduates across engineering,
-              neuroscience, computer science, and writing build neural hardware
-              and run research together on campus.
+              A student-run neurotechnology club at the {settings.university}.
+              Undergraduates across engineering, neuroscience, computer science,
+              and writing build neural hardware and run research together on
+              campus.
             </p>
 
             <div className="footer-email-row">
@@ -232,8 +247,8 @@ export default function Footer() {
             <div className="footer-contact-head">
               <h2 className="footer-contact-heading">Contact us</h2>
               <p className="footer-contact-sub">
-                Draft an email directly to our officers, project leads, or
-                sponsorship team.
+                Send a message to our officers, project leads, or sponsorship
+                team.
               </p>
             </div>
 
@@ -282,7 +297,7 @@ export default function Footer() {
                   required
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Ask about a project team, workshop, faculty study, or sponsoring the club..."
+                  placeholder="Ask about a project team, workshop, faculty study, or sponsoring the club"
                   className="contact-textarea"
                 />
               </div>
@@ -295,13 +310,13 @@ export default function Footer() {
                   </span>
                 </button>
                 <span className="contact-helper-note">
-                  Opens your mail app to {clubEmail}
+                  Opens your email app addressed to {clubEmail}
                 </span>
               </div>
 
               {launchedDraft && (
                 <p className="contact-status-feedback" role="status">
-                  Email draft ready — if your mail app did not open, click Copy
+                  Email draft ready. If your mail app did not open, click Copy
                   next to {clubEmail}.
                 </p>
               )}

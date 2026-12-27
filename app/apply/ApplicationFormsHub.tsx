@@ -1,4 +1,5 @@
 "use client";
+// Runs in the browser so clicking tabs switches between embedded Google Forms.
 
 import { useState } from "react";
 import type { ApplicationFormTrack } from "@/content/types";
@@ -8,8 +9,13 @@ interface ApplicationFormsHubProps {
 }
 
 /**
- * Converts a normal Google Form share link into an embeddable iframe URL.
- * Works with `/viewform`, `/viewform?usp=sf_link`, etc.
+ * ============================================================================
+ * APPLICATION FORMS HUB — Tabbed Embedded Google Forms for `/apply`
+ * ============================================================================
+ *
+ * Automatically turns any normal Google Form share link (`/viewform`) into an
+ * embeddable iframe URL (`?embedded=true`) so students can apply directly on
+ * the page (or open the form in a new tab).
  */
 function toEmbeddableGoogleFormUrl(rawUrl: string): string {
   try {
@@ -37,17 +43,16 @@ export function ApplicationFormsHub({ forms }: ApplicationFormsHubProps) {
       aria-labelledby="application-forms-heading"
       className="apply-forms-section"
     >
-      <div className="wrap">
+      <div className="page-container">
         <div className="apply-forms-head">
-          <p className="eyebrow">Open Applications</p>
+          <p className="section-label">Open Applications</p>
           <h2 id="application-forms-heading">Choose an application track</h2>
           <p>
-            Select the role or team you want to apply for below. You can submit
+            Pick the role or team you want to apply for below. You can submit
             directly on this page or open the form in a new tab.
           </p>
         </div>
 
-        {/* Accessible tablist for switching between open Google Forms */}
         <div
           role="tablist"
           aria-label="Available application forms"

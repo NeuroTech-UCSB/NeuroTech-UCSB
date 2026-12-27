@@ -1,4 +1,6 @@
 "use client";
+// "use client" tells Next.js this file runs in the visitor's browser
+// (needed because it reads browser preferences and reacts to button clicks).
 
 import {
   createContext,
@@ -9,14 +11,26 @@ import {
   type ReactNode,
 } from "react";
 
-interface MotionContextValue {
-  /** True when either the OS requests reduced motion or the user toggled Motion Off */
+/**
+ * ============================================================================
+ * ANIMATION SETTINGS — Shared Play / Pause State for the Whole Website
+ * ============================================================================
+ *
+ * Think of React Context like a shared JavaScript setting that every page
+ * and component can read automatically:
+ * - Respects the visitor's OS "Reduce Motion" accessibility setting.
+ * - Remembers if they clicked "Pause animations" in the footer or banner.
+ * - Mirrors the state onto `<html data-motion="reduced">` so CSS pauses too.
+ */
+
+interface AnimationSettingsValue {
+  /** True when animations should pause (either OS setting or manual toggle) */
   reducedMotion: boolean;
-  /** Toggle between full motion and reduced motion */
+  /** Switches between animations playing and paused */
   toggleMotion: () => void;
 }
 
-const MotionContext = createContext<MotionContextValue>({
+const AnimationSettingsContext = createContext<AnimationSettingsValue>({
   reducedMotion: false,
   toggleMotion: () => {},
 });
@@ -31,6 +45,7 @@ function getReducedMotionSnapshot(): boolean {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
+// During server-side rendering (before browser loads), default to normal motion
 function getServerSnapshot(): boolean {
   return false;
 }
@@ -43,6 +58,7 @@ function subscribeMotion(callback: () => void): () => void {
   window.addEventListener(CHANGE_EVENT, onChange);
   window.addEventListener("storage", onChange);
 
+  // Cleanup: stops listening when the page unloads
   return () => {
     mediaQuery.removeEventListener("change", onChange);
     window.removeEventListener(CHANGE_EVENT, onChange);
@@ -50,14 +66,18 @@ function subscribeMotion(callback: () => void): () => void {
   };
 }
 
-export function MotionProvider({ children }: { children: ReactNode }) {
+export function AnimationSettingsProvider({
+  children,
+}: {
+  children: ReactNode;
+}) {
   const reducedMotion = useSyncExternalStore(
     subscribeMotion,
     getReducedMotionSnapshot,
     getServerSnapshot
   );
 
-  // Mirror state on <html data-motion="..."> so CSS and JS stay synchronized
+  // Copy the state onto <html data-motion="..."> so CSS rules in globals.css stay in sync
   useEffect(() => {
     document.documentElement.dataset.motion = reducedMotion
       ? "reduced"
@@ -71,12 +91,13 @@ export function MotionProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <MotionContext.Provider value={{ reducedMotion, toggleMotion }}>
+    <AnimationSettingsContext.Provider value={{ reducedMotion, toggleMotion }}>
       {children}
-    </MotionContext.Provider>
+    </AnimationSettingsContext.Provider>
   );
 }
 
-export function useMotionPreference() {
-  return useContext(MotionContext);
+/** Helper function any component can call to read `reducedMotion` or toggle it */
+export function useAnimationSettings() {
+  return useContext(AnimationSettingsContext);
 }

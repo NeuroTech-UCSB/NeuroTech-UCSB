@@ -1,19 +1,21 @@
 "use client";
+// Runs in the browser because it draws animated brainwaves on an HTML <canvas>.
 
 import { useEffect, useRef } from "react";
-import { useMotionPreference } from "@/app/components/layout/MotionProvider";
+import { useAnimationSettings } from "@/app/components/layout/AnimationSettings";
 
 /** 0 = Delta, 1 = Theta, 2 = Alpha, 3 = Beta, 4 = Gamma */
-export type WaveBandIndex = 0 | 1 | 2 | 3 | 4;
+export type BrainwaveBandIndex = 0 | 1 | 2 | 3 | 4;
 
-interface NeuralWaveCanvasProps {
-  /** 0 = Delta, 1 = Theta, 2 = Alpha, 3 = Beta, 4 = Gamma */
-  band?: WaveBandIndex;
-  /** "hero" = vivid multi-strand silk waves; "ambient" = quieter slow waves for Publishing */
-  variant?: "hero" | "ambient";
+interface BrainwaveBackgroundProps {
+  /** Selects which EEG brainwave speed/frequency to draw (0 = Delta through 4 = Gamma) */
+  band?: BrainwaveBandIndex;
+  /** "banner" = bright waves on the homepage title screen; "ambient" = quieter waves on Publishing */
+  variant?: "banner" | "ambient";
   className?: string;
 }
 
+// Speed, wave frequency, and wave height for each EEG brainwave band
 const BAND_PROFILES = [
   { freq: 3.4, speed: 0.24, amp: 0.21 }, // Delta (0.5–4 Hz)
   { freq: 5.4, speed: 0.36, amp: 0.19 }, // Theta (4–8 Hz)
@@ -22,7 +24,8 @@ const BAND_PROFILES = [
   { freq: 14.2, speed: 0.96, amp: 0.13 }, // Gamma (30–100 Hz)
 ];
 
-function sampleBandProfile(value: number) {
+// Smoothly blends between two wave speeds when the user clicks a different frequency button
+function blendBandSettings(value: number) {
   const clamped = Math.max(0, Math.min(BAND_PROFILES.length - 1, value));
   const lo = Math.floor(clamped);
   const hi = Math.min(BAND_PROFILES.length - 1, lo + 1);
@@ -37,29 +40,31 @@ function sampleBandProfile(value: number) {
 }
 
 /**
- * Ultra-lightweight 60fps Canvas 2D neural silk waves.
+ * ============================================================================
+ * BRAINWAVE BACKGROUND — Animated Flowing Wave Lines Behind the Title
+ * ============================================================================
  *
- * Performance architecture:
- * - Only 3 batched `ctx.stroke()` calls per frame total (instead of 35+).
- * - Reads `band` via ref and smoothly interpolates between Delta/Theta/Alpha/Beta/Gamma
- *   without ever reallocating buffers or restarting observers.
- * - DPR capped at 1.25; automatically pauses when scrolled offscreen or tab is hidden.
+ * Draws three color-grouped wave ribbons on an HTML `<canvas>` at 60fps.
+ * Automatically pauses when scrolled offscreen, when the browser tab is hidden,
+ * or when the visitor pauses animations.
  */
-export function NeuralWaveCanvas({
+export function BrainwaveBackground({
   band = 2,
-  variant = "hero",
+  variant = "banner",
   className = "",
-}: NeuralWaveCanvasProps) {
+}: BrainwaveBackgroundProps) {
+  // Direct reference to the <canvas> tag (similar to document.querySelector in plain JS)
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const { reducedMotion } = useMotionPreference();
+  const { reducedMotion } = useAnimationSettings();
 
-  const bandRef = useRef<number>(band);
+  // Refs store numbers that update every animation frame without slowing down React
+  const targetBandRef = useRef<number>(band);
   const smoothBandRef = useRef<number>(band);
   const reducedRef = useRef<boolean>(reducedMotion);
   const renderOnceRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
-    bandRef.current = band;
+    targetBandRef.current = band;
     if (reducedRef.current) {
       smoothBandRef.current = band;
       renderOnceRef.current?.();
@@ -88,6 +93,7 @@ export function NeuralWaveCanvas({
     let cyanGrad: CanvasGradient | null = null;
     let goldGrad: CanvasGradient | null = null;
 
+    // Horizontal color gradients that fade smoothly to transparent at the left & right edges
     const rebuildGradients = (w: number) => {
       const makeGrad = (stops: [number, string][]) => {
         const g = ctx.createLinearGradient(0, 0, w, 0);
@@ -158,7 +164,7 @@ export function NeuralWaveCanvas({
       rebuildGradients(width);
     };
 
-    const drawBatchedRibbon = (
+    const drawWaveRibbon = (
       strands: number,
       baseYRatio: number,
       ampPx: number,
@@ -206,18 +212,18 @@ export function NeuralWaveCanvas({
       }
 
       ctx.clearRect(0, 0, width, height);
-      const profile = sampleBandProfile(smoothBandRef.current);
+      const profile = blendBandSettings(smoothBandRef.current);
       const step = width < 640 ? 18 : 14;
       const ampPx = height * profile.amp;
 
       if (variant === "ambient") {
-        drawBatchedRibbon(7, 0.58, height * 0.13, 5.8, 0.2, 42, blueGrad, 1.0, t, step);
-        drawBatchedRibbon(5, 0.63, height * 0.1, 7.1, 1.8, 30, cyanGrad, 0.9, t, step);
-        drawBatchedRibbon(2, 0.6, height * 0.11, 6.4, 0.9, 14, goldGrad, 1.15, t, step);
+        drawWaveRibbon(7, 0.58, height * 0.13, 5.8, 0.2, 42, blueGrad, 1.0, t, step);
+        drawWaveRibbon(5, 0.63, height * 0.1, 7.1, 1.8, 30, cyanGrad, 0.9, t, step);
+        drawWaveRibbon(2, 0.6, height * 0.11, 6.4, 0.9, 14, goldGrad, 1.15, t, step);
       } else {
-        drawBatchedRibbon(11, 0.54, ampPx, profile.freq * 0.92, 0.0, 56, blueGrad, 1.05, t, step);
-        drawBatchedRibbon(9, 0.59, ampPx * 0.88, profile.freq * 1.12, 1.65, 42, cyanGrad, 0.95, t, step);
-        drawBatchedRibbon(3, 0.56, ampPx * 0.94, profile.freq * 1.02, 0.72, 20, goldGrad, 1.25, t, step);
+        drawWaveRibbon(11, 0.54, ampPx, profile.freq * 0.92, 0.0, 56, blueGrad, 1.05, t, step);
+        drawWaveRibbon(9, 0.59, ampPx * 0.88, profile.freq * 1.12, 1.65, 42, cyanGrad, 0.95, t, step);
+        drawWaveRibbon(3, 0.56, ampPx * 0.94, profile.freq * 1.02, 0.72, 20, goldGrad, 1.25, t, step);
       }
     };
 
@@ -234,8 +240,8 @@ export function NeuralWaveCanvas({
       lastTs = now;
 
       smoothBandRef.current +=
-        (bandRef.current - smoothBandRef.current) * Math.min(1, dt * 8.5);
-      const profile = sampleBandProfile(smoothBandRef.current);
+        (targetBandRef.current - smoothBandRef.current) * Math.min(1, dt * 8.5);
+      const profile = blendBandSettings(smoothBandRef.current);
       phaseTime += dt * (variant === "ambient" ? 0.32 : profile.speed * 1.25);
 
       renderFrame(phaseTime);
@@ -296,7 +302,7 @@ export function NeuralWaveCanvas({
   return (
     <canvas
       ref={canvasRef}
-      className={`neural-wave-canvas ${className}`}
+      className={`brainwave-canvas ${className}`}
       aria-hidden="true"
     />
   );

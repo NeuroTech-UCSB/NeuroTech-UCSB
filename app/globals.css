@@ -1,9 +1,11 @@
 /*
  * ============================================================================
- * GLOBALS.CSS — Editorial Serif + Mono Design System, Tactile Surfaces & Motion
+ * GLOBALS.CSS — Shared Layout, Typography, Buttons & Animations for Every Page
  * ============================================================================
  *
- * Colors and font families live in `app/styles/theme.css`.
+ * - Colors and fonts live in `app/styles/theme.css`.
+ * - Page-specific styles live next to each page (`homepage.css`, `about.css`,
+ *   `projects.css`, `explore.css`, `apply.css`, `publishing.css`).
  */
 
 @import "./styles/theme.css";
@@ -34,7 +36,7 @@ body {
   overflow-x: clip;
 }
 
-/* Tactile fixed dark cosmic canvas + fine fractal-noise film grain */
+/* Fixed deep navy background + subtle texture behind the whole site */
 body::before {
   content: "";
   position: fixed;
@@ -70,8 +72,7 @@ main {
   position: relative;
 }
 
-/* Fast, silky route transition — `backwards` ensures NO lingering transform/filter
-   breaks `position: fixed` elements (like SectionProgressRail)! */
+/* Smooth fade-in when switching pages (`backwards` keeps `position: fixed` menus working) */
 @keyframes page-settle {
   from {
     opacity: 0;
@@ -85,7 +86,7 @@ main {
   }
 }
 
-.page-transition-stage {
+.page-fade-container {
   animation: page-settle 0.3s var(--ease-out) backwards;
 }
 
@@ -94,13 +95,6 @@ h2 {
   font-family: var(--font-serif-display);
   font-weight: 400;
   margin: 0;
-}
-
-.serif-accent {
-  font-family: var(--font-serif-display);
-  font-weight: 400;
-  font-size: 1.14em;
-  line-height: 1;
 }
 
 h3,
@@ -125,6 +119,7 @@ textarea {
   font: inherit;
 }
 
+/* Leaves room below the sticky navbar when jumping to a section link like `#why` */
 [id] {
   scroll-margin-top: calc(var(--nav-height) + 28px);
 }
@@ -156,30 +151,32 @@ textarea {
 }
 
 /* ============================================================================
-   CONTAINERS & VERTICAL RHYTHM
+   PAGE WIDTH CONTAINERS & STANDARD SECTION SPACING
    ============================================================================ */
 
-.wrap {
+/* Centered standard content container used on most sections */
+.page-container {
   width: min(85%, 1260px);
   margin: 0 auto;
 }
 
-.wide {
+/* Slightly wider container used for the top banner, projects directory, and footer */
+.wide-container {
   width: min(90%, 1440px);
   margin: 0 auto;
 }
 
-.block,
-.page-head {
+.section-spacing,
+.page-header {
   padding-block: clamp(82px, 9vw, 146px);
 }
 
-.page-head {
+.page-header {
   padding-top: clamp(64px, 7.5vw, 118px);
   padding-bottom: clamp(56px, 6vw, 92px);
 }
 
-.page-head h1 {
+.page-header h1 {
   font-size: clamp(52px, 7.2vw, 112px);
   letter-spacing: -0.025em;
   line-height: 0.98;
@@ -187,7 +184,7 @@ textarea {
   margin: 14px 0 22px;
 }
 
-.page-lead {
+.page-intro-text {
   max-width: 60ch;
   font-size: clamp(16.5px, 1.25vw, 19px);
   line-height: 1.72;
@@ -195,7 +192,8 @@ textarea {
   margin: 0;
 }
 
-.eyebrow {
+/* Small monospace category label above section headings */
+.section-label {
   display: inline-block;
   margin: 0;
   font-family: var(--font-tech);
@@ -234,7 +232,7 @@ textarea {
   gap: 20px;
 }
 
-/* Understated architectural status lines (zero glowing AI dots) */
+/* Clean bordered status lines (used on Join Us & Publishing pages) */
 .status-line {
   display: inline-flex;
   align-items: center;
@@ -265,35 +263,27 @@ textarea {
 }
 
 /* ============================================================================
-   UNIFIED ZERO-SEAM CURVED SECTION OVERTAKES (PAPER & DARK)
+   CURVED LIGHT <-> DARK TRANSITION BANDS
+   ============================================================================
+   Light sections use a pure, airy satin off-white canvas (no grid or dots).
    ============================================================================ */
 
-.curved-section-outer {
+.curved-band-outer {
   position: relative;
   overflow-x: clip;
   z-index: 4;
 }
 
-/* Give the outer wrapper the preceding section's background behind the rounded dome corners */
-.curved-section-outer.is-outer-paper {
+.curved-band-outer.is-outer-light {
   background: transparent;
 }
 
-.curved-section-outer.is-outer-dark {
-  background-color: var(--color-paper);
-  background-image: linear-gradient(
-      to right,
-      rgba(4, 20, 45, 0.055) 1px,
-      transparent 1px
-    ),
-    linear-gradient(to bottom, rgba(4, 20, 45, 0.055) 1px, transparent 1px),
-    linear-gradient(to right, rgba(4, 20, 45, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(4, 20, 45, 0.025) 1px, transparent 1px);
-  background-size: 128px 128px, 128px 128px, 32px 32px, 32px 32px;
+.curved-band-outer.is-outer-dark {
+  background-color: #f3f6fc;
 }
 
-/* Single unified element paints the curved arch AND entire section — zero grid seam! */
-.curved-section-surface {
+/* One continuous element paints both the curved arch and the section body */
+.curved-band-surface {
   position: relative;
   width: 108vw;
   margin-left: -4vw;
@@ -305,23 +295,21 @@ textarea {
   transition: border-radius 0.06s linear;
 }
 
-.curved-section-surface.is-surface-paper {
-  background-color: var(--color-paper);
-  background-image: linear-gradient(
-      to right,
-      rgba(4, 20, 45, 0.055) 1px,
-      transparent 1px
-    ),
-    linear-gradient(to bottom, rgba(4, 20, 45, 0.055) 1px, transparent 1px),
-    linear-gradient(to right, rgba(4, 20, 45, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(4, 20, 45, 0.025) 1px, transparent 1px);
-  background-size: 128px 128px, 128px 128px, 32px 32px, 32px 32px;
+.curved-band-surface.is-surface-light {
+  background-color: var(--color-light-surface);
+  background-image: linear-gradient(180deg, #fafcff 0%, #f3f6fc 100%);
   box-shadow: 0 -22px 54px rgba(2, 8, 22, 0.42);
-  color: var(--color-paper-ink);
+  color: var(--color-light-ink);
   padding-top: clamp(34px, 4vw, 56px);
 }
 
-.curved-section-surface.is-surface-dark {
+/* When the top scrolling marquee bar is present, tighten the top padding so
+   the space above and below the marquee text is visually even */
+.curved-band-surface.is-surface-light:has(.watermark-strip) {
+  padding-top: 4px;
+}
+
+.curved-band-surface.is-surface-dark {
   background-color: var(--color-navy);
   background-image: linear-gradient(
     180deg,
@@ -334,24 +322,25 @@ textarea {
   padding-top: clamp(34px, 4vw, 56px);
 }
 
-.curved-section-inner {
+.curved-band-inner {
   will-change: transform, opacity;
 }
 
-.paper .eyebrow {
-  color: var(--color-paper-accent);
+/* Automatic dark ink colors inside any `.light-surface` section */
+.light-surface .section-label {
+  color: var(--color-light-accent);
 }
 
-.paper .section-head h2 {
-  color: var(--color-paper-ink);
+.light-surface .section-head h2 {
+  color: var(--color-light-ink);
 }
 
-.paper .section-head p {
-  color: var(--color-paper-muted);
+.light-surface .section-head p {
+  color: var(--color-light-muted);
 }
 
 @media (max-width: 767px) {
-  .curved-section-surface {
+  .curved-band-surface {
     width: 112vw;
     margin-left: -6vw;
     padding-left: 6vw;
@@ -359,18 +348,22 @@ textarea {
     border-radius: 50% 50% 0 0 / 42px 42px 0 0 !important;
   }
 
-  .curved-section-inner {
+  .curved-band-surface.is-surface-light:has(.watermark-strip) {
+    padding-top: 14px;
+  }
+
+  .curved-band-inner {
     opacity: 1 !important;
     transform: none !important;
   }
 }
 
 /* ============================================================================
-   SIGNATURE INTERACTIVE MOTIFS: BOXLESS FILL-SWIPE, MOVING WAVE & SWEEP LINKS
+   BUTTONS, HOVER LINKS & BLUE EEG BRAINWAVE UNDERLINE
    ============================================================================ */
 
-/* Open Project-inspired boxless CTA: pure text at rest -> left-to-right solid fill swipe */
-.fill-swipe-cta {
+/* Pill CTA whose solid color sweeps left-to-right on hover */
+.slide-fill-button {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -387,7 +380,7 @@ textarea {
   transition: color 0.3s var(--ease-fill);
 }
 
-.fill-swipe-cta::before {
+.slide-fill-button::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -399,23 +392,23 @@ textarea {
   z-index: 0;
 }
 
-.fill-swipe-cta:hover {
+.slide-fill-button:hover {
   color: var(--color-ink-on-yellow);
 }
 
-.fill-swipe-cta:hover::before {
+.slide-fill-button:hover::before {
   transform: scaleX(1);
 }
 
-.fill-swipe-cta.is-outlined {
+.slide-fill-button.is-outlined {
   border-color: rgba(255, 255, 255, 0.24);
 }
 
-.fill-swipe-cta.is-outlined:hover {
+.slide-fill-button.is-outlined:hover {
   border-color: var(--color-yellow);
 }
 
-.fill-swipe-label {
+.slide-fill-label {
   position: relative;
   z-index: 1;
   display: inline-flex;
@@ -423,25 +416,25 @@ textarea {
   gap: 10px;
 }
 
-.paper .fill-swipe-cta {
-  color: var(--color-paper-ink);
+.light-surface .slide-fill-button {
+  color: var(--color-light-ink);
 }
 
-.paper .fill-swipe-cta.is-outlined {
+.light-surface .slide-fill-button.is-outlined {
   border-color: rgba(4, 20, 45, 0.26);
 }
 
-.paper .fill-swipe-cta::before {
-  background: var(--color-paper-ink);
+.light-surface .slide-fill-button::before {
+  background: var(--color-light-ink);
 }
 
-.paper .fill-swipe-cta:hover {
+.light-surface .slide-fill-button:hover {
   color: var(--color-white);
-  border-color: var(--color-paper-ink);
+  border-color: var(--color-light-ink);
 }
 
-/* Signature moving underline: draws L->R on enter, wipes out cleanly to the right on leave */
-.sweep-link {
+/* Text link whose underline sweeps in on hover and clears cleanly on leave */
+.underline-hover-link {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -454,7 +447,7 @@ textarea {
   transition: color 0.2s ease;
 }
 
-.sweep-link::after {
+.underline-hover-link::after {
   content: "";
   position: absolute;
   left: 0;
@@ -467,64 +460,63 @@ textarea {
   transition: transform 0.32s var(--ease-out);
 }
 
-.sweep-link:hover::after,
-.sweep-link:focus-visible::after {
+.underline-hover-link:hover::after,
+.underline-hover-link:focus-visible::after {
   transform: scaleX(1);
   transform-origin: left center;
 }
 
-.paper .sweep-link::after {
-  background: var(--color-paper-accent);
+.light-surface .underline-hover-link::after {
+  background: var(--color-light-accent);
 }
 
-/* Animated inline gold neural-wave underline (like Open Project's signature editorial underline) */
-.wave-underline {
+/* Keeps trailing punctuation attached to the underlined phrase so commas never wrap alone */
+.eeg-underline-group {
+  white-space: nowrap;
+}
+
+/* Animated blue EEG brainwave spike underline */
+.eeg-wave-underline {
   position: relative;
   display: inline-block;
   overflow-x: clip;
   overflow-y: visible;
-  padding-bottom: 4px;
+  padding-bottom: 6px;
 }
 
-.wave-underline::after {
+.eeg-wave-underline::after {
   content: "";
   position: absolute;
   left: 0;
   bottom: -1px;
-  height: 6px;
-  width: calc(100% + 28px);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='6' viewBox='0 0 28 6'%3E%3Cpath d='M0 3 Q7 0.3 14 3 T28 3' fill='none' stroke='%23ffd044' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
-    0 0 / 28px 6px repeat-x;
-  animation: inline-wave-flow 0.9s linear infinite;
+  height: 8px;
+  width: calc(100% + 36px);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='8' viewBox='0 0 36 8'%3E%3Cpath d='M0 4.5 L9 4.5 L12 1.2 L15 7.1 L18 2.8 L21 4.5 L36 4.5' fill='none' stroke='%236ea8ff' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    0 0 / 36px 8px repeat-x;
+  animation: eeg-trace-scroll 1.25s linear infinite;
 }
 
-.paper .wave-underline::after {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='6' viewBox='0 0 28 6'%3E%3Cpath d='M0 3 Q7 0.3 14 3 T28 3' fill='none' stroke='%23e0a800' stroke-width='2.1' stroke-linecap='round'/%3E%3C/svg%3E");
+.light-surface .eeg-wave-underline::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='8' viewBox='0 0 36 8'%3E%3Cpath d='M0 4.5 L9 4.5 L12 1.2 L15 7.1 L18 2.8 L21 4.5 L36 4.5' fill='none' stroke='%23164db0' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
-@keyframes inline-wave-flow {
+@keyframes eeg-trace-scroll {
   to {
-    transform: translateX(-28px);
+    transform: translateX(-36px);
   }
 }
 
-/* Editorial gold marker highlighter block (clean upright emphasis — no random italics) */
-.marker-highlight {
-  display: inline;
-  padding: 1px 8px 2px;
-  border-radius: 3px;
-  background: rgba(255, 208, 68, 0.22);
-  color: var(--color-yellow);
-  font-weight: 600;
+/* Clean bold emphasis (zero colored highlighter box) */
+.bold-emphasis {
+  font-weight: 700;
+  color: var(--color-white);
 }
 
-.paper .marker-highlight {
-  background: var(--color-yellow);
-  color: var(--color-paper-ink);
-  font-weight: 600;
+.light-surface .bold-emphasis {
+  color: var(--color-light-ink);
 }
 
-/* Standard buttons (for forms & secondary actions) */
+/* Standard pill buttons used in forms and secondary links */
 .pill-btn {
   display: inline-flex;
   align-items: center;
@@ -578,13 +570,13 @@ textarea {
   background-color: rgba(255, 255, 255, 0.06);
 }
 
-.paper .pill-btn-outline {
+.light-surface .pill-btn-outline {
   border-color: rgba(4, 20, 45, 0.28);
-  color: var(--color-paper-ink);
+  color: var(--color-light-ink);
 }
 
-.paper .pill-btn-outline:hover {
-  border-color: var(--color-paper-ink);
+.light-surface .pill-btn-outline:hover {
+  border-color: var(--color-light-ink);
   background-color: rgba(4, 20, 45, 0.06);
 }
 
@@ -644,16 +636,16 @@ textarea {
   transform-origin: left center;
 }
 
-.paper .text-arrow-link {
-  color: var(--color-paper-ink);
+.light-surface .text-arrow-link {
+  color: var(--color-light-ink);
 }
 
-.paper .text-arrow-link::after {
-  background: var(--color-paper-accent);
+.light-surface .text-arrow-link::after {
+  background: var(--color-light-accent);
 }
 
-.paper .text-arrow-link:hover {
-  color: var(--color-paper-accent);
+.light-surface .text-arrow-link:hover {
+  color: var(--color-light-accent);
 }
 
 .arrow-glyph {
@@ -663,30 +655,30 @@ textarea {
 
 .pill-btn:hover .arrow-glyph,
 .pill-btn-outline:hover .arrow-glyph,
-.fill-swipe-cta:hover .arrow-glyph,
+.slide-fill-button:hover .arrow-glyph,
 .text-arrow-link:hover .arrow-glyph {
   transform: translateX(3px);
 }
 
 /* ============================================================================
-   100% SEAMLESS INFINITE WATERMARK STRIP (ZERO BLANK GAPS ON ANY WIDTH)
+   SEAMLESS HORIZONTAL WATERMARK TICKER (ZERO BLANK GAPS ON WIDE SCREENS)
    ============================================================================ */
 
-.paper-watermark-strip {
+.watermark-strip {
   overflow: hidden;
-  border-bottom: 1px solid rgba(4, 20, 45, 0.08);
-  padding: 14px 0;
+  border-bottom: 1px solid rgba(4, 20, 45, 0.11);
+  padding: 20px 0;
   user-select: none;
 }
 
-.paper-watermark-track {
+.watermark-track {
   display: flex;
   width: max-content;
   will-change: transform;
   animation: watermark-drift 48s linear infinite;
 }
 
-.paper-watermark-group {
+.watermark-group {
   display: flex;
   flex-shrink: 0;
   align-items: center;
@@ -694,7 +686,7 @@ textarea {
   padding-right: 48px;
 }
 
-.paper-watermark-item {
+.watermark-item {
   font-family: var(--font-tech);
   font-size: 11.5px;
   font-weight: 500;
@@ -714,23 +706,23 @@ textarea {
 }
 
 /* ============================================================================
-   INTERACTIVE DISCIPLINE & UCSB MAJOR EXPLORER
+   INTERACTIVE UCSB MAJOR EXPLORER (Homepage & Join Us)
    ============================================================================ */
 
-.discipline-explorer {
+.major-explorer {
   display: grid;
   grid-template-columns: minmax(250px, 0.78fr) minmax(0, 1.22fr);
   gap: clamp(32px, 4.6vw, 72px);
   align-items: start;
 }
 
-.discipline-tabs {
+.major-explorer-tabs {
   display: flex;
   flex-direction: column;
   border-top: 1px solid var(--color-rule);
 }
 
-.discipline-tab-btn {
+.major-explorer-tab-btn {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -746,18 +738,18 @@ textarea {
   transition: color 0.18s ease, padding-left 0.2s ease;
 }
 
-.discipline-tab-btn:hover {
+.major-explorer-tab-btn:hover {
   color: var(--color-text);
 }
 
-.discipline-tab-btn.is-active {
+.major-explorer-tab-btn.is-active {
   color: var(--color-text);
   padding-left: 14px;
   border-bottom-color: rgba(255, 208, 68, 0.45);
   box-shadow: inset 2px 0 0 var(--color-yellow);
 }
 
-.discipline-tab-name {
+.major-explorer-tab-name {
   font-family: var(--font-heading);
   font-size: clamp(19px, 1.6vw, 23px);
   font-weight: 700;
@@ -765,7 +757,7 @@ textarea {
   display: block;
 }
 
-.discipline-tab-sub {
+.major-explorer-tab-sub {
   display: block;
   margin-top: 4px;
   font-family: var(--font-tech);
@@ -773,7 +765,7 @@ textarea {
   color: var(--color-text-muted);
 }
 
-.discipline-tab-arrow {
+.major-explorer-tab-arrow {
   font-size: 16px;
   opacity: 0;
   transform: translateX(-4px);
@@ -781,18 +773,18 @@ textarea {
   transition: opacity 0.18s ease, transform 0.18s ease;
 }
 
-.discipline-tab-btn.is-active .discipline-tab-arrow,
-.discipline-tab-btn:hover .discipline-tab-arrow {
+.major-explorer-tab-btn.is-active .major-explorer-tab-arrow,
+.major-explorer-tab-btn:hover .major-explorer-tab-arrow {
   opacity: 1;
   transform: translateX(0);
 }
 
-.discipline-detail-pane {
+.major-explorer-panel {
   padding-top: 4px;
   animation: page-settle 0.22s var(--ease-out) backwards;
 }
 
-.discipline-detail-desc {
+.major-explorer-desc {
   margin: 0 0 28px;
   font-size: clamp(16.5px, 1.25vw, 19px);
   line-height: 1.72;
@@ -800,7 +792,7 @@ textarea {
   max-width: 58ch;
 }
 
-.discipline-group-label {
+.major-explorer-group-label {
   margin: 0 0 12px;
   font-family: var(--font-tech);
   font-size: 11px;
@@ -810,7 +802,7 @@ textarea {
   color: var(--color-text-muted);
 }
 
-.discipline-majors-wrap {
+.major-explorer-tags-group {
   margin-bottom: 28px;
 }
 
@@ -844,20 +836,20 @@ textarea {
   font-weight: 600;
 }
 
-.discipline-skills-line {
+.major-explorer-skills-line {
   margin: 0 0 26px;
   font-size: 15px;
   line-height: 1.65;
   color: var(--color-text-soft);
 }
 
-.track-links {
+.major-explorer-links {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
 }
 
-.track-link-chip {
+.major-explorer-link-chip {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -874,21 +866,17 @@ textarea {
     color 0.18s ease;
 }
 
-.track-link-chip:hover {
+.major-explorer-link-chip:hover {
   border-color: var(--color-yellow);
   color: var(--color-yellow);
   background: rgba(255, 208, 68, 0.08);
 }
 
-/* Rich UCSB navy surface for Homepage Disciplines so the pitch-black Join dome contrasts cleanly */
-.disciplines-dark-stage .curved-section-surface.is-surface-dark {
-  background-color: #071733;
-  background-image: radial-gradient(
-      ellipse 72% 48% at 50% 88%,
-      rgba(26, 76, 152, 0.28) 0%,
-      transparent 72%
-    ),
-    linear-gradient(180deg, #06142c 0%, #081a38 56%, #0b2144 100%);
+/* Uniform deep midnight site navy for Homepage Major Explorer (no washed-out blue gradient);
+   the pitch-black Join dome (`#01040a`) still separates cleanly via its glowing curved horizon rim */
+.major-explorer-dark-stage .curved-band-surface.is-surface-dark {
+  background-color: var(--color-navy);
+  background-image: none;
 }
 
 @media (min-width: 768px) {
@@ -898,7 +886,7 @@ textarea {
 }
 
 /* ============================================================================
-   ACCORDIONS (<details> / <summary>) — FAQs
+   FAQ ACCORDION (<details> / <summary>)
    ============================================================================ */
 
 .accordion-list {
@@ -983,7 +971,7 @@ textarea {
 }
 
 /* ============================================================================
-   PROJECT DIAGRAM FRAME + GALLERY GRID WITH LAB STAMPS & FOCUS SWEEP
+   PROJECT DIAGRAM FRAMES & 3-COLUMN PROJECT CARDS GRID
    ============================================================================ */
 
 .diagram-box {
@@ -1000,7 +988,7 @@ textarea {
   box-shadow: 0 16px 36px rgba(2, 8, 22, 0.24);
 }
 
-.project-lab-stamp {
+.project-channel-tag {
   position: absolute;
   left: 12px;
   bottom: 10px;
@@ -1017,11 +1005,11 @@ textarea {
   pointer-events: none;
 }
 
-.project-lab-stamp.is-cyan {
+.project-channel-tag.is-cyan {
   color: var(--color-cyan);
 }
 
-.project-lab-stamp.is-cobalt {
+.project-channel-tag.is-cobalt {
   color: var(--color-cobalt);
 }
 
@@ -1057,19 +1045,19 @@ textarea {
   color: var(--color-ink-on-yellow);
 }
 
-.paper .project-filter-btn {
+.light-surface .project-filter-btn {
   border-color: rgba(4, 20, 45, 0.2);
-  color: var(--color-paper-muted);
+  color: var(--color-light-muted);
 }
 
-.paper .project-filter-btn:hover {
-  border-color: var(--color-paper-ink);
-  color: var(--color-paper-ink);
+.light-surface .project-filter-btn:hover {
+  border-color: var(--color-light-ink);
+  color: var(--color-light-ink);
 }
 
-.paper .project-filter-btn.is-active {
-  background: var(--color-paper-ink);
-  border-color: var(--color-paper-ink);
+.light-surface .project-filter-btn.is-active {
+  background: var(--color-light-ink);
+  border-color: var(--color-light-ink);
   color: var(--color-white);
 }
 
@@ -1096,6 +1084,7 @@ textarea {
   transform: translate3d(0, 0, 0);
 }
 
+/* Gently dims non-hovered cards to 0.8 when hovering one project */
 @media (hover: hover) {
   .project-grid.is-revealed:has(.project-card:hover) .project-card:not(:hover) {
     opacity: 0.8;
@@ -1121,7 +1110,7 @@ textarea {
   box-shadow: 0 22px 46px rgba(3, 11, 27, 0.42);
 }
 
-.paper .project-card:hover .diagram-box {
+.light-surface .project-card:hover .diagram-box {
   border-color: rgba(22, 77, 176, 0.58);
   box-shadow: 0 22px 44px rgba(4, 20, 45, 0.18);
 }
@@ -1136,8 +1125,8 @@ textarea {
   margin: 0 0 7px;
 }
 
-.paper .project-card-tag {
-  color: var(--color-paper-accent);
+.light-surface .project-card-tag {
+  color: var(--color-light-accent);
 }
 
 .project-card-title {
@@ -1154,8 +1143,8 @@ textarea {
   gap: 10px;
 }
 
-.paper .project-card-title {
-  color: var(--color-paper-ink);
+.light-surface .project-card-title {
+  color: var(--color-light-ink);
 }
 
 .project-card-arrow {
@@ -1171,8 +1160,8 @@ textarea {
   transform: translateX(4px);
 }
 
-.paper .project-card:hover .project-card-arrow {
-  color: var(--color-paper-accent);
+.light-surface .project-card:hover .project-card-arrow {
+  color: var(--color-light-accent);
 }
 
 .project-card-summary {
@@ -1182,15 +1171,15 @@ textarea {
   margin: 0;
 }
 
-.paper .project-card-summary {
-  color: var(--color-paper-muted);
+.light-surface .project-card-summary {
+  color: var(--color-light-muted);
 }
 
 /* ============================================================================
-   DESKTOP SECTION PROGRESS RAIL (FIXED ACROSS ALL DARK & LIGHT SECTIONS)
+   DESKTOP RIGHT-EDGE SIDE SCROLL MENU (Fixed across dark & light sections)
    ============================================================================ */
 
-.section-progress-rail {
+.side-scroll-menu {
   position: fixed;
   top: 50%;
   right: 22px;
@@ -1199,7 +1188,7 @@ textarea {
   pointer-events: auto;
 }
 
-.section-progress-list {
+.side-scroll-menu-list {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -1209,7 +1198,7 @@ textarea {
   gap: 14px;
 }
 
-.section-progress-link {
+.side-scroll-menu-link {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -1218,7 +1207,7 @@ textarea {
   transition: color 0.2s ease;
 }
 
-.section-progress-label {
+.side-scroll-menu-label {
   font-family: var(--font-tech);
   font-size: 10.5px;
   font-weight: 500;
@@ -1230,20 +1219,20 @@ textarea {
   white-space: nowrap;
 }
 
-.section-progress-link:hover .section-progress-label,
-.section-progress-link:focus-visible .section-progress-label {
+.side-scroll-menu-link:hover .side-scroll-menu-label,
+.side-scroll-menu-link:focus-visible .side-scroll-menu-label {
   opacity: 1;
   transform: translateX(0);
 }
 
 @media (min-width: 1580px) {
-  .section-progress-link.is-active .section-progress-label {
+  .side-scroll-menu-link.is-active .side-scroll-menu-label {
     opacity: 1;
     transform: translateX(0);
   }
 }
 
-.section-progress-tick {
+.side-scroll-menu-tick {
   width: 14px;
   height: 2px;
   border-radius: 2px;
@@ -1251,41 +1240,41 @@ textarea {
   transition: width 0.22s ease, background-color 0.22s ease;
 }
 
-.section-progress-link:hover,
-.section-progress-link.is-active {
+.side-scroll-menu-link:hover,
+.side-scroll-menu-link.is-active {
   color: var(--color-yellow);
 }
 
-.section-progress-link.is-active .section-progress-tick {
+.side-scroll-menu-link.is-active .side-scroll-menu-tick {
   width: 26px;
   background: var(--color-yellow);
 }
 
-.section-progress-rail.is-on-paper .section-progress-link {
+.side-scroll-menu.is-on-light .side-scroll-menu-link {
   color: rgba(4, 20, 45, 0.52);
 }
 
-.section-progress-rail.is-on-paper .section-progress-tick {
+.side-scroll-menu.is-on-light .side-scroll-menu-tick {
   background: rgba(4, 20, 45, 0.24);
 }
 
-.section-progress-rail.is-on-paper .section-progress-link:hover,
-.section-progress-rail.is-on-paper .section-progress-link.is-active {
-  color: var(--color-paper-accent);
+.side-scroll-menu.is-on-light .side-scroll-menu-link:hover,
+.side-scroll-menu.is-on-light .side-scroll-menu-link.is-active {
+  color: var(--color-light-accent);
 }
 
-.section-progress-rail.is-on-paper .section-progress-link.is-active .section-progress-tick {
-  background: var(--color-paper-accent);
+.side-scroll-menu.is-on-light .side-scroll-menu-link.is-active .side-scroll-menu-tick {
+  background: var(--color-light-accent);
 }
 
 @media (max-width: 1260px) {
-  .section-progress-rail {
+  .side-scroll-menu {
     display: none;
   }
 }
 
 /* ============================================================================
-   JOIN BAND — RISING CURVED DARK DOME WITH CONTENT REVEALING INSIDE IT
+   JOIN CLUB BANNER — STANDARD BAND & HOMEPAGE CENTERPIECE ECLIPSE TAKEOVER
    ============================================================================ */
 
 .join-band-outer {
@@ -1295,8 +1284,8 @@ textarea {
   background-color: var(--color-navy);
 }
 
-/* Homepage Centerpiece Accelerating Sticky Curved Dark Dome Overtake */
-.join-overtake-track {
+/* Homepage Centerpiece Sticky Pitch-Black Curved Dome Takeover */
+.join-takeover-track {
   position: relative;
   margin-top: -124vh;
   height: 174vh;
@@ -1305,7 +1294,7 @@ textarea {
   z-index: 6;
 }
 
-.join-overtake-anchor {
+.join-takeover-anchor {
   position: absolute;
   left: 0;
   bottom: 0;
@@ -1314,7 +1303,7 @@ textarea {
   pointer-events: none;
 }
 
-.join-overtake-sticky {
+.join-takeover-sticky {
   position: sticky;
   top: 0;
   height: 100vh;
@@ -1322,7 +1311,7 @@ textarea {
   pointer-events: none;
 }
 
-.join-overtake-sheet {
+.join-takeover-sheet {
   position: absolute;
   left: -4vw;
   right: -4vw;
@@ -1346,7 +1335,7 @@ textarea {
   z-index: 1;
 }
 
-.join-overtake-stage {
+.join-takeover-stage {
   position: relative;
   z-index: 2;
   height: 100%;
@@ -1356,7 +1345,7 @@ textarea {
   padding: 0 clamp(20px, 6vw, 48px);
 }
 
-.join-overtake-inner {
+.join-takeover-inner {
   width: 100%;
   max-width: 740px;
   text-align: center;
@@ -1369,10 +1358,11 @@ textarea {
   pointer-events: none;
 }
 
-.join-overtake-inner[data-ready="true"] {
+.join-takeover-inner[data-ready="true"] {
   pointer-events: auto;
 }
 
+/* Standard closing banner used at the bottom of About, Projects, and Explore */
 .join-band-surface {
   position: relative;
   width: 108vw;
@@ -1434,33 +1424,33 @@ textarea {
     transform: none !important;
   }
 
-  .join-overtake-track {
+  .join-takeover-track {
     margin-top: 0;
     height: auto;
     background-color: var(--color-bg-deep);
     pointer-events: auto;
   }
 
-  .join-overtake-anchor {
+  .join-takeover-anchor {
     top: 0;
     height: 1px;
   }
 
-  .join-overtake-sticky {
+  .join-takeover-sticky {
     position: relative;
     height: auto;
     padding: 84px 0 76px;
     pointer-events: auto;
   }
 
-  .join-overtake-sheet {
+  .join-takeover-sheet {
     inset: 0;
     border-radius: 0;
     box-shadow: none;
     transform: none !important;
   }
 
-  .join-overtake-inner {
+  .join-takeover-inner {
     opacity: 1 !important;
     transform: none !important;
     pointer-events: auto;
@@ -1521,7 +1511,7 @@ textarea {
 }
 
 /* ============================================================================
-   RESPONSIVE BREAKPOINTS
+   RESPONSIVE BREAKPOINTS (Tablet & Mobile)
    ============================================================================ */
 
 @media (max-width: 1080px) {
@@ -1531,21 +1521,21 @@ textarea {
 }
 
 @media (max-width: 1000px) {
-  .wrap {
+  .page-container {
     width: min(89%, 1260px);
   }
-  .wide {
+  .wide-container {
     width: min(92%, 1440px);
   }
 }
 
 @media (max-width: 860px) {
-  .discipline-explorer {
+  .major-explorer {
     grid-template-columns: 1fr;
     gap: 28px;
   }
 
-  .discipline-tabs {
+  .major-explorer-tabs {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
@@ -1553,7 +1543,7 @@ textarea {
     border-top: none;
   }
 
-  .discipline-tab-btn {
+  .major-explorer-tab-btn {
     width: auto;
     padding: 9px 14px;
     border: 1px solid rgba(255, 255, 255, 0.16);
@@ -1561,32 +1551,27 @@ textarea {
     box-shadow: none !important;
   }
 
-  .discipline-tab-btn.is-active {
+  .major-explorer-tab-btn.is-active {
     padding-left: 14px;
     background: var(--color-yellow);
     border-color: var(--color-yellow);
     color: var(--color-ink-on-yellow);
   }
 
-  .discipline-tab-name {
+  .major-explorer-tab-name {
     font-size: 13.5px;
   }
 
-  .discipline-tab-sub,
-  .discipline-tab-arrow {
+  .major-explorer-tab-sub,
+  .major-explorer-tab-arrow {
     display: none;
   }
 }
 
 @media (max-width: 739px) {
-  .block,
-  .page-head {
+  .section-spacing,
+  .page-header {
     padding-block: 64px;
-  }
-
-  .paper-reveal {
-    animation: none !important;
-    clip-path: none !important;
   }
 
   .project-grid {
@@ -1596,25 +1581,25 @@ textarea {
 }
 
 /* ============================================================================
-   REDUCED MOTION SUPPORT
+   REDUCED MOTION SUPPORT (OS Setting OR Footer Pause Animations Button)
    ============================================================================ */
 
 @media (prefers-reduced-motion: reduce) {
-  .page-transition-stage,
-  .discipline-detail-pane,
+  .page-fade-container,
+  .major-explorer-panel,
   .schematic-flow-line,
-  .wave-underline::after,
-  .paper-watermark-track {
+  .eeg-wave-underline::after,
+  .watermark-track {
     animation: none !important;
   }
-  .curved-section-surface,
+  .curved-band-surface,
   .join-band-surface {
     border-radius: 50% 50% 0 0 / 42px 42px 0 0 !important;
   }
-  .curved-section-inner,
+  .curved-band-inner,
   .join-band-inner,
   .join-band-glow,
-  .join-overtake-inner,
+  .join-takeover-inner,
   .project-card {
     transition: none !important;
     opacity: 1 !important;
@@ -1625,19 +1610,19 @@ textarea {
   .pre-join-clearance {
     padding-bottom: 84px !important;
   }
-  .join-overtake-track {
+  .join-takeover-track {
     margin-top: 0 !important;
     height: auto !important;
     background-color: var(--color-bg-deep);
     pointer-events: auto;
   }
-  .join-overtake-sticky {
+  .join-takeover-sticky {
     position: relative !important;
     height: auto !important;
     padding: 96px 0 84px !important;
     pointer-events: auto;
   }
-  .join-overtake-sheet {
+  .join-takeover-sheet {
     inset: 0 !important;
     border-radius: 0 !important;
     box-shadow: none !important;
@@ -1645,23 +1630,23 @@ textarea {
   }
 }
 
-html[data-motion="reduced"] .page-transition-stage,
-html[data-motion="reduced"] .discipline-detail-pane,
+html[data-motion="reduced"] .page-fade-container,
+html[data-motion="reduced"] .major-explorer-panel,
 html[data-motion="reduced"] .schematic-flow-line,
-html[data-motion="reduced"] .wave-underline::after,
-html[data-motion="reduced"] .paper-watermark-track {
+html[data-motion="reduced"] .eeg-wave-underline::after,
+html[data-motion="reduced"] .watermark-track {
   animation: none !important;
 }
 
-html[data-motion="reduced"] .curved-section-surface,
+html[data-motion="reduced"] .curved-band-surface,
 html[data-motion="reduced"] .join-band-surface {
   border-radius: 50% 50% 0 0 / 42px 42px 0 0 !important;
 }
 
-html[data-motion="reduced"] .curved-section-inner,
+html[data-motion="reduced"] .curved-band-inner,
 html[data-motion="reduced"] .join-band-inner,
 html[data-motion="reduced"] .join-band-glow,
-html[data-motion="reduced"] .join-overtake-inner,
+html[data-motion="reduced"] .join-takeover-inner,
 html[data-motion="reduced"] .project-card {
   transition: none !important;
   opacity: 1 !important;
@@ -1674,21 +1659,21 @@ html[data-motion="reduced"] .pre-join-clearance {
   padding-bottom: 84px !important;
 }
 
-html[data-motion="reduced"] .join-overtake-track {
+html[data-motion="reduced"] .join-takeover-track {
   margin-top: 0 !important;
   height: auto !important;
   background-color: var(--color-bg-deep);
   pointer-events: auto;
 }
 
-html[data-motion="reduced"] .join-overtake-sticky {
+html[data-motion="reduced"] .join-takeover-sticky {
   position: relative !important;
   height: auto !important;
   padding: 96px 0 84px !important;
   pointer-events: auto;
 }
 
-html[data-motion="reduced"] .join-overtake-sheet {
+html[data-motion="reduced"] .join-takeover-sheet {
   inset: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;

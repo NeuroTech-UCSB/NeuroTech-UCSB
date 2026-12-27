@@ -1,10 +1,12 @@
 /**
  * ============================================================================
- * CONTENT ACCESS LAYER — Single Swap Point for Future Sanity CMS
+ * CONTENT HELPER FUNCTIONS — Single Swap Point for Future Sanity CMS
  * ============================================================================
  *
- * Every page reads its text and links through these helper functions.
- * Later, if the club connects Sanity CMS, only this file needs to change.
+ * Every page asks these functions for its text and links instead of importing
+ * raw files directly. Later, when you connect Sanity CMS, you only update
+ * these functions (keeping the local `content/*.ts` files as built-in backups
+ * if a box in Sanity is left blank or fails to load).
  */
 
 import { aboutPageContent } from "./about";
@@ -23,7 +25,7 @@ import type {
   ConferenceLink,
   ExplorePageContent,
   HomepageContent,
-  NavGroup,
+  NavigationMenuGroup,
   ProjectEntry,
   ProjectsCatalogContent,
   PublishingSectionContent,
@@ -40,7 +42,7 @@ export function getSiteSettings(): SiteSettings {
   return siteSettings;
 }
 
-export function getMainNavigation(): NavGroup[] {
+export function getMainNavigation(): NavigationMenuGroup[] {
   return buildMainNavigation();
 }
 

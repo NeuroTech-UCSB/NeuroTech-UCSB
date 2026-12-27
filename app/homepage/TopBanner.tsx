@@ -1,13 +1,30 @@
 "use client";
+// Runs in the browser for the interactive wave frequency buttons and gentle scroll drift.
 
 import Link from "next/link";
 import { memo, useEffect, useRef, useState } from "react";
-import { useMotionPreference } from "@/app/components/layout/MotionProvider";
+import { useAnimationSettings } from "@/app/components/layout/AnimationSettings";
 import type { HomepageContent } from "@/content/types";
-import { NeuralWaveCanvas, type WaveBandIndex } from "./NeuralWaveCanvas";
-import { HeroTypewriter } from "./HeroTypewriter";
+import {
+  BrainwaveBackground,
+  type BrainwaveBandIndex,
+} from "./BrainwaveBackground";
+import { TypingSubheading } from "./TypingSubheading";
 
-const WAVE_BANDS: { value: WaveBandIndex; label: string; range: string }[] = [
+/**
+ * ============================================================================
+ * TOP BANNER — Main Full-Screen Title Section at the Top of the Homepage
+ * ============================================================================
+ *
+ * - Edit the title, subtitle, button label, and cycling lines in `content/homepage.ts`.
+ * - Edit sizes, colors, and spacing in `app/homepage/homepage.css`.
+ */
+
+const BRAINWAVE_BANDS: {
+  value: BrainwaveBandIndex;
+  label: string;
+  range: string;
+}[] = [
   { value: 0, label: "Delta", range: "0.5–4 Hz" },
   { value: 1, label: "Theta", range: "4–8 Hz" },
   { value: 2, label: "Alpha", range: "8–13 Hz" },
@@ -15,7 +32,7 @@ const WAVE_BANDS: { value: WaveBandIndex; label: string; range: string }[] = [
   { value: 4, label: "Gamma", range: "30–100 Hz" },
 ];
 
-const HERO_STARS = [
+const BACKGROUND_STARS = [
   { x: 7, y: 14, r: 0.9, c: "#ffffff", o: 0.42 },
   { x: 16, y: 28, r: 1.1, c: "#ffd044", o: 0.48 },
   { x: 24, y: 12, r: 0.8, c: "#a9d4ff", o: 0.36 },
@@ -36,15 +53,16 @@ const HERO_STARS = [
   { x: 14, y: 78, r: 0.9, c: "#7ac6ff", o: 0.34 },
 ];
 
-const HeroStars = memo(function HeroStars() {
+// `memo` tells React not to redraw these static background dots when buttons are clicked
+const BackgroundStars = memo(function BackgroundStars() {
   return (
     <svg
-      className="hero-stars"
+      className="top-banner-stars"
       viewBox="0 0 100 100"
       preserveAspectRatio="none"
       aria-hidden="true"
     >
-      {HERO_STARS.map((star, idx) => (
+      {BACKGROUND_STARS.map((star, idx) => (
         <circle
           key={idx}
           cx={star.x}
@@ -59,33 +77,37 @@ const HeroStars = memo(function HeroStars() {
 });
 
 /**
- * Isolated lag-free 5-band EEG wave canvas + discreet bottom-right pill switcher.
- * State lives strictly here so switching Delta -> Gamma never touches Hero DOM.
+ * Interactive 5-band brainwave switcher (Delta -> Gamma) + Pause/Play button.
+ * Separated into its own component so clicking a wave button stays instant.
  */
-function HeroWaveLayer() {
-  const [band, setBand] = useState<WaveBandIndex>(2); // Default: Alpha
-  const { reducedMotion, toggleMotion } = useMotionPreference();
-  const activeBand = WAVE_BANDS[band];
+function WaveControlsLayer() {
+  const [selectedBand, setSelectedBand] = useState<BrainwaveBandIndex>(2); // Starts on Alpha
+  const { reducedMotion, toggleMotion } = useAnimationSettings();
+  const activeBand = BRAINWAVE_BANDS[selectedBand];
 
   return (
     <>
-      <NeuralWaveCanvas band={band} variant="hero" className="hero-waves" />
+      <BrainwaveBackground
+        band={selectedBand}
+        variant="banner"
+        className="top-banner-waves"
+      />
 
-      <div className="hero-wave-dock hero-enter-5">
+      <div className="top-banner-wave-dock banner-enter-5">
         <div
-          className="hero-band-group"
+          className="wave-band-selector"
           role="group"
           aria-label="EEG wave frequency band"
         >
-          {WAVE_BANDS.map((option) => {
-            const isSelected = option.value === band;
+          {BRAINWAVE_BANDS.map((option) => {
+            const isSelected = option.value === selectedBand;
             return (
               <button
                 key={option.label}
                 type="button"
                 aria-pressed={isSelected}
-                onClick={() => setBand(option.value)}
-                className={`hero-band-btn ${isSelected ? "is-active" : ""}`}
+                onClick={() => setSelectedBand(option.value)}
+                className={`wave-band-btn ${isSelected ? "is-active" : ""}`}
               >
                 {option.label}
               </button>
@@ -93,7 +115,7 @@ function HeroWaveLayer() {
           })}
         </div>
 
-        <span className="hero-band-hz" aria-live="polite">
+        <span className="wave-band-hz" aria-live="polite">
           {activeBand.range}
         </span>
 
@@ -137,15 +159,15 @@ function HeroWaveLayer() {
   );
 }
 
-interface HeroSectionProps {
-  hero: HomepageContent["hero"];
+interface TopBannerProps {
+  topBanner: HomepageContent["topBanner"];
 }
 
-export function HeroSection({ hero }: HeroSectionProps) {
+export function TopBanner({ topBanner }: TopBannerProps) {
   const cortexRef = useRef<HTMLDivElement>(null);
-  const { reducedMotion } = useMotionPreference();
+  const { reducedMotion } = useAnimationSettings();
 
-  // Scroll-linked cortex expansion + gentle upward drift as Hero hands off to Act 2
+  // Gently lifts and fades the 3D cortex graphic as you scroll down
   useEffect(() => {
     const el = cortexRef.current;
     if (!el) return;
@@ -162,10 +184,10 @@ export function HeroSection({ hero }: HeroSectionProps) {
       rafId = 0;
       const y = window.scrollY;
       if (y > 950) return;
-      const p = Math.max(0, Math.min(1, y / 680));
-      const driftPx = p * 54;
-      const scale = 1 + p * 0.08;
-      const opacity = 0.72 - p * 0.56;
+      const progress = Math.max(0, Math.min(1, y / 680));
+      const driftPx = progress * 54;
+      const scale = 1 + progress * 0.08;
+      const opacity = 0.72 - progress * 0.56;
       el.style.transform = `translate3d(-50%, calc(-50% - ${driftPx.toFixed(1)}px), 0) scale(${scale.toFixed(3)})`;
       el.style.opacity = Math.max(0.08, opacity).toFixed(3);
     };
@@ -183,46 +205,55 @@ export function HeroSection({ hero }: HeroSectionProps) {
   }, [reducedMotion]);
 
   return (
-    <section className="hero-stage" aria-label="NeuroTech@UCSB introduction">
-      <HeroStars />
+    <section
+      className="top-banner-stage"
+      aria-label="NeuroTech@UCSB introduction"
+    >
+      <BackgroundStars />
 
-      {/* Centered atmospheric glowing 3D cortex (softly behind wordmark) */}
+      {/* Centered glowing 3D cortex artwork behind the title */}
       <div
         ref={cortexRef}
-        className="hero-cortex-wrap hero-enter-cortex"
+        className="top-banner-cortex-wrap banner-enter-cortex"
         aria-hidden="true"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/images/cortex.jpg"
           alt=""
-          className="hero-cortex-img"
+          className="top-banner-cortex-img"
           decoding="async"
         />
       </div>
 
-      {/* Ultra-spacious centered hero composition (~80% negative space) */}
-      <div className="wide hero-content">
-        <div className="hero-center-lockup">
-          <div className="hero-wordmark-block">
-            <h1 className="hero-title">
-              <span className="hero-line-mask">
-                <span className="hero-title-inline hero-enter-1">
-                  <span className="hero-title-primary">{hero.brandPrimary}</span>
-                  <span className="hero-title-secondary">
-                    {hero.brandSecondary}
+      {/* Main title, button, cycling prompt, and wave switcher */}
+      <div className="wide-container top-banner-content">
+        <div className="top-banner-center">
+          <div className="top-banner-wordmark">
+            <h1 className="top-banner-title">
+              <span className="top-banner-title-mask">
+                <span className="top-banner-title-inline banner-enter-1">
+                  <span className="top-banner-title-primary">
+                    {topBanner.brandPrimary}
+                  </span>
+                  <span className="top-banner-title-secondary">
+                    {topBanner.brandSecondary}
                   </span>
                 </span>
               </span>
             </h1>
-            <p className="hero-sub-origin hero-enter-2">{hero.subLabel}</p>
+            <p className="top-banner-subtitle banner-enter-2">
+              {topBanner.subLabel}
+            </p>
           </div>
 
-          {/* Single clean boxless fill-swipe CTA floating in open space */}
-          <div className="hero-cta-wrap hero-enter-3">
-            <Link href={hero.primaryCtaHref} className="fill-swipe-cta hero-cta">
-              <span className="fill-swipe-label">
-                <span>{hero.primaryCtaLabel}</span>
+          <div className="top-banner-cta-wrap banner-enter-3">
+            <Link
+              href={topBanner.primaryButtonHref}
+              className="slide-fill-button top-banner-cta"
+            >
+              <span className="slide-fill-label">
+                <span>{topBanner.primaryButtonLabel}</span>
                 <span className="arrow-glyph" aria-hidden="true">
                   →
                 </span>
@@ -231,13 +262,13 @@ export function HeroSection({ hero }: HeroSectionProps) {
           </div>
         </div>
 
-        {/* Bottom-center 2-phrase Sanity-ready cycling prompt */}
-        <div className="hero-bottom-center hero-enter-4">
-          <HeroTypewriter phrases={hero.cyclingLines} />
+        {/* Bottom-center 2-phrase cycling prompt */}
+        <div className="top-banner-bottom-center banner-enter-4">
+          <TypingSubheading phrases={topBanner.cyclingLines} />
         </div>
 
-        {/* Discreet bottom-right 5-band wave switcher + horizon silk waves */}
-        <HeroWaveLayer />
+        {/* Bottom-right wave frequency switcher + canvas waves */}
+        <WaveControlsLayer />
       </div>
     </section>
   );

@@ -1,3 +1,13 @@
+/**
+ * ============================================================================
+ * ROOT SITE LAYOUT — Shared Outer Frame Around Every Page
+ * ============================================================================
+ *
+ * Think of this file like the outer `<html>` and `<body>` of a standard HTML
+ * website. The fonts, top Navbar, and bottom Footer stay on every page while
+ * `{children}` swaps in whichever page the visitor opened (`/`, `/about`, etc.).
+ */
+
 import type { Metadata } from "next";
 import {
   IBM_Plex_Mono,
@@ -6,18 +16,12 @@ import {
   Space_Grotesk,
 } from "next/font/google";
 import "./globals.css";
-import { MotionProvider } from "./components/layout/MotionProvider";
+import { AnimationSettingsProvider } from "./components/layout/AnimationSettings";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
-import { PageTransitionShell } from "./components/layout/PageTransitionShell";
+import { PageFadeWrapper } from "./components/layout/PageFadeWrapper";
 
-/**
- * High-contrast editorial + technical typography for NeuroTech@UCSB:
- * - Instrument Serif: Clean upright editorial display headings
- * - Space Grotesk:    Bold geometric wordmark & clean structural subheadings
- * - IBM Plex Mono:    Crisp technical monospace for nav, tags, controls & notes
- * - Inter:            Effortless readability for longer body paragraphs
- */
+/* Load our 4 Google Fonts once and bind them to CSS variables used in theme.css */
 const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
   weight: ["400"],
@@ -49,7 +53,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "NeuroTech@UCSB",
   description:
-    "UC Santa Barbara's student neurotechnology community — building brain-computer interfaces, neural hardware, and open research.",
+    "UC Santa Barbara's student neurotechnology club — building brain-computer interfaces, neural hardware, and open research.",
 };
 
 export default function RootLayout({
@@ -62,17 +66,19 @@ export default function RootLayout({
       lang="en"
       className={`${instrumentSerif.variable} ${spaceGrotesk.variable} ${ibmPlexMono.variable} ${inter.variable}`}
     >
-      <body>
-        <MotionProvider>
+      {/* suppressHydrationWarning prevents browser extensions like Grammarly from triggering warnings */}
+      <body suppressHydrationWarning>
+        <AnimationSettingsProvider>
+          {/* Keyboard accessibility shortcut to skip straight past the navbar */}
           <a href="#main-content" className="skip-to-content">
             Skip to main content
           </a>
           <Navbar />
           <main id="main-content">
-            <PageTransitionShell>{children}</PageTransitionShell>
+            <PageFadeWrapper>{children}</PageFadeWrapper>
           </main>
           <Footer />
-        </MotionProvider>
+        </AnimationSettingsProvider>
       </body>
     </html>
   );

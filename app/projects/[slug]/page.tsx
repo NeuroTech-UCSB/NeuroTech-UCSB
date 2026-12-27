@@ -1,14 +1,24 @@
+/**
+ * ============================================================================
+ * INDIVIDUAL PROJECT PAGE (`/projects/[slug]`)
+ * ============================================================================
+ *
+ * Next.js automatically builds one page per project inside `content/projects.ts`
+ * (for example, `slug: "diy-eeg"` becomes `/projects/diy-eeg`).
+ */
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProjectBySlug, getProjectsCatalog } from "@/content/get-content";
-import { ProjectDetailTracker } from "@/app/components/shared/ProjectDetailTracker";
+import { ProjectArticleLayout } from "@/app/components/shared/ProjectArticleLayout";
 import "../projects.css";
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
 }
 
+// Tells Next.js which project URLs to pre-build at compile time
 export function generateStaticParams() {
   const { projects } = getProjectsCatalog();
   return projects.map((project) => ({ slug: project.slug }));
@@ -44,26 +54,23 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
   return (
     <article className="project-detail-page">
-      {/* Top Hero Header */}
-      <header className="page-head project-detail-head">
-        <div className="wrap">
+      <header className="page-header project-detail-head">
+        <div className="page-container">
           <Link href="/projects" className="project-back-link">
             <span aria-hidden="true">←</span>
             <span>All Projects</span>
           </Link>
 
-          <p className="eyebrow">{project.shortTag}</p>
+          <p className="section-label">{project.shortTag}</p>
           <h1>{project.title}</h1>
-          <p className="page-lead">{project.shortSummary}</p>
+          <p className="page-intro-text">{project.shortSummary}</p>
         </div>
       </header>
 
-      {/* Main 2-column feature layout with sticky stage-accented diagram */}
-      <section className="block project-detail-body">
-        <div className="wrap">
-          <ProjectDetailTracker project={project} />
+      <section className="section-spacing project-detail-body">
+        <div className="page-container">
+          <ProjectArticleLayout project={project} />
 
-          {/* Prev / Next project navigation */}
           <nav
             aria-label="Browse adjacent projects"
             className="project-pager"

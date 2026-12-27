@@ -1,13 +1,12 @@
 /**
  * ============================================================================
- * SITE SETTINGS — EDIT EMAIL, SOCIALS & APPLICATIONS HERE
+ * SITE SETTINGS — EDIT EMAIL, SOCIAL LINKS & APPLICATIONS HERE
  * ============================================================================
  *
- * TO OPEN FALL APPLICATIONS (supports multiple embedded Google Forms!):
+ * HOW TO OPEN FALL APPLICATIONS (supports multiple embedded Google Forms):
  * 1. Change `status` from `"closed"` to `"open"`.
- * 2. Inside `forms`, set `open: true` and paste each Google Form URL
- *    (any standard `https://docs.google.com/forms/d/e/.../viewform` link works
- *    — `/apply` automatically turns it into a clean embedded form tab).
+ * 2. Inside `forms`, set `open: true` and paste each full Google Form URL
+ *    (`https://docs.google.com/forms/d/e/.../viewform`, not shortened `forms.gle`).
  * 3. Save! Any open tracks automatically appear as tabs on `/apply`.
  */
 
@@ -42,7 +41,7 @@ export const siteSettings: SiteSettings = {
     formUrl: null,
     returnTiming: "Next Fall Quarter",
     headline: "Join the club",
-    body: "Applications for this academic year have wrapped up—check back next fall when recruitment opens across our project teams, research groups, publishing team, and leadership roles. Any UCSB major is welcome to apply, with no prior experience required.",
+    body: "Applications for this year are closed. Check back next fall when spots open across our project teams, research groups, publishing team, and officer roles. Any UCSB major can apply, with no prior experience needed.",
     openButtonLabel: "Apply Now",
     fallbackButtonLabel: "How to Join",
     forms: [
@@ -50,7 +49,7 @@ export const siteSettings: SiteSettings = {
         id: "project-team",
         label: "Project Team",
         summary:
-          "Join one of our six student-led hardware, BCI, machine learning, or clinical research teams.",
+          "Join one of our six student teams in hardware, BCI, machine learning, or clinical research.",
         formUrl: null,
         open: false,
       },
@@ -58,7 +57,7 @@ export const siteSettings: SiteSettings = {
         id: "project-lead",
         label: "Project Lead",
         summary:
-          "Lead a technical or research subteam, mentor new members, and guide weekly milestones.",
+          "Lead a technical or research subteam, mentor newer members, and guide weekly milestones.",
         formUrl: null,
         open: false,
       },

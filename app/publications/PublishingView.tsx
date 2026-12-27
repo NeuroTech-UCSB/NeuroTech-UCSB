@@ -1,3 +1,11 @@
+/**
+ * ============================================================================
+ * PUBLISHING PAGE VIEW — Shared Coming Soon Layout for Podcast & Articles
+ * ============================================================================
+ *
+ * To edit text on either the Podcast or Articles page, open `content/publishing.ts`.
+ */
+
 import { getSiteSettings } from "@/content/get-content";
 import type { PublishingSectionContent } from "@/content/types";
 
@@ -17,9 +25,8 @@ export function PublishingView({ content }: PublishingViewProps) {
 
   return (
     <div key={content.slug} className="publishing-content-swap">
-      {/* Airy, cinematic centered Coming Soon hero (zero glowing AI dot pills) */}
-      <header className="publishing-hero-centered">
-        <p className="eyebrow">{content.eyebrow}</p>
+      <header className="publishing-header-centered">
+        <p className="section-label">{content.sectionLabel}</p>
         <h1 className="publishing-heading">
           {isPodcast ? "Podcast" : "Articles"}
         </h1>
@@ -65,14 +72,13 @@ export function PublishingView({ content }: PublishingViewProps) {
         </div>
       </header>
 
-      {/* Borderless preview of planned topics — no hard rule clashing with waves */}
       <section
         aria-labelledby="publishing-topics-heading"
         className="publishing-topics-section"
       >
         <p
           id="publishing-topics-heading"
-          className="eyebrow publishing-topics-heading"
+          className="section-label publishing-topics-heading"
         >
           {content.focusAreasHeading}
         </p>

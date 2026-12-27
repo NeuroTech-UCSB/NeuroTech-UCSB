@@ -1,31 +1,36 @@
 "use client";
+// Runs in the browser to highlight which section on `/about` or `/explore` is in view.
 
 import { useEffect, useState } from "react";
 
-export interface ProgressSectionItem {
+export interface SideScrollSectionItem {
   id: string;
   label: string;
 }
 
-interface SectionProgressRailProps {
-  sections: ProgressSectionItem[];
+interface SideScrollMenuProps {
+  sections: SideScrollSectionItem[];
 }
 
 /**
- * Scroll Animation #4: Whisper-thin desktop Section Progress Rail.
- * Tracks the reader's active section on multi-section pages (/about, /explore),
- * adapts cleanly over light `.paper` bands, and hides automatically on narrow screens.
+ * ============================================================================
+ * SIDE SCROLL MENU — Fixed Right-Edge Progress Ticks (Desktop Only)
+ * ============================================================================
+ *
+ * Shows a subtle vertical jump menu on the right edge of `/about` and `/explore`.
+ * Automatically flips to dark ink over `.light-surface` sections and hides on
+ * narrower screens so it never overlaps text.
  */
-export function SectionProgressRail({ sections }: SectionProgressRailProps) {
+export function SideScrollMenu({ sections }: SideScrollMenuProps) {
   const [activeId, setActiveId] = useState<string>(sections[0]?.id ?? "");
-  const [onPaper, setOnPaper] = useState(false);
+  const [overLightSection, setOverLightSection] = useState(false);
 
   useEffect(() => {
     if (sections.length === 0) return;
 
     let rafId = 0;
 
-    const updateState = () => {
+    const updateProgress = () => {
       rafId = 0;
       const triggerY = Math.min(window.innerHeight * 0.42, 340);
       let current = sections[0].id;
@@ -46,11 +51,12 @@ export function SectionProgressRail({ sections }: SectionProgressRailProps) {
 
       setActiveId((prev) => (prev === current ? prev : current));
 
-      // Check if viewport midpoint is currently over a `.paper` light band or rising dome
       const midY = window.innerHeight * 0.5;
       let overLight = false;
       document
-        .querySelectorAll<HTMLElement>('.paper, [data-nav-theme="light"]')
+        .querySelectorAll<HTMLElement>(
+          '.light-surface, [data-nav-theme="light"]'
+        )
         .forEach((band) => {
           const rect = band.getBoundingClientRect();
           if (rect.top <= midY && rect.bottom >= midY) {
@@ -67,14 +73,14 @@ export function SectionProgressRail({ sections }: SectionProgressRailProps) {
             }
           });
       }
-      setOnPaper((prev) => (prev === overLight ? prev : overLight));
+      setOverLightSection((prev) => (prev === overLight ? prev : overLight));
     };
 
     const onScroll = () => {
-      if (!rafId) rafId = requestAnimationFrame(updateState);
+      if (!rafId) rafId = requestAnimationFrame(updateProgress);
     };
 
-    updateState();
+    updateProgress();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
@@ -87,9 +93,9 @@ export function SectionProgressRail({ sections }: SectionProgressRailProps) {
   return (
     <aside
       aria-label="Page section progress"
-      className={`section-progress-rail ${onPaper ? "is-on-paper" : ""}`}
+      className={`side-scroll-menu ${overLightSection ? "is-on-light" : ""}`}
     >
-      <ol className="section-progress-list">
+      <ol className="side-scroll-menu-list">
         {sections.map((sec, index) => {
           const isActive = sec.id === activeId;
           return (
@@ -97,12 +103,14 @@ export function SectionProgressRail({ sections }: SectionProgressRailProps) {
               <a
                 href={`#${sec.id}`}
                 aria-current={isActive ? "location" : undefined}
-                className={`section-progress-link ${isActive ? "is-active" : ""}`}
+                className={`side-scroll-menu-link ${
+                  isActive ? "is-active" : ""
+                }`}
               >
-                <span className="section-progress-label">
+                <span className="side-scroll-menu-label">
                   {String(index + 1).padStart(2, "0")} {sec.label}
                 </span>
-                <span className="section-progress-tick" aria-hidden="true" />
+                <span className="side-scroll-menu-tick" aria-hidden="true" />
               </a>
             </li>
           );

@@ -1,12 +1,20 @@
 /*
  * ============================================================================
- * HOMEPAGE.CSS — Centered Open Project-Inspired Hero, Neural Constellation
- * & Lab-Paper Editorial Mission
+ * HOMEPAGE.CSS — Styles Used Only on the Homepage (`/`)
  * ============================================================================
+ *
+ * Sections in order from top to bottom:
+ *   1. Top Banner (title screen, 3D cortex, typing prompt, brainwave canvas)
+ *   2. Mission Orbs (Build · Mentor · Impact glowing orbs)
+ *   3. Original Chapter Overview (editorial serif headline + 3-column fact strip)
+ *   4. Projects Section Header
  */
 
-/* --- ACT 1: ULTRA-SPACIOUS CENTERED HERO --- */
-.hero-stage {
+/* ============================================================================
+   1. TOP BANNER (Main full-screen title section)
+   ============================================================================ */
+
+.top-banner-stage {
   position: relative;
   isolation: isolate;
   min-height: calc(max(660px, 100svh) - var(--nav-height));
@@ -26,7 +34,7 @@
     transparent;
 }
 
-.hero-stars {
+.top-banner-stars {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -35,8 +43,8 @@
   z-index: 1;
 }
 
-/* Centered atmospheric 3D cortex gently floating behind the wordmark */
-.hero-cortex-wrap {
+/* Centered glowing 3D cortex artwork floating softly behind the club title */
+.top-banner-cortex-wrap {
   position: absolute;
   top: 46%;
   left: 50%;
@@ -63,18 +71,18 @@
   );
 }
 
-.hero-cortex-img {
+.top-banner-cortex-img {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
-.neural-wave-canvas {
+.brainwave-canvas {
   display: block;
   pointer-events: none;
 }
 
-.hero-waves {
+.top-banner-waves {
   position: absolute;
   left: 0;
   right: 0;
@@ -85,7 +93,7 @@
   z-index: 3;
 }
 
-.hero-content {
+.top-banner-content {
   position: relative;
   z-index: 5;
   flex: 1;
@@ -97,7 +105,7 @@
   padding-bottom: clamp(28px, 4vh, 46px);
 }
 
-.hero-center-lockup {
+.top-banner-center {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -105,13 +113,13 @@
   margin-block: auto;
 }
 
-.hero-wordmark-block {
+.top-banner-wordmark {
   display: inline-flex;
   flex-direction: column;
   align-items: flex-start;
 }
 
-.hero-title {
+.top-banner-title {
   font-family: var(--font-heading);
   font-size: clamp(46px, min(7.8vw, 13vh), 124px);
   font-weight: 700;
@@ -121,25 +129,25 @@
   text-shadow: 0 12px 48px rgba(2, 8, 22, 0.72);
 }
 
-.hero-line-mask {
+.top-banner-title-mask {
   display: block;
   overflow: hidden;
   padding: 0 4px 6px;
 }
 
-.hero-title-inline {
+.top-banner-title-inline {
   display: inline-block;
 }
 
-.hero-title-primary {
+.top-banner-title-primary {
   color: var(--color-text);
 }
 
-.hero-title-secondary {
+.top-banner-title-secondary {
   color: var(--color-yellow);
 }
 
-.hero-sub-origin {
+.top-banner-subtitle {
   margin: 2px 0 0 6px;
   font-family: var(--font-tech);
   font-size: clamp(12px, 1.05vw, 14px);
@@ -148,17 +156,17 @@
   color: rgba(211, 221, 235, 0.76);
 }
 
-.hero-cta-wrap {
+.top-banner-cta-wrap {
   margin-top: clamp(40px, 6vh, 66px);
 }
 
-.hero-cta {
+.top-banner-cta {
   font-size: 15.5px;
   padding: 12px 26px;
 }
 
-/* Bottom-center 2-phrase typewriter */
-.hero-bottom-center {
+/* Bottom-center cycling typing prompt */
+.top-banner-bottom-center {
   position: relative;
   z-index: 6;
   margin-top: clamp(48px, 8vh, 88px);
@@ -166,7 +174,7 @@
   justify-content: center;
 }
 
-.hero-scroll-cue {
+.top-banner-scroll-link {
   display: inline-flex;
   flex-direction: column-reverse;
   align-items: center;
@@ -180,32 +188,32 @@
   transition: color 0.18s ease;
 }
 
-.hero-scroll-cue:hover {
+.top-banner-scroll-link:hover {
   color: var(--color-yellow);
 }
 
-.hero-scroll-arrow {
+.top-banner-scroll-arrow {
   font-size: 14px;
   color: var(--color-yellow);
   opacity: 0.85;
 }
 
-.hero-typewriter-text {
+.top-banner-typing-text {
   display: inline-flex;
   align-items: center;
   min-height: 22px;
 }
 
-.hero-typewriter-caret {
+.top-banner-typing-cursor {
   display: inline-block;
   width: 7px;
   height: 15px;
   margin-left: 4px;
   background: var(--color-yellow);
-  animation: caret-blink 1s step-end infinite;
+  animation: cursor-blink 1s step-end infinite;
 }
 
-@keyframes caret-blink {
+@keyframes cursor-blink {
   0%,
   100% {
     opacity: 0.92;
@@ -215,8 +223,8 @@
   }
 }
 
-/* Discreet bottom-right 5-band wave switcher */
-.hero-wave-dock {
+/* Bottom-right 5-band brainwave switcher */
+.top-banner-wave-dock {
   position: absolute;
   right: 0;
   bottom: clamp(24px, 3.6vh, 40px);
@@ -228,12 +236,12 @@
   transition: opacity 0.2s ease;
 }
 
-.hero-wave-dock:hover,
-.hero-wave-dock:focus-within {
+.top-banner-wave-dock:hover,
+.top-banner-wave-dock:focus-within {
   opacity: 1;
 }
 
-.hero-band-group {
+.wave-band-selector {
   display: inline-flex;
   align-items: center;
   padding: 2px;
@@ -242,7 +250,7 @@
   background: rgba(4, 14, 32, 0.72);
 }
 
-.hero-band-btn {
+.wave-band-btn {
   padding: 5px 10px;
   border: none;
   border-radius: 999px;
@@ -256,16 +264,16 @@
   transition: background-color 0.16s ease, color 0.16s ease;
 }
 
-.hero-band-btn:hover {
+.wave-band-btn:hover {
   color: var(--color-text);
 }
 
-.hero-band-btn.is-active {
+.wave-band-btn.is-active {
   background: var(--color-yellow);
   color: var(--color-ink-on-yellow);
 }
 
-.hero-band-hz {
+.wave-band-hz {
   font-family: var(--font-tech);
   font-size: 10.5px;
   color: var(--color-text-muted);
@@ -273,8 +281,8 @@
   text-align: center;
 }
 
-/* Staged Hero Load Choreography */
-@keyframes hero-mask-rise {
+/* Smooth entrance animations on initial load */
+@keyframes banner-mask-rise {
   from {
     opacity: 0;
     transform: translate3d(0, 108%, 0);
@@ -285,7 +293,7 @@
   }
 }
 
-@keyframes hero-blur-in {
+@keyframes banner-fade-rise {
   from {
     opacity: 0;
     filter: blur(6px);
@@ -298,7 +306,7 @@
   }
 }
 
-@keyframes hero-cortex-bloom {
+@keyframes banner-cortex-fade {
   from {
     opacity: 0;
   }
@@ -307,42 +315,45 @@
   }
 }
 
-.hero-enter-1 {
-  animation: hero-mask-rise 0.78s var(--ease-out) 0.06s backwards;
+.banner-enter-1 {
+  animation: banner-mask-rise 0.78s var(--ease-out) 0.06s backwards;
 }
 
-.hero-enter-2 {
-  animation: hero-blur-in 0.6s var(--ease-out) 0.22s backwards;
+.banner-enter-2 {
+  animation: banner-fade-rise 0.6s var(--ease-out) 0.22s backwards;
 }
 
-.hero-enter-3 {
-  animation: hero-blur-in 0.65s var(--ease-out) 0.34s backwards;
+.banner-enter-3 {
+  animation: banner-fade-rise 0.65s var(--ease-out) 0.34s backwards;
 }
 
-.hero-enter-4 {
-  animation: hero-blur-in 0.65s var(--ease-out) 0.44s backwards;
+.banner-enter-4 {
+  animation: banner-fade-rise 0.65s var(--ease-out) 0.44s backwards;
 }
 
-.hero-enter-5 {
-  animation: hero-blur-in 0.65s var(--ease-out) 0.54s backwards;
+.banner-enter-5 {
+  animation: banner-fade-rise 0.65s var(--ease-out) 0.54s backwards;
 }
 
-.hero-enter-cortex {
-  animation: hero-cortex-bloom 1s ease-out 0.08s backwards;
+.banner-enter-cortex {
+  animation: banner-cortex-fade 1s ease-out 0.08s backwards;
 }
 
-/* --- ACT 2: SCROLL-DRIVEN NEURAL SPLIT CONSTELLATION --- */
-.constellation-band {
+/* ============================================================================
+   2. MISSION ORBS — Build · Mentor · Impact Glowing Orbs Graphic
+   ============================================================================ */
+
+.mission-orbs-section {
   padding-block: clamp(72px, 8vw, 130px) clamp(90px, 10vw, 160px);
 }
 
-.constellation-intro {
+.mission-orbs-intro {
   text-align: center;
-  max-width: 640px;
+  max-width: 680px;
   margin: 0 auto clamp(48px, 6vw, 84px);
 }
 
-.constellation-intro h2 {
+.mission-orbs-intro h2 {
   font-size: clamp(38px, 5vw, 76px);
   line-height: 1.04;
   letter-spacing: -0.025em;
@@ -350,11 +361,11 @@
   margin: 12px 0 0;
 }
 
-.constellation-stage {
+.mission-orbs-stage {
   position: relative;
 }
 
-.constellation-synapses {
+.mission-orbs-synapses {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -363,7 +374,7 @@
   z-index: 0;
 }
 
-.constellation-grid {
+.mission-orbs-grid {
   position: relative;
   z-index: 1;
   list-style: none;
@@ -375,7 +386,7 @@
   align-items: start;
 }
 
-.constellation-node {
+.mission-orb-item {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -383,12 +394,11 @@
   will-change: transform;
 }
 
-/* Organic staggered vertical rhythm like Open Project's cosmic orbs */
-.constellation-node.is-slot-1 {
+.mission-orb-item.is-slot-1 {
   margin-top: clamp(32px, 5vw, 68px);
 }
 
-.constellation-bubble {
+.mission-orb-pill {
   display: inline-block;
   margin-bottom: 18px;
   padding: 5px 13px;
@@ -402,7 +412,7 @@
   color: var(--color-text-soft);
 }
 
-.constellation-orb {
+.mission-orb-circle {
   width: clamp(210px, 20vw, 274px);
   aspect-ratio: 1;
   border-radius: 50%;
@@ -416,11 +426,11 @@
   transition: transform 0.3s var(--ease-out), border-color 0.3s ease;
 }
 
-.constellation-node:hover .constellation-orb {
+.mission-orb-item:hover .mission-orb-circle {
   transform: translateY(-5px) scale(1.02);
 }
 
-.constellation-node.is-tone-gold .constellation-orb {
+.mission-orb-item.is-tone-gold .mission-orb-circle {
   background: radial-gradient(
     circle at 34% 28%,
     rgba(255, 208, 68, 0.28) 0%,
@@ -431,7 +441,7 @@
     inset 0 1px 24px rgba(255, 208, 68, 0.18);
 }
 
-.constellation-node.is-tone-cyan .constellation-orb {
+.mission-orb-item.is-tone-cyan .mission-orb-circle {
   background: radial-gradient(
     circle at 34% 28%,
     rgba(76, 201, 192, 0.28) 0%,
@@ -442,7 +452,7 @@
     inset 0 1px 24px rgba(76, 201, 192, 0.18);
 }
 
-.constellation-node.is-tone-cobalt .constellation-orb {
+.mission-orb-item.is-tone-cobalt .mission-orb-circle {
   background: radial-gradient(
     circle at 34% 28%,
     rgba(110, 168, 255, 0.3) 0%,
@@ -453,7 +463,7 @@
     inset 0 1px 24px rgba(110, 168, 255, 0.2);
 }
 
-.constellation-orb-index {
+.mission-orb-index {
   font-family: var(--font-tech);
   font-size: 11px;
   font-weight: 500;
@@ -463,15 +473,15 @@
   margin-bottom: 8px;
 }
 
-.constellation-node.is-tone-cyan .constellation-orb-index {
+.mission-orb-item.is-tone-cyan .mission-orb-index {
   color: var(--color-cyan);
 }
 
-.constellation-node.is-tone-cobalt .constellation-orb-index {
+.mission-orb-item.is-tone-cobalt .mission-orb-index {
   color: var(--color-cobalt);
 }
 
-.constellation-orb-title {
+.mission-orb-title {
   font-family: var(--font-serif-display);
   font-size: clamp(38px, 3.6vw, 54px);
   font-weight: 400;
@@ -481,7 +491,7 @@
   margin: 0;
 }
 
-.constellation-orb-desc {
+.mission-orb-desc {
   margin: 0;
   max-width: 34ch;
   font-size: 15px;
@@ -489,38 +499,414 @@
   color: var(--color-text-soft);
 }
 
-/* --- ACT 3: ASYMMETRIC POETIC MISSION ON LAB GRAPH PAPER --- */
-.paper-editorial-block {
-  padding-top: clamp(64px, 7vw, 108px);
-  padding-bottom: clamp(56px, 6.5vw, 96px);
-  border-bottom: 1px solid var(--color-paper-rule);
+/* ============================================================================
+   3. CHAPTER OVERVIEW — Editorial Headline + Interactive Dark Signal Card
+   ============================================================================ */
+
+.chapter-overview-block {
+  padding-top: clamp(50px, 5.2vw, 74px);
+  padding-bottom: clamp(52px, 5.4vw, 76px);
+  border-bottom: 1px solid var(--color-light-rule);
 }
 
-.paper-editorial-split {
+.chapter-overview-grid {
   display: grid;
-  grid-template-columns: minmax(180px, 0.34fr) minmax(0, 0.66fr);
-  gap: clamp(32px, 5vw, 72px);
+  grid-template-columns: minmax(0, 0.93fr) minmax(0, 1.07fr);
+  gap: clamp(32px, 4.6vw, 68px);
   align-items: center;
 }
 
-.paper-signal-emblem {
-  width: min(220px, 100%);
-  height: auto;
-  display: block;
-  margin: 0 auto;
+.chapter-overview-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
-.paper-poetic-statement {
-  margin: 0 0 28px;
-  font-family: var(--font-tech);
-  font-size: clamp(19px, 2vw, 27px);
+.chapter-overview-headline {
+  font-family: var(--font-serif-display);
+  font-size: clamp(34px, 3.65vw, 52px);
   font-weight: 400;
-  line-height: 1.56;
-  letter-spacing: -0.015em;
-  color: var(--color-paper-ink);
+  letter-spacing: -0.024em;
+  line-height: 1.1;
+  color: var(--color-light-ink);
+  margin: 12px 0 20px;
+  max-width: 20ch;
 }
 
-.paper-projects-header {
+.chapter-overview-summary {
+  margin: 0 0 26px;
+  max-width: 48ch;
+  font-size: 16px;
+  line-height: 1.72;
+  color: var(--color-light-muted);
+}
+
+.chapter-overview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+
+/* High-contrast deep midnight navy interactive instrument card */
+.chapter-showcase-card {
+  border-radius: 20px;
+  border: 1px solid rgba(4, 20, 45, 0.16);
+  border-top: 2px solid var(--color-yellow);
+  background-color: #030b1b;
+  background-image: linear-gradient(
+    165deg,
+    #06152e 0%,
+    #030b1b 58%,
+    #020713 100%
+  );
+  box-shadow: 0 26px 58px rgba(3, 14, 34, 0.17),
+    0 4px 14px rgba(3, 14, 34, 0.08);
+  color: var(--color-text);
+  overflow: hidden;
+  transition: border-top-color 0.26s ease;
+}
+
+.chapter-showcase-card.is-tone-cyan {
+  border-top-color: var(--color-cyan);
+}
+
+.chapter-showcase-card.is-tone-cobalt {
+  border-top-color: var(--color-cobalt);
+}
+
+.chapter-signal-stage {
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid rgba(188, 211, 255, 0.12);
+  background: radial-gradient(
+    ellipse 84% 76% at 52% 38%,
+    rgba(22, 77, 176, 0.24) 0%,
+    rgba(2, 8, 20, 0.52) 76%
+  );
+}
+
+.chapter-signal-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.chapter-signal-badge {
+  font-family: var(--font-tech);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-yellow);
+  transition: color 0.24s ease;
+}
+
+.chapter-showcase-card.is-tone-cyan .chapter-signal-badge {
+  color: var(--color-cyan);
+}
+
+.chapter-showcase-card.is-tone-cobalt .chapter-signal-badge {
+  color: var(--color-cobalt);
+}
+
+.chapter-signal-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chapter-signal-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(188, 211, 255, 0.24);
+  transition: width 0.22s ease, border-radius 0.22s ease,
+    background-color 0.22s ease;
+}
+
+.chapter-signal-dot.is-active {
+  width: 18px;
+  border-radius: 999px;
+  background: var(--color-yellow);
+}
+
+.chapter-showcase-card.is-tone-cyan .chapter-signal-dot.is-active {
+  background: var(--color-cyan);
+}
+
+.chapter-showcase-card.is-tone-cobalt .chapter-signal-dot.is-active {
+  background: var(--color-cobalt);
+}
+
+.chapter-signal-viewport {
+  width: 100%;
+  min-height: 192px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 0;
+}
+
+/* SVG diagram typography inside the showcase card */
+.chapter-signal-svg {
+  width: 100%;
+  height: auto;
+  max-height: 196px;
+  display: block;
+}
+
+.chapter-svg-step {
+  font-family: var(--font-tech);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.chapter-svg-step.is-gold {
+  fill: #ffd044;
+}
+
+.chapter-svg-step.is-cyan {
+  fill: #4cc9c0;
+}
+
+.chapter-svg-step.is-cobalt {
+  fill: #8abaff;
+}
+
+.chapter-svg-stage-title {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  fill: #fafcff;
+}
+
+.chapter-svg-peer {
+  font-family: var(--font-tech);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  fill: #d4e2f7;
+}
+
+.chapter-svg-kicker {
+  font-family: var(--font-tech);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  fill: #ffd044;
+}
+
+.chapter-svg-heading {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  fill: #fafcff;
+}
+
+.chapter-svg-hub-title {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  fill: #ffd044;
+}
+
+.chapter-svg-sub {
+  font-family: var(--font-tech);
+  font-size: 10px;
+  letter-spacing: 0.03em;
+  fill: rgba(206, 222, 245, 0.86);
+}
+
+.chapter-svg-muted {
+  font-family: var(--font-tech);
+  font-size: 9.5px;
+  letter-spacing: 0.02em;
+  fill: rgba(154, 176, 208, 0.74);
+}
+
+.chapter-svg-pill {
+  font-family: var(--font-tech);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.chapter-svg-pill.is-gold {
+  fill: #ffd044;
+}
+
+.chapter-svg-pill.is-cyan {
+  fill: #4cc9c0;
+}
+
+.chapter-svg-pill.is-cobalt {
+  fill: #9bc4ff;
+}
+
+.chapter-svg-pill.is-light {
+  fill: #e4edfb;
+}
+
+@keyframes chapter-dash-flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+@keyframes chapter-pulse-glow {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.chapter-flow-dash {
+  stroke-dasharray: 6 6;
+  animation: chapter-dash-flow 1.8s linear infinite;
+}
+
+.chapter-node-pulse {
+  animation: chapter-pulse-glow 2s ease-in-out infinite;
+}
+
+/* Interactive 01 / 02 / 03 selector rows inside the dark card */
+.chapter-facts-tabs {
+  display: flex;
+  flex-direction: column;
+}
+
+.chapter-fact-tab {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 12px;
+  align-items: start;
+  width: 100%;
+  padding: 15px 20px;
+  border: none;
+  border-bottom: 1px solid rgba(188, 211, 255, 0.1);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chapter-fact-tab:last-child {
+  border-bottom: none;
+}
+
+.chapter-fact-tab:hover {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.chapter-fact-tab.is-active {
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.chapter-fact-tab.is-active.is-tone-gold {
+  box-shadow: inset 3px 0 0 var(--color-yellow);
+}
+
+.chapter-fact-tab.is-active.is-tone-cyan {
+  box-shadow: inset 3px 0 0 var(--color-cyan);
+}
+
+.chapter-fact-tab.is-active.is-tone-cobalt {
+  box-shadow: inset 3px 0 0 var(--color-cobalt);
+}
+
+.chapter-fact-tab-num {
+  padding-top: 2px;
+  font-family: var(--font-tech);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+}
+
+.chapter-fact-tab.is-active.is-tone-gold .chapter-fact-tab-num {
+  color: var(--color-yellow);
+}
+
+.chapter-fact-tab.is-active.is-tone-cyan .chapter-fact-tab-num {
+  color: var(--color-cyan);
+}
+
+.chapter-fact-tab.is-active.is-tone-cobalt .chapter-fact-tab-num {
+  color: var(--color-cobalt);
+}
+
+.chapter-fact-tab-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.chapter-fact-tab-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.chapter-fact-tab-title {
+  font-family: var(--font-heading);
+  font-size: 16.5px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.28;
+  color: rgba(250, 252, 255, 0.78);
+  transition: color 0.18s ease;
+}
+
+.chapter-fact-tab.is-active .chapter-fact-tab-title,
+.chapter-fact-tab:hover .chapter-fact-tab-title {
+  color: var(--color-white);
+}
+
+.chapter-fact-tab-indicator {
+  font-family: var(--font-tech);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(139, 158, 186, 0.65);
+  flex-shrink: 0;
+}
+
+.chapter-fact-tab.is-active.is-tone-gold .chapter-fact-tab-indicator {
+  color: var(--color-yellow);
+}
+
+.chapter-fact-tab.is-active.is-tone-cyan .chapter-fact-tab-indicator {
+  color: var(--color-cyan);
+}
+
+.chapter-fact-tab.is-active.is-tone-cobalt .chapter-fact-tab-indicator {
+  color: var(--color-cobalt);
+}
+
+.chapter-fact-tab-detail {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-text-soft);
+}
+
+/* ============================================================================
+   4. PROJECTS SECTION HEADER (inside light section)
+   ============================================================================ */
+
+.light-projects-header {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -529,98 +915,110 @@
   margin-bottom: clamp(36px, 4.5vw, 58px);
 }
 
-.paper-projects-header .section-head {
+.light-projects-header .section-head {
   margin-bottom: 0;
 }
 
-/* --- RESPONSIVE --- */
+/* ============================================================================
+   RESPONSIVE BREAKPOINTS (Tablet & Mobile)
+   ============================================================================ */
+
 @media (max-width: 1120px) {
-  .hero-wave-dock {
+  .top-banner-wave-dock {
     position: static;
     margin-top: 22px;
   }
 
-  .hero-bottom-center {
+  .top-banner-bottom-center {
     margin-top: 32px;
   }
 }
 
 @media (max-width: 900px) {
-  .constellation-grid {
+  .mission-orbs-grid {
     grid-template-columns: 1fr;
     gap: 52px;
   }
 
-  .constellation-node.is-slot-1 {
+  .mission-orb-item.is-slot-1 {
     margin-top: 0;
   }
 
-  .constellation-synapses {
+  .mission-orbs-synapses {
     display: none;
   }
 
-  .paper-editorial-split {
+  .chapter-overview-grid {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 32px;
   }
 
-  .paper-signal-emblem {
-    width: 140px;
-    margin: 0;
+  .chapter-overview-headline {
+    max-width: none;
   }
 }
 
 @media (max-width: 739px) {
-  .hero-stage {
+  .top-banner-stage {
     min-height: calc(max(580px, 90svh) - var(--nav-height));
   }
 
-  .hero-content {
+  .top-banner-content {
     padding-top: 56px;
   }
 
-  .hero-title {
+  .top-banner-title {
     font-size: clamp(38px, 11vw, 62px);
   }
 
-  .hero-cortex-wrap {
+  .top-banner-cortex-wrap {
     width: min(92vw, 390px);
     opacity: 0.36;
   }
 
-  .hero-band-btn {
+  .wave-band-btn {
     padding: 5px 8px;
     font-size: 10.5px;
   }
 
-  .hero-band-hz {
+  .wave-band-hz {
     display: none;
   }
 
-  .hero-scroll-cue {
+  .top-banner-scroll-link {
     font-size: 12px;
     text-align: center;
   }
 }
 
+@media (max-width: 560px) {
+  .chapter-signal-viewport {
+    min-height: 136px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .hero-enter-1,
-  .hero-enter-2,
-  .hero-enter-3,
-  .hero-enter-4,
-  .hero-enter-5,
-  .hero-enter-cortex,
-  .hero-typewriter-caret {
+  .banner-enter-1,
+  .banner-enter-2,
+  .banner-enter-3,
+  .banner-enter-4,
+  .banner-enter-5,
+  .banner-enter-cortex,
+  .top-banner-typing-cursor,
+  .chapter-flow-dash,
+  .chapter-node-pulse {
     animation: none !important;
   }
 }
 
-html[data-motion="reduced"] .hero-enter-1,
-html[data-motion="reduced"] .hero-enter-2,
-html[data-motion="reduced"] .hero-enter-3,
-html[data-motion="reduced"] .hero-enter-4,
-html[data-motion="reduced"] .hero-enter-5,
-html[data-motion="reduced"] .hero-enter-cortex,
-html[data-motion="reduced"] .hero-typewriter-caret {
+html[data-motion="reduced"] .banner-enter-1,
+html[data-motion="reduced"] .banner-enter-2,
+html[data-motion="reduced"] .banner-enter-3,
+html[data-motion="reduced"] .banner-enter-4,
+html[data-motion="reduced"] .banner-enter-5,
+html[data-motion="reduced"] .banner-enter-cortex,
+html[data-motion="reduced"] .top-banner-typing-cursor,
+html[data-motion="reduced"] .chapter-flow-dash,
+html[data-motion="reduced"] .chapter-node-pulse {
   animation: none !important;
 }

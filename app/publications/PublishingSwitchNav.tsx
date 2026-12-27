@@ -1,8 +1,15 @@
 "use client";
+// Runs in the browser because it checks the current URL to slide the gold
+// underline indicator between "Podcast" and "Articles".
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+/**
+ * ============================================================================
+ * PUBLISHING SWITCH NAV — Two-Tab Switcher (Podcast / Articles)
+ * ============================================================================
+ */
 export function PublishingSwitchNav() {
   const pathname = usePathname() ?? "";
   const isArticles = pathname.startsWith("/publications/medium-blog");

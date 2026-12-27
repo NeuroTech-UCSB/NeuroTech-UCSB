@@ -1,6 +1,8 @@
 "use client";
+// Runs in the browser because the navbar reacts to hover, clicks, scrolling,
+// and keyboard keys (like Escape to close menus).
 
-import Link from "next/link";
+import Link from "next/link"; // Next.js version of an HTML <a href="..."> tag that switches pages smoothly
 import { usePathname } from "next/navigation";
 import {
   useEffect,
@@ -9,11 +11,23 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
 import { getMainNavigation } from "@/content/get-content";
-import type { NavChildItem, NavGroup } from "@/content/types";
+import type { MenuSubItem, NavigationMenuGroup } from "@/content/types";
 import { ClubLogo } from "./ClubLogo";
 import "./navbar.css";
 
-const PAGE_SECTIONS: Record<string, string[]> = {
+/**
+ * ============================================================================
+ * TOP NAVIGATION BAR
+ * ============================================================================
+ *
+ * - Edit menu titles and links inside `content/navigation.ts`.
+ * - Edit navbar spacing, colors, and dropdown sizing inside `navbar.css`.
+ * - Automatically flips between dark and light ink when scrolling over a
+ *   `.light-surface` section.
+ */
+
+// Sections tracked on single-page layouts so the submenu shows a "Viewing" label
+const TRACKED_PAGE_SECTIONS: Record<string, string[]> = {
   "/about": ["", "why", "neurotechx"],
   "/explore": ["workshops", "events", "faq"],
 };
@@ -22,12 +36,17 @@ export default function Navbar() {
   const pathname = usePathname() ?? "/";
   const navGroups = getMainNavigation();
 
+  // Tracks whether the navbar is floating over a light background section
   const [overLightState, setOverLightState] = useState<{
     path: string;
     light: boolean;
   }>({ path: pathname, light: false });
-  const overLight = overLightState.path === pathname && overLightState.light;
-  const [scrolled, setScrolled] = useState(false);
+  const isOverLightSection =
+    overLightState.path === pathname && overLightState.light;
+
+  const [hasScrolled, setHasScrolled] = useState(false);
+
+  // Tracks which section on `/about` or `/explore` the reader is viewing
   const [activeSectionState, setActiveSectionState] = useState<{
     path: string;
     section: string;
@@ -36,50 +55,54 @@ export default function Navbar() {
   const activeSection =
     activeSectionState?.path === pathname
       ? activeSectionState.section
-      : PAGE_SECTIONS[pathname]?.[0] ?? null;
+      : TRACKED_PAGE_SECTIONS[pathname]?.[0] ?? null;
 
-  // Polarity-adaptive header (smoothly transitions ink over `.paper` light bands)
+  // Listen to scroll events to switch navbar colors cleanly over light sections
   useEffect(() => {
     let rafId = 0;
 
-    const updateHeaderSurface = () => {
+    const updateHeaderColors = () => {
       rafId = 0;
-      setScrolled(window.scrollY > 24);
+      setHasScrolled(window.scrollY > 24);
 
-      const navMidY = 44;
-      let isLight = false;
+      const navbarMiddleY = 44;
+      let overLight = false;
+
       document
-        .querySelectorAll<HTMLElement>('.paper, [data-nav-theme="light"]')
-        .forEach((band) => {
-          const rect = band.getBoundingClientRect();
-          if (rect.top <= navMidY && rect.bottom >= navMidY) {
-            isLight = true;
+        .querySelectorAll<HTMLElement>(
+          '.light-surface, [data-nav-theme="light"]'
+        )
+        .forEach((section) => {
+          const rect = section.getBoundingClientRect();
+          if (rect.top <= navbarMiddleY && rect.bottom >= navbarMiddleY) {
+            overLight = true;
           }
         });
 
-      if (isLight) {
+      // If a dark curved overlay covers the light section, flip back to dark mode
+      if (overLight) {
         document
           .querySelectorAll<HTMLElement>('[data-nav-theme="dark"]')
-          .forEach((overlay) => {
-            const rect = overlay.getBoundingClientRect();
-            if (rect.top <= navMidY && rect.bottom >= navMidY) {
-              isLight = false;
+          .forEach((darkOverlay) => {
+            const rect = darkOverlay.getBoundingClientRect();
+            if (rect.top <= navbarMiddleY && rect.bottom >= navbarMiddleY) {
+              overLight = false;
             }
           });
       }
 
       setOverLightState((prev) =>
-        prev.path === pathname && prev.light === isLight
+        prev.path === pathname && prev.light === overLight
           ? prev
-          : { path: pathname, light: isLight }
+          : { path: pathname, light: overLight }
       );
     };
 
     const onScroll = () => {
-      if (!rafId) rafId = requestAnimationFrame(updateHeaderSurface);
+      if (!rafId) rafId = requestAnimationFrame(updateHeaderColors);
     };
 
-    updateHeaderSurface();
+    updateHeaderColors();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
@@ -89,9 +112,9 @@ export default function Navbar() {
     };
   }, [pathname]);
 
-  // Live scroll-spy for multi-section pages (/about & /explore)
+  // Live scroll-spy for `/about` and `/explore`
   useEffect(() => {
-    const sectionIds = PAGE_SECTIONS[pathname];
+    const sectionIds = TRACKED_PAGE_SECTIONS[pathname];
     if (!sectionIds) return;
 
     let rafId = 0;
@@ -168,7 +191,7 @@ export default function Navbar() {
     setMobileState({ path: pathname, open });
   };
 
-  const isGroupCurrent = (group: NavGroup) => {
+  const isGroupCurrent = (group: NavigationMenuGroup) => {
     if (group.id === "about") return pathname === "/about";
     if (group.id === "projects") {
       return pathname === "/projects" || pathname.startsWith("/projects/");
@@ -183,8 +206,8 @@ export default function Navbar() {
   const isItemActive = (itemHref: string) => {
     const [itemPath, itemHash = ""] = itemHref.split("#");
     if (pathname !== itemPath) return false;
-    if (PAGE_SECTIONS[pathname]) {
-      return itemHash === (activeSection ?? PAGE_SECTIONS[pathname][0]);
+    if (TRACKED_PAGE_SECTIONS[pathname]) {
+      return itemHash === (activeSection ?? TRACKED_PAGE_SECTIONS[pathname][0]);
     }
     return itemHash === "";
   };
@@ -197,7 +220,8 @@ export default function Navbar() {
     }
   };
 
-  const navRef = useRef<HTMLElement>(null);
+  // Reference to the <header> tag so clicking outside closes any open menu
+  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -208,7 +232,10 @@ export default function Navbar() {
     };
 
     const onPointerDown = (event: MouseEvent) => {
-      if (navRef.current && !navRef.current.contains(event.target as Node)) {
+      if (
+        headerRef.current &&
+        !headerRef.current.contains(event.target as Node)
+      ) {
         setDropdownState(null);
       }
     };
@@ -223,13 +250,13 @@ export default function Navbar() {
 
   return (
     <header
-      ref={navRef}
-      className={`site-header ${scrolled ? "is-scrolled" : ""} ${
-        overLight && !mobileOpen ? "is-over-light" : ""
+      ref={headerRef}
+      className={`site-header ${hasScrolled ? "is-scrolled" : ""} ${
+        isOverLightSection && !mobileOpen ? "is-over-light" : ""
       }`}
     >
       <nav aria-label="Primary navigation" className="site-navbar">
-        {/* Top-left official club logo (app/icon.png via ClubLogo) */}
+        {/* Top-left club logo (`app/icon.png`) */}
         <Link
           href="/"
           className="nav-brand"
@@ -241,7 +268,7 @@ export default function Navbar() {
           </span>
         </Link>
 
-        {/* Center desktop navigation with moving neural-wave underlines */}
+        {/* Center desktop links with animated blue EEG underline & compact submenus */}
         <div className="nav-desktop">
           {navGroups.map((group) => (
             <DesktopDropdown
@@ -264,7 +291,7 @@ export default function Navbar() {
           ))}
         </div>
 
-        {/* Right Join Us CTA */}
+        {/* Right Join Us pill CTA + mobile menu toggle */}
         <div className="nav-right">
           <Link
             href="/apply"
@@ -272,7 +299,7 @@ export default function Navbar() {
             onClick={() => handleSamePageTopClick("/apply")}
           >
             <span>Join Us</span>
-            <span aria-hidden="true">↗</span>
+            <span aria-hidden="true">→</span>
           </Link>
 
           <button
@@ -312,7 +339,7 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* Mobile drawer */}
+      {/* Full-screen mobile menu drawer */}
       {mobileOpen && (
         <div id="mobile-nav-drawer" className="nav-mobile-drawer">
           <div className="nav-mobile-inner">
@@ -356,7 +383,7 @@ export default function Navbar() {
               className="nav-join-button nav-mobile-join"
             >
               <span>Join Us</span>
-              <span aria-hidden="true">↗</span>
+              <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>
@@ -375,7 +402,7 @@ function DesktopDropdown({
   onNavigateTop,
   onClose,
 }: {
-  group: NavGroup;
+  group: NavigationMenuGroup;
   isOpen: boolean;
   isCurrent: boolean;
   isItemActive: (href: string) => boolean;
@@ -385,7 +412,7 @@ function DesktopDropdown({
   onClose: () => void;
 }) {
   const menuId = `nav-menu-${group.id}`;
-  const isWide = group.items.length > 4;
+  const isProjectsMenu = group.id === "projects";
 
   const handleKeyDown = (event: ReactKeyboardEvent<HTMLButtonElement>) => {
     if (event.key === "ArrowDown" && !isOpen) {
@@ -397,7 +424,7 @@ function DesktopDropdown({
     }
   };
 
-  const chevronSvg = (
+  const chevronIcon = (
     <svg
       className="nav-chevron"
       viewBox="0 0 16 16"
@@ -418,9 +445,9 @@ function DesktopDropdown({
     >
       {group.href ? (
         <span
-          className={`nav-dropdown-trigger nav-dropdown-split ${
-            isOpen ? "is-open" : ""
-          } ${isCurrent ? "is-current" : ""}`}
+          className={`nav-dropdown-trigger ${isOpen ? "is-open" : ""} ${
+            isCurrent ? "is-current" : ""
+          }`}
         >
           <Link
             href={group.href}
@@ -439,7 +466,7 @@ function DesktopDropdown({
             aria-label={`Toggle ${group.label} menu`}
             className="nav-dropdown-caret-btn"
           >
-            {chevronSvg}
+            {chevronIcon}
           </button>
         </span>
       ) : (
@@ -454,17 +481,20 @@ function DesktopDropdown({
           }`}
         >
           <span>{group.label}</span>
-          {chevronSvg}
+          {chevronIcon}
         </button>
       )}
 
+      {/* Slim single-column floating menu */}
       {isOpen && (
         <div
           id={menuId}
-          className={`nav-dropdown-panel-wrap ${isWide ? "is-wide" : ""}`}
+          className={`nav-dropdown-panel-wrap ${
+            isProjectsMenu ? "is-projects" : ""
+          }`}
         >
           <div className="nav-dropdown-panel">
-            <ul className={`nav-dropdown-list ${isWide ? "is-two-col" : ""}`}>
+            <ul className="nav-dropdown-list">
               {group.items.map((item) => (
                 <li
                   key={`${group.id}-${item.label}`}
@@ -492,7 +522,7 @@ function DesktopMenuItem({
   onNavigateTop,
   onClose,
 }: {
-  item: NavChildItem;
+  item: MenuSubItem;
   isActive: boolean;
   onNavigateTop: (href: string) => void;
   onClose: () => void;
@@ -506,15 +536,10 @@ function DesktopMenuItem({
         onClick={onClose}
         className="nav-dropdown-item"
       >
-        <div className="nav-dropdown-item-top">
-          <span className="nav-dropdown-item-label">{item.label}</span>
-          <span className="nav-external-arrow" aria-hidden="true">
-            ↗
-          </span>
-        </div>
-        {item.description && (
-          <p className="nav-dropdown-item-desc">{item.description}</p>
-        )}
+        <span className="nav-dropdown-item-label">{item.label}</span>
+        <span className="nav-external-arrow" aria-hidden="true">
+          ↗
+        </span>
       </a>
     );
   }
@@ -530,19 +555,14 @@ function DesktopMenuItem({
         isActive ? "is-active-item" : ""
       }`}
     >
-      <div className="nav-dropdown-item-top">
-        <span className="nav-dropdown-item-label">{item.label}</span>
-        {isActive ? (
-          <span className="nav-active-pill">Viewing</span>
-        ) : item.isOverview ? (
-          <span className="nav-external-arrow" aria-hidden="true">
-            →
-          </span>
-        ) : null}
-      </div>
-      {item.description && (
-        <p className="nav-dropdown-item-desc">{item.description}</p>
-      )}
+      <span className="nav-dropdown-item-label">{item.label}</span>
+      {isActive ? (
+        <span className="nav-active-pill">Viewing</span>
+      ) : item.isOverview ? (
+        <span className="nav-external-arrow" aria-hidden="true">
+          →
+        </span>
+      ) : null}
     </Link>
   );
 }
@@ -553,7 +573,7 @@ function MobileMenuItem({
   onNavigateTop,
   onClose,
 }: {
-  item: NavChildItem;
+  item: MenuSubItem;
   isActive: boolean;
   onNavigateTop: (href: string) => void;
   onClose: () => void;

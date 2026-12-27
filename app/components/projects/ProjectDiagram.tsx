@@ -8,14 +8,14 @@
  * that automatically pause when reduced motion is enabled.
  */
 
-import type { ProjectWaveStyle } from "@/content/types";
+import type { ProjectDiagramType } from "@/content/types";
 
 interface ProjectDiagramProps {
-  waveStyle: ProjectWaveStyle;
+  waveStyle: ProjectDiagramType;
   label: string;
 }
 
-export const PROJECT_DIAGRAM_CAPTIONS: Record<ProjectWaveStyle, string> = {
+export const PROJECT_DIAGRAM_CAPTIONS: Record<ProjectDiagramType, string> = {
   ssvep: "Example SSVEP Concept (8–15 Hz)",
   analog: "Electrodes → Analog PCB → Firmware",
   flight: "EEG/EMG → ML Decode → Flight Control",

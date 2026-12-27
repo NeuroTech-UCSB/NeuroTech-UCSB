@@ -1,3 +1,15 @@
+/**
+ * ============================================================================
+ * JOIN US PAGE (`/apply`) — Recruitment Overview & Embedded Google Forms Hub
+ * ============================================================================
+ *
+ * - When `application.status` in `content/site-settings.ts` is `"closed"`,
+ *   this page shows the recruitment snapshot and the 5 role tracks.
+ * - When you set `status: "open"` and paste Google Form URLs into `forms`,
+ *   this page automatically switches to the interactive multi-tab Google Forms
+ *   hub (`ApplicationFormsHub.tsx`) where students can apply right on the page.
+ */
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -5,8 +17,8 @@ import {
   getProjectsCatalog,
   getSiteSettings,
 } from "@/content/get-content";
-import { DisciplineTracks } from "@/app/components/shared/DisciplineTracks";
-import { CurvedSection } from "@/app/components/shared/CurvedSection";
+import { MajorExplorer } from "@/app/components/shared/MajorExplorer";
+import { CurvedDividerSection } from "@/app/components/shared/CurvedDividerSection";
 import type { ApplicationFormTrack } from "@/content/types";
 import { ApplicationFormsHub } from "./ApplicationFormsHub";
 import "./apply.css";
@@ -19,25 +31,22 @@ export const metadata: Metadata = {
 
 const JOIN_STEPS = [
   {
-    num: "1",
-    shape: "circle",
+    num: "01",
     title: "Explore our teams",
     detail:
-      "Browse our six hardware, BCI, and clinical projects—plus publishing and officer tracks. Any UCSB major is welcome.",
+      "Read through our six hardware, BCI, and clinical teams, plus publishing and officer roles. Any UCSB major can apply.",
   },
   {
-    num: "2",
-    shape: "square",
+    num: "02",
     title: "Pick an open track",
     detail:
-      "When fall recruitment opens, dedicated forms for each open track appear directly on this page.",
+      "When fall recruitment opens, dedicated Google Forms for every open role appear directly on this page.",
   },
   {
-    num: "3",
-    shape: "diamond",
-    title: "Learn & build on campus",
+    num: "03",
+    title: "Learn and build on campus",
     detail:
-      "Get paired with project leads and teammates from across UCSB to design, code, test, or publish together.",
+      "Join project leads and teammates from across UCSB to design circuits, write code, run studies, or publish articles together.",
   },
 ];
 
@@ -51,6 +60,7 @@ export default function ApplyPage() {
     (social) => social.id === "instagram" && social.href
   );
 
+  // Collect every form track marked `open: true` with a valid Google Form URL
   const configuredForms = (application.forms ?? []).filter(
     (form): form is ApplicationFormTrack & { formUrl: string } =>
       Boolean(form.open && form.formUrl)
@@ -79,13 +89,13 @@ export default function ApplyPage() {
 
   return (
     <>
-      {/* Asymmetric 60/40 Recruitment Split */}
-      <section className="apply-hero">
-        <div className="wrap">
-          <div className="apply-hero-split">
-            <div className="apply-hero-left">
-              <p className="eyebrow">Join Us</p>
-              <h1 className="apply-hero-title">Join NeuroTech@UCSB</h1>
+      {/* Top 60/40 Recruitment Intro & Cycle Summary */}
+      <section className="apply-header">
+        <div className="page-container">
+          <div className="apply-header-split">
+            <div className="apply-header-left">
+              <p className="section-label">Join Us</p>
+              <h1 className="apply-header-title">Join NeuroTech@UCSB</h1>
 
               {!hasOpenForms && (
                 <div className="apply-status-row">
@@ -98,33 +108,33 @@ export default function ApplyPage() {
                 </div>
               )}
 
-              <p className="page-lead">{application.body}</p>
+              <p className="page-intro-text">{application.body}</p>
 
-              <div className="apply-hero-actions">
+              <div className="apply-header-actions">
                 {instagram?.href && (
                   <a
                     href={instagram.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="fill-swipe-cta is-outlined"
+                    className="slide-fill-button is-outlined"
                   >
-                    <span className="fill-swipe-label">
+                    <span className="slide-fill-label">
                       <span>Follow {instagram.handle}</span>
                       <span aria-hidden="true">↗</span>
                     </span>
                   </a>
                 )}
-                <Link href="/#contact" className="sweep-link">
+                <Link href="/#contact" className="underline-hover-link">
                   Contact us
                 </Link>
-                <Link href="/explore#faq" className="sweep-link">
+                <Link href="/explore#faq" className="underline-hover-link">
                   <span>Read the FAQ</span>
                   <span aria-hidden="true">→</span>
                 </Link>
               </div>
             </div>
 
-            {/* Right: Recruitment Cycle Snapshot */}
+            {/* Right: Recruitment Cycle Summary Box */}
             <aside
               aria-label="Recruitment cycle overview"
               className="apply-cycle-panel"
@@ -147,11 +157,11 @@ export default function ApplyPage() {
                 </div>
                 <div className="apply-cycle-row">
                   <dt>Experience</dt>
-                  <dd>None required — learn on a team</dd>
+                  <dd>None required, learn on a team</dd>
                 </div>
                 <div className="apply-cycle-row">
-                  <dt>Open Areas</dt>
-                  <dd>{plannedRoles.length} club recruitment tracks</dd>
+                  <dt>Club Tracks</dt>
+                  <dd>{plannedRoles.length} recruitment areas</dd>
                 </div>
               </dl>
             </aside>
@@ -159,15 +169,15 @@ export default function ApplyPage() {
         </div>
       </section>
 
-      {/* Live Multi-Form Tabbed Google Forms Hub when open, OR Spline-Connected Flow on unified curved lab paper */}
+      {/* Live Multi-Form Google Forms Hub (when open) OR Clean 2-Column Process + Role Tracks */}
       {hasOpenForms ? (
         <ApplicationFormsHub forms={openForms} />
       ) : (
         plannedRoles.length > 0 && (
-          <CurvedSection tone="paper">
-            <div className="wrap block">
+          <CurvedDividerSection tone="light">
+            <div className="page-container section-spacing">
               <div className="section-head">
-                <p className="eyebrow">How Recruitment Works</p>
+                <p className="section-label">How Recruitment Works</p>
                 <h2>Ways to get involved next cycle</h2>
                 <p>
                   When applications reopen
@@ -178,15 +188,12 @@ export default function ApplyPage() {
                 </p>
               </div>
 
-              <div className="apply-spline-layout">
+              <div className="apply-process-layout">
                 <ol className="apply-steps-col">
                   {JOIN_STEPS.map((step) => (
                     <li key={step.num} className="apply-step-item">
-                      <span
-                        className={`apply-step-marker is-${step.shape}`}
-                        aria-hidden="true"
-                      >
-                        <span className="apply-step-num">{step.num}</span>
+                      <span className="apply-step-badge" aria-hidden="true">
+                        {step.num}
                       </span>
                       <div>
                         <h3 className="apply-step-title">{step.title}</h3>
@@ -195,45 +202,6 @@ export default function ApplyPage() {
                     </li>
                   ))}
                 </ol>
-
-                <svg
-                  className="apply-spline-connectors"
-                  viewBox="0 0 140 460"
-                  preserveAspectRatio="none"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M 4 64 C 72 64, 68 48, 136 48"
-                    stroke="#164db0"
-                    strokeWidth="1.5"
-                    strokeOpacity="0.45"
-                  />
-                  <path
-                    d="M 4 64 C 72 64, 68 136, 136 136"
-                    stroke="#164db0"
-                    strokeWidth="1.5"
-                    strokeOpacity="0.35"
-                  />
-                  <path
-                    d="M 4 230 C 72 230, 68 230, 136 230"
-                    stroke="#c99300"
-                    strokeWidth="1.8"
-                    strokeOpacity="0.65"
-                  />
-                  <path
-                    d="M 4 230 C 72 230, 68 320, 136 320"
-                    stroke="#c99300"
-                    strokeWidth="1.5"
-                    strokeOpacity="0.4"
-                  />
-                  <path
-                    d="M 4 388 C 72 388, 68 412, 136 412"
-                    stroke="#147c75"
-                    strokeWidth="1.7"
-                    strokeOpacity="0.6"
-                  />
-                </svg>
 
                 <ol className="apply-rail-tracks">
                   {plannedRoles.map((role, index) => (
@@ -250,25 +218,25 @@ export default function ApplyPage() {
                 </ol>
               </div>
             </div>
-          </CurvedSection>
+          </CurvedDividerSection>
         )
       )}
 
-      {/* Unified Curved Dark Return: Interactive UCSB Major Explorer */}
-      <CurvedSection tone="dark">
-        <div className="wrap block">
+      {/* Curved Dark Return: Interactive UCSB Major Explorer */}
+      <CurvedDividerSection tone="dark">
+        <div className="page-container section-spacing">
           <div className="section-head">
-            <p className="eyebrow">All Majors Welcome</p>
-            <h2>Open to every UCSB major</h2>
-            <p>{homepage.disciplines.body}</p>
+            <p className="section-label">All Majors Welcome</p>
+            <h2>{homepage.majorExplorer.heading}</h2>
+            <p>{homepage.majorExplorer.body}</p>
           </div>
 
-          <DisciplineTracks
-            tracks={homepage.disciplines.tracks}
+          <MajorExplorer
+            areas={homepage.majorExplorer.areas}
             projects={projectsCatalog.projects}
           />
         </div>
-      </CurvedSection>
+      </CurvedDividerSection>
     </>
   );
 }

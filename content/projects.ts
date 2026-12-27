@@ -4,12 +4,12 @@
  * ============================================================================
  *
  * This single file powers:
- *   1. The Homepage "See what we're building" cards & `/projects` overview
+ *   1. The Homepage "See what we're building" cards and `/projects` directory
  *   2. All six individual project pages (`/projects/<slug>`)
  *
- * - `shortSummary` is the short plain-English hook shown on project cards.
+ * - `shortSummary` is the short 1-sentence hook shown on project cards.
  * - `overviewParagraphs` & `howItWorksBody` give the full technical breakdown
- *   once someone clicks into the project page.
+ *   once someone clicks into a project page.
  */
 
 import type { ProjectsCatalogContent } from "./types";
@@ -17,7 +17,7 @@ import type { ProjectsCatalogContent } from "./types";
 export const projectsCatalogContent: ProjectsCatalogContent = {
   heading: "Projects",
   intro:
-    "Six student-led teams at UC Santa Barbara exploring custom brain-sensing hardware, hands-free interfaces, optical sensing, machine learning, and faculty-proposed research.",
+    "Six student teams at UC Santa Barbara working on custom brain-sensing hardware, hands-free interfaces, optical sensors, machine learning, and faculty research.",
   projects: [
     {
       slug: "adaptive-bci-room",
@@ -25,18 +25,18 @@ export const projectsCatalogContent: ProjectsCatalogContent = {
       shortTag: "SSVEP · Brain-Computer Interface",
       category: "bci",
       categoryLabel: "BCI & Control",
-      accentTone: "gold",
-      waveStyle: "ssvep",
+      accentColor: "gold",
+      diagramType: "ssvep",
       shortSummary:
-        "Exploring how looking at a flashing light could turn a lamp or fan on and off using only your brainwaves.",
+        "Exploring how looking at a flashing light could switch a lamp or fan on and off using only your brainwaves",
       overviewParagraphs: [
-        "Adaptive BCI Room is investigating steady-state visual evoked potentials (SSVEP), a brain-computer interface approach where a person wearing an EEG headset focuses on a light pulsing at a specific frequency.",
-        "For example, an SSVEP interface could let someone switch a lamp, fan, or speaker on or off by looking toward a flashing light placed next to it. Right now, the team is focusing on the EEG signal processing, embedded firmware, and classification methods behind that concept.",
+        "Adaptive BCI Room studies steady-state visual evoked potentials (SSVEP), a brain-computer interface method where someone wearing an EEG headset focuses on a light flashing at a fixed rate.",
+        "As an example application, an SSVEP system could let a person turn a lamp, fan, or speaker on or off just by looking at a flashing light placed next to it. Right now, the team is focused on the EEG signal processing, embedded firmware, and classification methods behind that idea.",
       ],
       howItWorksHeading: "How the SSVEP concept works",
       howItWorksBody: [
-        "When someone looks steadily at a visual stimulus flashing at a constant rate, electrical activity in the visual cortex tends to oscillate at that same frequency. By filtering incoming EEG signals and checking which frequency stands out, software can infer which target the user is attending to.",
-        "Turning that principle into dependable control requires clean signal acquisition, artifact rejection, and firmware that maps classified outputs to a physical or simulated action.",
+        "When you look steadily at a light pulsing at a constant frequency, electrical activity in your visual cortex tends to oscillate at that same frequency. By filtering the incoming EEG stream and checking which frequency spikes, software can infer which target you are looking at.",
+        "Making that reliable takes clean electrode contact, noise filtering, and firmware that maps classified outputs to a physical or simulated switch.",
       ],
       scopeNote:
         "Controlling room devices is an example application of SSVEP, not a finished hardware system or medical device built by the team.",
@@ -63,30 +63,30 @@ export const projectsCatalogContent: ProjectsCatalogContent = {
       shortTag: "Open Hardware · Custom Headset",
       category: "hardware",
       categoryLabel: "Hardware & Sensing",
-      accentTone: "cyan",
-      waveStyle: "analog",
+      accentColor: "cyan",
+      diagramType: "analog",
       shortSummary:
-        "Commercial EEG headsets cost thousands—so we're designing and building our own brain-sensing headset from scratch.",
+        "Commercial EEG headsets cost thousands, so we're designing and building our own brain-sensing headset from scratch",
       overviewParagraphs: [
-        "Research-grade commercial EEG headsets often cost hundreds or thousands of dollars, which limits how many student teams can run hardware experiments at once. DIY EEG exists to lower that barrier.",
-        "The team is working through the full hardware cycle: mechanical headset framing in CAD, custom analog amplification and filtering circuits, embedded firmware for digital readout, and bench testing on real biosignals.",
+        "Research-grade EEG headsets often cost hundreds or thousands of dollars, which limits how many student teams can run hardware experiments at once. We started DIY EEG to build a lower-cost headset ourselves.",
+        "The team works through the full hardware cycle: mechanical headset framing in CAD, custom analog amplification and filtering boards, embedded firmware for digital readout, and bench testing on real signals.",
       ],
       howItWorksHeading: "What goes into building an EEG from scratch",
       howItWorksBody: [
-        "Scalp EEG signals live in the microvolt range, far smaller than ambient electrical noise from power lines and muscle movement. A usable headset has to place electrodes consistently, amplify faint voltage changes cleanly, and filter out interference before digitizing the signal.",
-        "Students on this team split across circuit and PCB design, 3D printing and mechanical fit, embedded firmware, and signal analysis so each piece can be tested and iterated together.",
+        "Scalp EEG signals sit in the microvolt range, far weaker than electrical noise from wall outlets and muscle movement. A working headset needs steady electrode contact, clean amplification, and filtering before digitizing the signal.",
+        "Students split across circuit and PCB design, 3D printing and mechanical fit, embedded firmware, and signal analysis so each part can be tested together.",
       ],
       skills: [
-        "Circuit / PCB Design",
+        "Circuit & PCB Design",
         "Embedded Firmware",
         "Signal Processing",
-        "3D Printing / CAD",
+        "3D Printing & CAD",
       ],
       contextItems: [
         { label: "Focus Area", value: "Hardware & Sensing" },
         {
           label: "Goal",
-          value: "Accessible, student-built EEG hardware for club teams",
+          value: "Affordable, student-built EEG hardware for club teams",
         },
         {
           label: "Who Can Join",
@@ -102,23 +102,23 @@ export const projectsCatalogContent: ProjectsCatalogContent = {
       shortTag: "BCI / HCI · Drone Control",
       category: "bci",
       categoryLabel: "BCI & Control",
-      accentTone: "gold",
-      waveStyle: "flight",
+      accentColor: "gold",
+      diagramType: "flight",
       shortSummary:
-        "Teaching a quadcopter to respond to real brain and muscle signals instead of a handheld controller.",
+        "Training a quadcopter to respond to brain and muscle signals instead of a handheld controller",
       overviewParagraphs: [
-        "PsyCopter continues our club's brain- and human-computer interface drone project. The team works on translating neural and muscular inputs into stable, intentional flight commands.",
-        "Because safe drone control leaves very little margin for noisy predictions, the work brings together biosignal acquisition, machine learning, 3D modeling, embedded firmware, and simulation testing before live flight trials.",
+        "PsyCopter continues our club's brain- and human-computer interface drone project. The team translates neural and muscle recordings into predictable flight commands.",
+        "Because flying hardware leaves little room for false triggers, the group combines biosignal acquisition, machine learning, 3D modeling, embedded firmware, and simulation testing before live flight trials.",
       ],
       howItWorksHeading: "From biosignals to flight commands",
       howItWorksBody: [
-        "Raw EEG and muscle recordings are noisy and vary from person to person. The software side focuses on cleaning incoming streams, extracting repeatable features, and training classifiers that separate intentional commands from baseline activity.",
-        "On the control side, students test command mappings in simulation and hardware setups so flight behavior remains predictable and safely supervised.",
+        "Raw EEG and muscle recordings are noisy and differ from person to person. On the software side, students clean incoming streams, extract repeatable features, and train classifiers to separate intentional commands from resting activity.",
+        "On the control side, the team tests command mappings in simulation and supervised bench setups so flight behavior stays steady and safe.",
       ],
       skills: [
         "Embedded Firmware",
         "ML Implementation",
-        "3D Modelling",
+        "3D Modeling",
         "Simulation & Testing",
       ],
       contextItems: [
@@ -141,18 +141,18 @@ export const projectsCatalogContent: ProjectsCatalogContent = {
       shortTag: "Optical Sensing · Wearable",
       category: "hardware",
       categoryLabel: "Hardware & Sensing",
-      accentTone: "cyan",
-      waveStyle: "optical",
+      accentColor: "cyan",
+      diagramType: "optical",
       shortSummary:
-        "Using gentle near-infrared light to read brain activity through a low-cost wearable sensor.",
+        "Using near-infrared light to track brain blood-oxygen changes with a low-cost wearable sensor",
       overviewParagraphs: [
-        "While EEG measures electrical activity across the scalp, functional near-infrared spectroscopy (fNIRS) uses near-infrared light to track relative blood-oxygenation changes linked to cortical activity. Mini fNIRS explores how to build a compact, affordable optical sensor for student experiments.",
-        "The team combines optical circuit design, analog front-end hardware, and Python signal processing to measure returning light intensity and separate shallow scalp signals from deeper cortical readings.",
+        "While EEG measures electrical activity across the scalp, functional near-infrared spectroscopy (fNIRS) uses near-infrared light to track relative blood-oxygenation changes tied to cortical activity. Mini fNIRS aims to build a compact, low-cost optical sensor for student experiments.",
+        "The team combines optical circuit design, analog front-end boards, and Python signal processing to measure returning light intensity and separate shallow scalp signals from deeper cortical readings.",
       ],
       howItWorksHeading: "How optical brain sensing works",
       howItWorksBody: [
-        "Near-infrared light passes through skin and skull tissue, where oxygenated and deoxygenated hemoglobin absorb different wavelengths at different rates. Measuring how much light returns to a detector a short distance away reveals relative hemodynamic changes over time.",
-        "Students on Mini fNIRS work on emitter and detector geometry, low-noise circuit boards, and Python analysis pipelines to interpret those optical signals.",
+        "Near-infrared light passes through skin and skull tissue, where oxygenated and deoxygenated hemoglobin absorb different wavelengths at different rates. Measuring how much light reaches a nearby detector reveals relative blood-oxygen shifts over time.",
+        "Students on Mini fNIRS work on emitter and detector spacing, low-noise circuit boards, and Python pipelines to read those optical measurements.",
       ],
       skills: [
         "Signal Processing",
@@ -180,24 +180,20 @@ export const projectsCatalogContent: ProjectsCatalogContent = {
       shortTag: "Deep Learning · Clinical EEG",
       category: "research",
       categoryLabel: "Clinical & Research",
-      accentTone: "cobalt",
-      waveStyle: "clinical",
+      accentColor: "cobalt",
+      diagramType: "clinical",
       shortSummary:
-        "Training neural networks to spot abnormal brainwave patterns as early as possible on clinical EEG recordings.",
+        "Training neural networks to spot abnormal brainwave patterns as early as possible on clinical EEG datasets",
       overviewParagraphs: [
-        "Catching Seizures is a student research group studying how early machine learning and time-frequency signal analysis can identify abnormal EEG patterns.",
-        "This team works primarily with clinical EEG datasets, literature review, preprocessing pipelines, and model evaluation using convolutional neural networks (CNNs) and related methods.",
+        "Catching Seizures is a student research group studying how early machine learning and time-frequency signal analysis can detect abnormal EEG patterns.",
+        "Members work primarily with clinical EEG datasets, published benchmarks, preprocessing pipelines, and convolutional neural networks (CNNs).",
       ],
       howItWorksHeading: "Research question & approach",
       howItWorksBody: [
-        "The central question guiding the team is straightforward: how early can abnormal EEG data be distinguished from normal baseline recordings using CNNs and signal-processing methods?",
-        "Members practice cleaning multi-channel EEG recordings, reviewing published seizure-detection benchmarks, and testing how different windowing and classification architectures behave on real datasets.",
+        "The team asks how early abnormal EEG activity can be separated from normal baseline recordings using CNNs and signal-processing methods.",
+        "Students clean multi-channel EEG recordings, review published seizure-detection papers, and test how different window sizes and model architectures perform on clinical data.",
       ],
-      skills: [
-        "Machine Learning",
-        "Signal Processing",
-        "Conducting Research",
-      ],
+      skills: ["Machine Learning", "Signal Processing", "Conducting Research"],
       contextItems: [
         { label: "Focus Area", value: "Clinical & Research" },
         {
@@ -218,24 +214,20 @@ export const projectsCatalogContent: ProjectsCatalogContent = {
       shortTag: "Faculty Study · EEG Biofeedback",
       category: "research",
       categoryLabel: "Clinical & Research",
-      accentTone: "cobalt",
-      waveStyle: "biofeedback",
+      accentColor: "cobalt",
+      diagramType: "biofeedback",
       shortSummary:
-        "Testing with UCSB Prof. Emeritus Dr. Paul Hansma whether a handheld biofeedback device leaves a measurable shift in EEG brainwaves.",
+        "Testing with UCSB Prof. Emeritus Dr. Paul Hansma whether a handheld biofeedback tool shifts EEG brainwaves",
       overviewParagraphs: [
-        "Proposed by UCSB Physics Professor Emeritus Dr. Paul Hansma, this interdisciplinary project brings students into human-subjects biofeedback research around chronic pain.",
-        "Dr. Hansma developed the CalmWand, a handheld biofeedback tool aimed at helping users calm nervous-system stress responses. The club's student team is studying whether EEG recordings capture measurable brain-wave changes before and after a CalmWand session.",
+        "Proposed by UCSB Physics Professor Emeritus Dr. Paul Hansma, this study involves student researchers in human-subjects biofeedback work around chronic pain.",
+        "Dr. Hansma developed the CalmWand, a handheld biofeedback device aimed at helping users calm stress responses. Our student team is testing whether EEG recordings show measurable shifts before and after a CalmWand session.",
       ],
       howItWorksHeading: "What the student team studies",
       howItWorksBody: [
-        "The team's core research question asks whether there is a measurable shift in EEG activity when comparing baseline recordings taken before using the CalmWand with recordings taken afterward.",
-        "Students gain experience with human-subjects research methods, EEG data collection, spectral signal processing, and statistical analysis with faculty guidance.",
+        "The study compares baseline EEG recordings taken before using the CalmWand with recordings taken afterward to look for measurable changes.",
+        "Students practice human-subjects research methods, EEG data collection, spectral signal processing, and statistical analysis with faculty guidance.",
       ],
-      skills: [
-        "Data Analysis",
-        "Human Subjects Research",
-        "Signal Processing",
-      ],
+      skills: ["Data Analysis", "Human-Subjects Research", "Signal Processing"],
       contextItems: [
         { label: "Focus Area", value: "Clinical & Research" },
         {

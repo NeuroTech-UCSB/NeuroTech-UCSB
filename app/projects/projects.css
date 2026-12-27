@@ -1,7 +1,11 @@
 /*
  * ============================================================================
- * PROJECTS.CSS — Zero-Hero 50/50 Workspace + Individual Project Detail Sheet
+ * PROJECTS.CSS — Projects Directory + Individual Project Detail Pages
  * ============================================================================
+ *
+ * Styles two routes:
+ * 1. `/projects` — 2-column directory (clickable list on left, live sticky preview on right)
+ * 2. `/projects/[slug]` — Individual technical breakdown page (sticky diagram + reading stages)
  */
 
 /* --- /projects: Zero-Hero 50/50 Master-Detail Workspace --- */
