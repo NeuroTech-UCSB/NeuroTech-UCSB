@@ -1,0 +1,419 @@
+/*
+ * ============================================================================
+ * FOOTER.CSS — Streamlined Footer + Embedded Contact Form
+ * ============================================================================
+ */
+
+.site-footer {
+  position: relative;
+  z-index: 5;
+  background-color: rgba(5, 7, 11, 0.98);
+  color: var(--color-text-soft);
+}
+
+.footer-container {
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 64px var(--page-side-padding) 48px;
+}
+
+.footer-top-divider {
+  margin-bottom: 52px;
+}
+
+.footer-grid {
+  display: grid;
+  gap: 48px;
+  align-items: start;
+}
+
+/* Left info column */
+.footer-info-column {
+  max-width: 440px;
+}
+
+.footer-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.footer-brand-name {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.footer-description {
+  margin: 16px 0 0;
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--color-text-muted);
+}
+
+/* Compact top-level quick links (no repetitive full navbar dump) */
+.footer-quick-nav {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+}
+
+.footer-quick-item {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+a.footer-quick-item:hover {
+  color: var(--color-gold);
+}
+
+/* Social links row */
+.footer-socials {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--color-bg-navy);
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.footer-social-link:hover {
+  border-color: var(--border-cyan);
+  background-color: rgba(12, 60, 110, 0.55);
+  color: var(--color-gold);
+}
+
+.footer-social-arrow {
+  color: var(--color-cyan);
+}
+
+/* Right embedded Contact Form card */
+.footer-contact-card {
+  padding: 32px clamp(1.25rem, 3.5vw, 2.25rem);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--color-bg-navy);
+  box-shadow: var(--shadow-deep);
+}
+
+.footer-contact-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.footer-contact-heading {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.footer-copy-email-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(76, 201, 192, 0.36);
+  background-color: rgba(4, 19, 37, 0.6);
+  font-family: var(--font-tech);
+  font-size: 0.72rem;
+  color: var(--color-cyan);
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.footer-copy-email-btn:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+}
+
+.footer-copy-email-btn.is-copied {
+  border-color: var(--color-cyan);
+  color: var(--color-text);
+}
+
+/* High-craft transition #7: animated success checkmark draw-in */
+@keyframes check-draw {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.success-check-svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--color-cyan);
+}
+
+.success-check-path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 0;
+  animation: check-draw 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.contact-form {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-form-row {
+  display: grid;
+  gap: 14px;
+}
+
+.contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.contact-label {
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--color-text-soft);
+}
+
+.contact-input,
+.contact-select,
+.contact-textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background-color: rgba(4, 19, 37, 0.78);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.contact-input::placeholder,
+.contact-textarea::placeholder {
+  color: rgba(147, 180, 212, 0.55);
+}
+
+.contact-input:focus,
+.contact-select:focus,
+.contact-textarea:focus {
+  border-color: var(--color-cyan);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(76, 201, 192, 0.25);
+}
+
+.contact-textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.contact-form-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.contact-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-gold);
+  color: var(--color-bg-navy);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.contact-submit-btn:hover {
+  background-color: var(--color-gold-hover);
+  transform: translateY(-1px);
+}
+
+.contact-helper-note {
+  margin: 0;
+  font-family: var(--font-tech);
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+}
+
+.contact-status-feedback {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-tech);
+  font-size: 0.76rem;
+  color: var(--color-cyan);
+}
+
+/* Bottom bar */
+.footer-bottom {
+  margin-top: 52px;
+  padding-top: 26px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.footer-copyright {
+  margin: 0;
+  font-family: var(--font-tech);
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 640px) {
+  .contact-form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-bottom {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: 0.92fr 1.15fr;
+    gap: 56px;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   COMPACT FOOTER — Shown on interior pages (e.g. /projects)
+   ---------------------------------------------------------------------------- */
+
+.site-footer-compact {
+  border-top: 1px solid rgba(147, 180, 212, 0.14);
+  background-color: var(--color-bg-deep);
+}
+
+.footer-compact-container {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 28px var(--page-side-padding) 26px;
+}
+
+.footer-compact-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px 28px;
+}
+
+.footer-compact-brand {
+  font-family: var(--font-heading);
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.footer-compact-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+}
+
+.footer-compact-socials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+
+.footer-compact-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  color: var(--color-text-soft);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.footer-compact-social-link:hover {
+  color: var(--color-gold);
+}
+
+.footer-compact-bottom {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.footer-compact-email {
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.footer-compact-email:hover {
+  color: var(--color-cyan);
+}
+
+@media (min-width: 640px) {
+  .footer-compact-bottom {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+@media (min-width: 900px) {
+  .footer-compact-main {
+    flex-direction: row;
+    align-items: center;
+  }
+}

@@ -1,0 +1,216 @@
+/*
+ * ============================================================================
+ * PUBLISHING.CSS — Airy Coming Soon Layout for Podcast & Articles
+ * ============================================================================
+ */
+
+.publishing-page {
+  position: relative;
+  min-height: 100vh;
+  background-color: transparent;
+  color: var(--color-text);
+  overflow-x: clip;
+  padding: 120px 0 96px;
+}
+
+.publishing-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 var(--page-side-padding);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Persistent sliding 50/50 toggle between Podcast & Articles */
+.publishing-switch-nav {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 240px;
+  border-bottom: 1px solid rgba(147, 180, 212, 0.2);
+}
+
+.publishing-switch-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px 12px;
+  font-family: var(--font-tech);
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.publishing-switch-link:hover {
+  color: var(--color-text);
+}
+
+.publishing-switch-link.is-active {
+  color: var(--color-gold);
+}
+
+.publishing-switch-indicator {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 50%;
+  height: 2px;
+  background-color: var(--color-gold);
+  transform: translateX(0%);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.publishing-switch-indicator.is-right {
+  transform: translateX(100%);
+}
+
+@keyframes publishing-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.publishing-content-swap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: publishing-fade 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Spacious centered Coming Soon centerpiece */
+.publishing-hero-centered {
+  width: 100%;
+  max-width: 640px;
+  padding: clamp(4.25rem, 10vh, 7rem) 0 clamp(4rem, 9vh, 6rem);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.publishing-eyebrow {
+  margin: 0;
+  font-family: var(--font-tech);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-cyan);
+}
+
+.publishing-heading {
+  margin: 14px 0 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2.8rem, 6.2vw, 4.4rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+}
+
+.publishing-soon-pill {
+  margin-top: 24px;
+}
+
+.publishing-intro {
+  margin: 26px 0 0;
+  font-size: clamp(1rem, 1.45vw, 1.12rem);
+  line-height: 1.72;
+  color: var(--color-text-soft);
+  max-width: 50ch;
+}
+
+.publishing-subnote {
+  margin: 14px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.66;
+  color: var(--color-text-muted);
+  max-width: 48ch;
+}
+
+.publishing-inline-links {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 26px;
+}
+
+.publishing-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-tech);
+  font-size: 0.8rem;
+  color: var(--color-text-soft);
+  text-decoration: none;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(147, 180, 212, 0.28);
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.publishing-text-link:hover {
+  color: var(--color-gold);
+  border-bottom-color: var(--color-gold);
+}
+
+/* Quiet borderless three-column topic overview (no horizontal rule to clash with waves) */
+.publishing-topics-section {
+  width: 100%;
+  padding-top: 32px;
+}
+
+.publishing-topics-heading {
+  margin: 0 0 28px;
+  font-family: var(--font-tech);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-cyan);
+  text-align: center;
+}
+
+.publishing-topics-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px 44px;
+}
+
+.publishing-topic-item {
+  padding: 0;
+}
+
+.publishing-topic-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.publishing-topic-detail {
+  margin: 10px 0 0;
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 820px) {
+  .publishing-topics-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

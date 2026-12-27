@@ -1,59 +1,230 @@
 @import "tailwindcss";
+@import "./styles/theme.css";
 
+/*
+ * ============================================================================
+ * GLOBALS.CSS — Base page reset, grain texture, and accessibility rules
+ * ============================================================================
+ * Note: Core colors and fonts live in `app/styles/theme.css`.
+ * Homepage styling lives in `app/homepage/homepage.css`.
+ */
+
+/* Legacy variables kept so older interior files don't break before we redesign them */
 :root {
-  --primary: #0C3C6E;
-  --primary-dark: #082A4F;
-  --accent: #FCBE5F;
-  --dark-bg: #061D35;
-  --card-bg: #0A2B52;
-  --text-primary: #FFFFFF;
-  --text-on-light: #0C3C6E;
-  --text-muted: #6B8FB5;
-}
-
-@theme inline {
-  --color-primary: var(--primary);
-  --color-primary-dark: var(--primary-dark);
-  --color-accent: var(--accent);
-  --color-dark-bg: var(--dark-bg);
-  --color-card-bg: var(--card-bg);
+  --primary: var(--color-primary);
+  --primary-dark: var(--color-bg-navy-mid);
+  --accent: var(--color-gold);
+  --dark-bg: var(--color-bg-navy);
+  --card-bg: var(--color-bg-card);
+  --text-primary: var(--color-text);
+  --text-on-light: var(--color-primary);
+  --text-muted: var(--color-text-muted);
 }
 
 html {
   scroll-behavior: smooth;
+  background-color: var(--color-bg-deep);
+  color-scheme: dark;
+  overflow-x: clip;
 }
 
 body {
-  background: var(--dark-bg);
-  color: var(--text-primary);
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-bg-deep);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.bg-blob {
-  will-change: transform;
-  transform: translateZ(0);
-  contain: layout paint;
+/* Crisp Neural Cyan keyboard focus ring across every interactive control */
+:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 3px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Keyboard-only "Skip to main content" link (properly clipped until focused) */
+.skip-to-content {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 200;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border-radius: 6px;
+  background-color: var(--color-gold);
+  color: var(--color-bg-navy);
+  font-family: var(--font-tech);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-to-content:focus {
+  width: auto;
+  height: auto;
+  padding: 10px 16px;
+  overflow: visible;
+  clip-path: none;
+}
+
+/* Tactile dark film grain overlay (procedural inline SVG, zero network requests) */
+.film-grain {
+  position: absolute;
+  inset: 0;
   pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
 }
 
-@keyframes float-1 {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(30px, -40px) scale(1.05); }
-  66% { transform: translate(-20px, 20px) scale(0.95); }
+/* Signature Figma cyan signal divider */
+.signal-divider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-@keyframes float-2 {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(-25px, 30px) scale(0.95); }
-  66% { transform: translate(35px, -15px) scale(1.08); }
+.signal-divider-line {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(76, 201, 192, 0.65) 0%,
+    rgba(76, 201, 192, 0.25) 55%,
+    rgba(76, 201, 192, 0.85) 100%
+  );
 }
 
-@keyframes fade-in-up {
+.signal-divider-bars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.signal-bar {
+  width: 2.5px;
+  border-radius: 999px;
+  background-color: var(--color-cyan);
+}
+
+.signal-bar-sm {
+  height: 6px;
+  opacity: 0.7;
+}
+
+.signal-bar-lg {
+  height: 14px;
+}
+
+.signal-bar-md {
+  height: 9px;
+  opacity: 0.85;
+}
+
+/* Shared site-wide subtle wave backdrop for all interior pages */
+.site-wave-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.neural-wave-ambient,
+.neural-grid-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.site-main {
+  position: relative;
+  z-index: 1;
+}
+
+/* Shared understated "Coming Soon" badge (Podcast, Articles, Officer Team, etc.) */
+.coming-soon-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(252, 190, 95, 0.28);
+  background-color: rgba(252, 190, 95, 0.09);
+  font-family: var(--font-tech);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.coming-soon-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--color-gold);
+}
+
+/* Shared animated signal-flow stroke used by biosignal wave art */
+@keyframes signal-dash-flow {
   from {
-    opacity: 0;
-    transform: translateY(20px);
+    stroke-dashoffset: 36;
   }
   to {
-    opacity: 1;
-    transform: translateY(0);
+    stroke-dashoffset: 0;
   }
+}
+
+.schematic-flow-line {
+  stroke-dasharray: 5 9;
+  stroke-opacity: 0.62;
+  animation: signal-dash-flow 2.4s linear infinite;
+}
+
+/* Lighten boxed outlines inside the 6 project diagrams while keeping layouts intact */
+.project-diagram-wrap svg rect {
+  stroke-width: 1.1px;
+  stroke-opacity: 0.62;
+  fill-opacity: 0.68;
+}
+
+/* Honor OS reduced-motion AND the site's explicit Motion: Off toggle */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html[data-motion="reduced"] {
+  scroll-behavior: auto;
+}
+
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
 }
